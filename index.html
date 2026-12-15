@@ -2,36 +2,33 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>لمتنا | LAMMETNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#f5f6fa; --bg2:#eceef5; --panel:#ffffff; --panel2:#fafbfe;
-  --ink:#151a2d; --ink2:#3a4258; --muted:#7b8299; --line:#e4e7f0;
-  --brand:#6c5ce7; --brand2:#a29bfe; --soft:#f0eeff;
-  --ok:#00b894; --danger:#e74c3c; --warn:#f39c12;
+  --bg:#f0f2f8;--bg2:#e6e9f3;--panel:#ffffff;--panel2:#fafbfe;
+  --ink:#141828;--ink2:#3a4258;--muted:#7b8299;--line:#e2e6f0;
+  --brand:#6c5ce7;--brand2:#a29bfe;--soft:#eeebff;
+  --ok:#00b894;--danger:#e74c3c;--warn:#f39c12;
   --shadow-sm:0 2px 8px rgba(20,26,45,.06);
-  --shadow-md:0 8px 24px rgba(20,26,45,.08);
-  --shadow-lg:0 16px 40px rgba(20,26,45,.12);
-  --radius:16px; --radius-sm:12px;
+  --shadow-md:0 8px 24px rgba(20,26,45,.09);
+  --shadow-lg:0 16px 40px rgba(20,26,45,.14);
+  --radius:16px;--radius-sm:12px;
 }
 [data-theme=dark]{
-  --bg:#0d1018; --bg2:#131826; --panel:#161b2b; --panel2:#1c2233;
-  --ink:#eef1fa; --ink2:#c5cbe0; --muted:#8a92ad; --line:#242b40;
-  --brand:#a29bfe; --brand2:#6c5ce7; --soft:#2a2548;
+  --bg:#0a0d15;--bg2:#121724;--panel:#151a29;--panel2:#1b2135;
+  --ink:#eef1fa;--ink2:#c5cbe0;--muted:#8a92ad;--line:#242b40;
+  --brand:#a29bfe;--brand2:#6c5ce7;--soft:#2a2548;
   --shadow-sm:0 2px 8px rgba(0,0,0,.3);
   --shadow-md:0 8px 24px rgba(0,0,0,.4);
   --shadow-lg:0 16px 40px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:'Cairo',Arial,Tahoma,sans-serif; font-size:14px;
-  transition:background .2s, color .2s; overflow-x:hidden;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Arial,Tahoma,sans-serif;font-size:14px;transition:background .2s,color .2s;overflow-x:hidden}
 button,input,textarea,select{font-family:inherit;font-size:inherit}
 button{border:0;border-radius:12px;padding:10px 16px;background:var(--brand);color:#fff;cursor:pointer;font-weight:700;transition:transform .1s,box-shadow .2s,opacity .2s}
 button:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
@@ -43,272 +40,195 @@ button.soft{background:var(--soft);color:var(--brand)}
 button.ghost{background:transparent;color:var(--muted);padding:8px}
 button.ghost:hover{color:var(--brand);background:var(--soft)}
 button.danger{background:var(--danger)}
-button.danger:hover{background:#c0392b}
-button.icon{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:12px}
-input,textarea,select{
-  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;
-  background:var(--panel);color:var(--ink);margin:6px 0;transition:border-color .2s;
-}
+button.icon{width:40px;height:40px;padding:0;display:grid;place-items:center}
+input,textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);margin:6px 0;transition:border-color .2s}
 input:focus,textarea:focus,select:focus{outline:0;border-color:var(--brand)}
 textarea{min-height:100px;resize:vertical;line-height:1.7}
-.muted{color:var(--muted)} .tiny{font-size:12px} .small{font-size:13px}
+.muted{color:var(--muted)}.tiny{font-size:12px}.small{font-size:13px}
 .hidden{display:none!important}
-.center{text-align:center}
 .row{display:flex;align-items:center;gap:10px}
 .row.between{justify-content:space-between}
 .row.wrap{flex-wrap:wrap}
-.col{display:flex;flex-direction:column;gap:10px}
+.center{text-align:center}
 
-/* ========== AUTH ========== */
-#auth{
-  min-height:100vh; display:grid; place-items:center; padding:20px;
-  background:radial-gradient(ellipse at top, rgba(108,92,231,.15), transparent 60%), var(--bg);
-}
-.authcard{
-  width:100%; max-width:440px; background:var(--panel); border-radius:24px;
-  padding:36px 32px; box-shadow:var(--shadow-lg); border:1px solid var(--line);
-  animation:pop .4s ease;
-}
+#auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,rgba(108,92,231,.18),transparent 60%),var(--bg)}
+.authcard{width:100%;max-width:440px;background:var(--panel);border-radius:24px;padding:36px 32px;box-shadow:var(--shadow-lg);border:1px solid var(--line);animation:pop .4s ease}
 @keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
-.brand{
-  font-size:32px; font-weight:900; letter-spacing:-1px;
-  background:linear-gradient(135deg,var(--brand),var(--brand2));
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  display:inline-block;
-}
+.brand{font-size:32px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
 .brandtag{font-size:12px;color:var(--muted);margin-top:4px}
-.notice{
-  padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--brand);
-  margin:10px 0;font-size:13px;border-right:3px solid var(--brand);
-}
+.notice{padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--brand);margin:10px 0;font-size:13px;border-right:3px solid var(--brand)}
 .notice.danger{background:#ffe7e5;color:#c0392b;border-color:var(--danger)}
 .notice.ok{background:#d8f5ec;color:#00805f;border-color:var(--ok)}
 [data-theme=dark] .notice.danger{background:#3a1c1a;color:#ff9b91}
 [data-theme=dark] .notice.ok{background:#0e2a22;color:#4ce0b3}
 .fieldlabel{font-size:12px;color:var(--muted);display:block;margin-top:14px;font-weight:600;margin-bottom:-4px}
 
-/* ========== APP SHELL ========== */
 .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-@media(max-width:900px){.app{grid-template-columns:1fr;padding-bottom:70px}}
-
-/* Sidebar (desktop) */
-.sidebar{
-  background:var(--panel); border-left:1px solid var(--line);
-  height:100vh; position:sticky; top:0;
-  display:flex; flex-direction:column; padding:18px 12px; z-index:30;
-}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding-bottom:72px}}
+.sidebar{background:var(--panel);border-left:1px solid var(--line);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:18px 12px;z-index:30}
 @media(max-width:900px){.sidebar{display:none}}
 .sidebar .brand{padding:0 10px 18px;font-size:24px}
 .snav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
-.snav .navbtn{
-  display:flex; align-items:center; gap:12px; width:100%; text-align:right;
-  background:transparent; color:var(--ink2); padding:12px 14px;
-  border-radius:12px; font-weight:600; font-size:14.5px; position:relative;
-  transition:background .15s,color .15s;
-}
+.snav .navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:transparent;color:var(--ink2);padding:12px 14px;border-radius:12px;font-weight:600;font-size:14.5px;position:relative;transition:background .15s,color .15s}
 .snav .navbtn:hover{background:var(--bg2);color:var(--ink);transform:none;box-shadow:none}
 .snav .navbtn.active{background:var(--soft);color:var(--brand)}
-.snav .navbtn.active::before{
-  content:''; position:absolute; right:-12px; top:50%; transform:translateY(-50%);
-  width:4px; height:22px; background:var(--brand); border-radius:4px 0 0 4px;
-}
+.snav .navbtn.active::before{content:'';position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:4px;height:22px;background:var(--brand);border-radius:4px 0 0 4px}
 .navicon{width:24px;height:24px;display:grid;place-items:center;font-size:18px}
 .sbottom{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-.userchip{
-  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;
-  cursor:pointer;transition:background .15s;
-}
+.userchip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .15s}
 .userchip:hover{background:var(--bg2)}
 .userchip .info{flex:1;min-width:0}
 .userchip .info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .userchip .info small{font-size:11px;color:var(--muted)}
-
-/* Mobile topbar */
-.mobilebar{
-  display:none; position:sticky; top:0; z-index:40;
-  background:var(--panel); border-bottom:1px solid var(--line);
-  padding:10px 14px; align-items:center; gap:10px;
-}
+.mobilebar{display:none;position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 14px;align-items:center;gap:10px}
 @media(max-width:900px){.mobilebar{display:flex}}
 .mobilebar .brand{font-size:20px;padding:0}
-
-/* Bottom nav (mobile) */
-.bottomnav{
-  display:none; position:fixed; bottom:0; left:0; right:0;
-  background:var(--panel); border-top:1px solid var(--line);
-  padding:6px 4px; z-index:40;
-  grid-template-columns:repeat(5,1fr);
-}
+.bottomnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px;z-index:40;grid-template-columns:repeat(5,1fr)}
 @media(max-width:900px){.bottomnav{display:grid}}
-.bottomnav button{
-  background:transparent;color:var(--muted);padding:8px 4px;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:10.5px;font-weight:600;border-radius:10px;
-}
+.bottomnav button{background:transparent;color:var(--muted);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;border-radius:10px}
 .bottomnav button .navicon{font-size:20px}
 .bottomnav button.active{color:var(--brand)}
-
-/* Main */
 .main{padding:24px 28px;max-width:1100px;width:100%;margin:0 auto}
 @media(max-width:900px){.main{padding:14px}}
 .page-title{font-size:24px;font-weight:800;margin:0 0 4px;letter-spacing:-.5px}
 .page-desc{color:var(--muted);margin:0 0 20px;font-size:13.5px}
-
-/* Cards / panels */
-.panel{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm);
-}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
 .panel h3{margin:0 0 14px;font-size:16px;font-weight:700}
-
-/* Avatar */
-.avatar{
-  width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--brand);
-  display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none;
-  font-size:15px;
-}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none;font-size:15px}
 .avatar.sm{width:32px;height:32px;font-size:12px}
 .avatar.lg{width:88px;height:88px;font-size:30px;border:4px solid var(--panel);box-shadow:var(--shadow-md)}
 
-/* Posts */
+.page{animation:pageIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page-out{animation:pageOut .2s forwards}
+@keyframes pageOut{to{opacity:0;transform:translateY(-8px)}}
+
 .feed{display:flex;flex-direction:column;gap:14px}
-.post{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;box-shadow:var(--shadow-sm);animation:fadein .3s ease;
-}
-@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);animation:cardIn .35s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .posthead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.postname{font-weight:700;font-size:14.5px}
+.postname{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:6px}
 .postmeta{font-size:11.5px;color:var(--muted)}
 .postbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14.5px;color:var(--ink);margin-bottom:14px}
 .postactions{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-.postactions button{
-  flex:1;background:transparent;color:var(--muted);padding:8px;font-size:13px;font-weight:600;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-}
+.postactions button{flex:1;background:transparent;color:var(--muted);padding:8px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
 .postactions button:hover{background:var(--bg2);color:var(--brand);transform:none;box-shadow:none}
 .postactions button.liked{color:var(--danger)}
-.comment-box{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.comment-box{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;animation:cardIn .25s ease}
 .comment{display:flex;gap:8px;padding:8px 0}
 .comment .content{flex:1;font-size:13.5px;line-height:1.6}
-
-/* Composer */
-.composer{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;margin-bottom:18px;box-shadow:var(--shadow-sm);
-}
+.composer{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
 .composer .row{gap:12px}
-.composer textarea{
-  border:0;background:var(--bg2);margin:0;flex:1;min-height:60px;padding:12px 16px;font-size:14px;
-}
+.composer textarea{border:0;background:var(--bg2);margin:0;flex:1;min-height:60px;padding:12px 16px;font-size:14px}
 .composer textarea:focus{background:var(--panel2);box-shadow:0 0 0 2px var(--brand)}
 .composer .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 
-/* Rooms */
-.rooms-layout{display:grid;grid-template-columns:260px 1fr;gap:16px;min-height:70vh}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:800;vertical-align:middle}
+.badge.owner{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff}
+.badge.admin{background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff}
+.badge.mod{background:linear-gradient(135deg,#00b894,#55efc4);color:#fff}
+.badge.member{background:var(--bg2);color:var(--muted)}
+
+.rooms-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;min-height:70vh}
 @media(max-width:900px){.rooms-layout{grid-template-columns:1fr}}
-.roomlist{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px;box-shadow:var(--shadow-sm);max-height:75vh;overflow:auto;
-}
+.roomlist{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm);max-height:75vh;overflow:auto}
 .roomlist h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:700}
-.roomitem{
-  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
-  cursor:pointer;margin-bottom:4px;transition:background .15s;
-}
-.roomitem:hover{background:var(--bg2)}
+.roomitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:4px;transition:background .15s,transform .1s}
+.roomitem:hover{background:var(--bg2);transform:translateX(-2px)}
 .roomitem.active{background:var(--soft);color:var(--brand)}
 .roomitem .name{font-weight:700;font-size:13.5px}
 .roomitem .desc{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .roomitem .hash{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
-.roomchat{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-sm);max-height:75vh;
-}
+.roomchat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-sm);max-height:75vh}
 .roomhead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .roomhead .name{font-weight:800;font-size:16px}
 .roomhead .desc{font-size:12px;color:var(--muted)}
+.roomstats{display:flex;gap:14px;padding:10px 18px;background:var(--bg2);font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.roomstats b{color:var(--ink);font-weight:700}
 .chatbox{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{display:flex;gap:10px;max-width:80%}
+.msg{display:flex;gap:10px;max-width:80%;animation:cardIn .3s ease}
 .msg.me{margin-right:auto;flex-direction:row-reverse}
-.msg .bubble{
-  background:var(--bg2);padding:10px 14px;border-radius:16px 16px 16px 4px;
-  font-size:14px;line-height:1.6;max-width:100%;overflow-wrap:anywhere;
-}
+.msg .bubble{background:var(--bg2);padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;line-height:1.6;max-width:100%;overflow-wrap:anywhere}
 .msg.me .bubble{background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px}
 .msg .meta{font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600}
 .msg .actions{display:flex;gap:4px;margin-top:4px}
 .msg .actions button{background:transparent;padding:2px 6px;font-size:11px;color:var(--muted)}
 .msg .actions button:hover{color:var(--danger);background:transparent;box-shadow:none;transform:none}
-.chatinput{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px}
+.chatinput{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
 .chatinput input{flex:1;margin:0}
 .chatinput button{padding:10px 18px}
+.chatinput .emoji-btn{background:transparent;color:var(--muted);padding:8px;font-size:20px;box-shadow:none}
+.chatinput .emoji-btn:hover{color:var(--brand);background:var(--soft);transform:none;box-shadow:none}
 
-/* Discover / lists */
-.person{
-  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
-  transition:background .15s;
-}
+.person{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;transition:background .15s}
 .person:hover{background:var(--bg2)}
 .person .info{flex:1;min-width:0}
 .person .info b{font-size:14px;display:block}
 .person .info small{font-size:12px;color:var(--muted)}
 
-/* Profile */
-.profilehead{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;
-}
-.cover{height:140px;background:linear-gradient(135deg,var(--brand),var(--brand2));position:relative}
+.profilehead{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;animation:cardIn .3s ease}
+.cover{height:160px;background:linear-gradient(135deg,var(--brand),var(--brand2));position:relative}
+.cover::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.25),transparent 60%)}
 .profilebar{padding:0 24px 20px;margin-top:-44px;position:relative}
 .profilebar .avatar{margin-bottom:10px}
-.profilebar h2{font-size:22px;font-weight:800;margin:0}
+.profilebar h2{font-size:22px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
 .profilebar .bio{margin-top:10px;color:var(--ink2);line-height:1.6;font-size:14px}
 .profiletabs{display:flex;gap:4px;border-top:1px solid var(--line);padding:12px 24px 0;overflow:auto}
-.profiletabs button{
-  background:transparent;color:var(--muted);padding:10px 16px;border-radius:10px 10px 0 0;
-  font-weight:600;font-size:13.5px;
-}
+.profiletabs button{background:transparent;color:var(--muted);padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:13.5px}
 .profiletabs button.active{color:var(--brand);background:var(--soft)}
 
-/* Settings */
 .setrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .setrow:last-child{border:0}
 .setrow .info b{display:block;font-size:14px;font-weight:700}
 .setrow .info p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
 
-/* Stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
-.stat{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;text-align:center;box-shadow:var(--shadow-sm);
-}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:center;box-shadow:var(--shadow-sm);transition:transform .2s}
+.stat:hover{transform:translateY(-2px)}
 .stat .icon{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px;font-size:20px}
 .stat b{font-size:24px;font-weight:800;color:var(--brand);display:block;margin-top:4px}
 .stat span{font-size:12px;color:var(--muted)}
 
-/* AI */
 .aichat{height:55vh;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.aimsg{max-width:85%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.aimsg{max-width:85%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;animation:cardIn .25s ease}
 .aimsg.user{margin-right:auto;background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px}
 .aimsg.ai{background:var(--bg2);border-radius:16px 16px 16px 4px}
 
-/* Empty */
 .empty{text-align:center;padding:48px 20px;color:var(--muted)}
 .empty .icon{font-size:48px;margin-bottom:10px;opacity:.5}
 .empty h3{margin:0 0 6px;color:var(--ink2);font-size:16px}
 
-/* Toast */
-#toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
-  background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:12px;z-index:200;
-  transition:transform .3s;font-weight:600;font-size:14px;box-shadow:var(--shadow-lg);
-}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:12px;z-index:200;transition:transform .3s;font-weight:600;font-size:14px;box-shadow:var(--shadow-lg)}
 #toast.show{transform:translateX(-50%) translateY(0)}
 
-/* Spinner */
 .spinner{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin 1s linear infinite;display:inline-block}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+.modal-backdrop{position:fixed;inset:0;background:#0008;z-index:150;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal{background:var(--panel);border-radius:20px;padding:24px;max-width:420px;width:90%;box-shadow:var(--shadow-lg);transform:scale(.95);transition:.2s}
+.modal-backdrop.open .modal{transform:scale(1)}
+
+/* Emoji picker */
+.emoji-picker{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:240px;overflow:auto;z-index:100;width:300px}
+.emoji-picker button{background:transparent;padding:6px;font-size:20px;border-radius:8px;box-shadow:none}
+.emoji-picker button:hover{background:var(--soft);transform:none;box-shadow:none}
+
+/* Messages layout */
+.msgs-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;min-height:70vh}
+@media(max-width:900px){.msgs-layout{grid-template-columns:1fr}}
+.convlist{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm);max-height:75vh;overflow:auto}
+.convitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:4px;transition:background .15s}
+.convitem:hover{background:var(--bg2)}
+.convitem.active{background:var(--soft)}
+.convitem .name{font-weight:700;font-size:13.5px}
+.convitem .preview{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.chatwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-sm);max-height:75vh;position:relative}
+.chathead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.chathead .name{font-weight:800;font-size:15px}
+.friend-tabs{display:flex;gap:4px;margin-bottom:14px}
+.friend-tabs button{background:transparent;color:var(--muted);padding:8px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.friend-tabs button.active{background:var(--soft);color:var(--brand)}
 </style>
 </head>
 <body>
@@ -338,11 +258,13 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
 <!-- ============ APP ============ -->
 <div id="app" class="app hidden">
 
-  <!-- SIDEBAR (desktop) -->
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="brand">لمتنا</div>
     <nav class="snav">
       <button class="navbtn active" data-page="home"><span class="navicon">🏠</span> الرئيسية</button>
+      <button class="navbtn" data-page="friends"><span class="navicon">👥</span> الأصدقاء</button>
+      <button class="navbtn" data-page="messages"><span class="navicon">✉️</span> الرسائل</button>
       <button class="navbtn" data-page="rooms"><span class="navicon">💬</span> غرف الدردشة</button>
       <button class="navbtn" data-page="discover"><span class="navicon">🔍</span> اكتشف الأعضاء</button>
       <button class="navbtn" data-page="notifications"><span class="navicon">🔔</span> الإشعارات</button>
@@ -352,7 +274,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       <button class="navbtn hidden" id="adminNav" data-page="admin"><span class="navicon">👑</span> إدارة المنصة</button>
     </nav>
     <div class="sbottom">
-      <div class="userchip" onclick="document.querySelector('[data-page=profile]').click()">
+      <div class="userchip" data-page="profile">
         <div class="avatar" id="sideAvatar">ل</div>
         <div class="info">
           <b id="sideName">عضو</b>
@@ -363,18 +285,17 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     </div>
   </aside>
 
-  <!-- MOBILE TOPBAR -->
+  <!-- MOBILE BAR -->
   <div class="mobilebar">
     <div class="brand">لمتنا</div>
     <div style="flex:1"></div>
     <div class="avatar sm" id="topAvatar">ل</div>
   </div>
 
-  <!-- MAIN -->
   <main class="main">
 
     <!-- HOME -->
-    <section id="page-home">
+    <section id="page-home" class="page">
       <h1 class="page-title" id="homeGreeting">الرئيسية</h1>
       <p class="page-desc">شارك أفكارك وتابع جديد لمتنا.</p>
       <div class="composer">
@@ -390,8 +311,55 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       <div id="feed" class="feed"></div>
     </section>
 
+    <!-- FRIENDS -->
+    <section id="page-friends" class="hidden page">
+      <h1 class="page-title">الأصدقاء</h1>
+      <p class="page-desc">طلبات الصداقة وأصدقاؤك.</p>
+      <div class="friend-tabs">
+        <button class="active" data-ftab="friends">أصدقائي</button>
+        <button data-ftab="incoming">طلبات واردة</button>
+        <button data-ftab="outgoing">طلبات مرسلة</button>
+      </div>
+      <div class="panel" id="friendsContent">
+        <div class="empty"><div class="spinner"></div></div>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section id="page-messages" class="hidden page">
+      <h1 class="page-title">الرسائل</h1>
+      <p class="page-desc">محادثاتك الخاصة مع أصدقائك.</p>
+      <div class="msgs-layout">
+        <div class="convlist">
+          <h3 style="font-size:14px;margin:0 0 10px;color:var(--muted)">المحادثات</h3>
+          <div id="convList"><div class="empty"><div class="spinner"></div></div></div>
+        </div>
+        <div id="msgChatWrap" class="chatwrap hidden">
+          <div class="chathead">
+            <div class="avatar sm" id="msgHeadAvatar">ع</div>
+            <div style="flex:1">
+              <div class="name" id="msgHeadName"></div>
+              <div class="muted tiny" id="msgHeadStatus"></div>
+            </div>
+            <button class="ghost" id="msgClose">إغلاق</button>
+          </div>
+          <div class="chatbox" id="msgChat"></div>
+          <div class="chatinput">
+            <button class="emoji-btn" id="msgEmojiBtn">😀</button>
+            <input id="msgInput" placeholder="اكتب رسالتك...">
+            <button id="msgSend">إرسال</button>
+          </div>
+        </div>
+        <div id="msgEmpty" class="panel empty" style="grid-column:2">
+          <div class="icon">✉️</div>
+          <h3>اختر محادثة</h3>
+          <p>اختار صديق من القائمة عشان تبدأ الكلام.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ROOMS -->
-    <section id="page-rooms" class="hidden">
+    <section id="page-rooms" class="hidden page">
       <div class="row between" style="margin-bottom:18px">
         <div>
           <h1 class="page-title" style="margin:0">غرف الدردشة</h1>
@@ -399,7 +367,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
         </div>
         <button id="newRoomBtn" class="soft hidden">+ غرفة جديدة</button>
       </div>
-
       <div id="roomCreateBox" class="panel hidden">
         <h3>إنشاء غرفة جديدة</h3>
         <div class="row wrap" style="gap:10px">
@@ -409,7 +376,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
           <button id="cancelRoom" class="outline">إلغاء</button>
         </div>
       </div>
-
       <div class="rooms-layout">
         <div class="roomlist">
           <h3>الغرف</h3>
@@ -423,9 +389,15 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
             </div>
             <button class="ghost" id="roomLeave">خروج</button>
           </div>
+          <div class="roomstats">
+            <span>👥 <b id="roomMembersCount">0</b> عضو</span>
+            <span>🛡️ <b id="roomModsCount">0</b> مشرف</span>
+            <span>🚫 <b id="roomBansCount">0</b> محظور</span>
+          </div>
           <div id="roomBannedNotice" class="notice danger hidden" style="margin:12px 16px">أنت محظور من هذه الغرفة.</div>
           <div id="roomChat" class="chatbox"></div>
           <div class="chatinput" id="roomInputRow">
+            <button class="emoji-btn" id="roomEmojiBtn">😀</button>
             <input id="roomInput" placeholder="اكتب رسالتك...">
             <button id="roomSend">إرسال</button>
           </div>
@@ -439,7 +411,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     </section>
 
     <!-- DISCOVER -->
-    <section id="page-discover" class="hidden">
+    <section id="page-discover" class="hidden page">
       <h1 class="page-title">اكتشف الأعضاء</h1>
       <p class="page-desc">دور على أعضاء لمتنا وتعرّف عليهم.</p>
       <div class="panel">
@@ -454,7 +426,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     </section>
 
     <!-- NOTIFICATIONS -->
-    <section id="page-notifications" class="hidden">
+    <section id="page-notifications" class="hidden page">
       <h1 class="page-title">الإشعارات</h1>
       <p class="page-desc">آخر التحديثات والتفاعلات.</p>
       <div class="panel" id="notificationsList">
@@ -463,14 +435,15 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     </section>
 
     <!-- PROFILE -->
-    <section id="page-profile" class="hidden">
+    <section id="page-profile" class="hidden page">
       <div class="profilehead">
         <div class="cover"></div>
         <div class="profilebar">
           <div class="avatar lg" id="profileAvatar">ل</div>
-          <h2 id="profileTitle">ملفي الشخصي</h2>
+          <h2 id="profileTitle">ملفي الشخصي <span id="profileBadge"></span></h2>
           <div class="muted tiny" id="profileMeta">عضو في لمتنا</div>
           <p class="bio" id="profileBioText">لسه مفيش نبذة شخصية.</p>
+          <div id="profileActions" style="margin-top:14px"></div>
         </div>
         <div class="profiletabs">
           <button class="active" data-ptab="posts">المنشورات</button>
@@ -482,7 +455,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     </section>
 
     <!-- SETTINGS -->
-    <section id="page-settings" class="hidden">
+    <section id="page-settings" class="hidden page">
       <h1 class="page-title">الإعدادات</h1>
       <p class="page-desc">تحكم في حسابك وتجربتك.</p>
       <div class="panel">
@@ -497,17 +470,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       <div class="panel">
         <h3>المظهر</h3>
         <div class="setrow">
-          <div class="info">
-            <b>الوضع الليلي</b>
-            <p>تبديل بين الوضع الفاتح والداكن.</p>
-          </div>
+          <div class="info"><b>الوضع الليلي</b><p>تبديل بين الوضع الفاتح والداكن.</p></div>
           <button id="themeBtn" class="soft">تفعيل</button>
         </div>
       </div>
     </section>
 
-    <!-- HELP / AI -->
-    <section id="page-help" class="hidden">
+    <!-- HELP -->
+    <section id="page-help" class="hidden page">
       <h1 class="page-title">المساعد الذكي</h1>
       <p class="page-desc">اسأل أي حاجة عن لمتنا أو أي حاجة عامة.</p>
       <div class="panel" style="padding:0;overflow:hidden">
@@ -520,7 +490,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     </section>
 
     <!-- ADMIN -->
-    <section id="page-admin" class="hidden">
+    <section id="page-admin" class="hidden page">
       <h1 class="page-title">إدارة المنصة</h1>
       <p class="page-desc">لوحة المالك — تحكم كامل في المنصة.</p>
       <div class="stats">
@@ -541,18 +511,18 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
 
   </main>
 
-  <!-- BOTTOM NAV (mobile) -->
+  <!-- BOTTOM NAV -->
   <nav class="bottomnav">
     <button class="active" data-page="home"><span class="navicon">🏠</span> الرئيسية</button>
+    <button data-page="friends"><span class="navicon">👥</span> الأصدقاء</button>
+    <button data-page="messages"><span class="navicon">✉️</span> الرسائل</button>
     <button data-page="rooms"><span class="navicon">💬</span> الغرف</button>
-    <button data-page="discover"><span class="navicon">🔍</span> اكتشاف</button>
-    <button data-page="notifications"><span class="navicon">🔔</span> الإشعارات</button>
     <button data-page="profile"><span class="navicon">👤</span> أنا</button>
   </nav>
 </div>
 
 <div id="toast"></div>
-
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalBox"></div></div>
 <script>
 (() => {
   const URL = "https://wqbkpgcvracaoreskafo.supabase.co";
@@ -561,6 +531,8 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
   let user = null, profile = null, role = "member";
   let profileTarget = null, profileTab = "posts";
   let currentRoom = null, roomSub = null;
+  let currentConv = null, convSub = null;
+  let friendTab = "friends";
 
   const $ = id => document.getElementById(id);
   const show = (id, v = true) => $(id).classList.toggle("hidden", !v);
@@ -576,10 +548,34 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
   };
   const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); };
   const avatar = (el, name) => { el.textContent = (name || "ل").trim().slice(0, 1); };
+  const badge = (r) => r === "owner" ? '<span class="badge owner">مالك</span>' : r === "admin" ? '<span class="badge admin">مشرف</span>' : r === "moderator" ? '<span class="badge mod">مشرف غرفة</span>' : "";
+
+  // ===== MODAL =====
+  function openModal(html) { $("modalBox").innerHTML = html; $("modalBackdrop").classList.add("open"); }
+  function closeModal() { $("modalBackdrop").classList.remove("open"); }
+  $("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
+
+  // ===== EMOJI =====
+  const EMOJIS = ["😀","😁","😂","🤣","😊","😍","🥰","😘","😎","🤔","😅","😇","🙂","😉","😋","😜","🤪","😝","🤑","🤗","🤭","🤫","😐","😑","😶","😏","😒","🙄","😬","😌","😔","😪","🤤","😴","😷","🤒","🤕","🤢","🤮","🥵","🥶","😵","🤯","🤠","🥳","😎","🤓","🧐","😕","😟","🙁","😮","😯","😲","😳","🥺","😦","😧","😨","😰","😥","😢","😭","😱","😖","😣","😞","😓","😩","😫","🥱","😤","😡","😠","🤬","😈","👿","💀","☠️","💩","🤡","👹","👺","👻","👽","👾","🤖","❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","👍","👎","👌","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","☝️","✋","🤚","🖐️","🖖","👋","🤝","🙏","💪","🦾","✍️","💅","👏","🙌","👐","🤲","🤜","🤛","✊","👊","🎉","🎊","🎈","🎁","🎂","🍰","🍕","🍔","🍟","🌮","🌯","🍿","🍩","🍪","☕","🍵","🍺","🍻","🥂","🍷","🥤","🍹","⚽","🏀","🏈","⚾","🎾","🏐","🎱","🏓","🏸","🥊","🎯","🎮","🕹️","🎲","🎰","🎸","🎹","🎺","🎻","🥁","🎤","🎧","🎬","📷","📸","📹","💻","⌨️","🖥️","🖨️","🖱️","💾","💿","📀","📱","☎️","📞","📟","📠","📺","📻","🧭","⏰","⌚","📡","🔋","🔌","💡","🔦","🕯️","🔥","💧","🌊","⭐","🌟","✨","⚡","☀️","🌤️","⛅","🌧️","⛈️","🌈","❄️","☃️","🌙","🌛","🌜","🌚","🌝","🌞","🌍","🌎","🌏","🌕","🌖","🌗","🌘","🌑","🌒","🌓","🌔","🌠","🎇","🎆","🌈","☔","⚡","❄️","⛄","☄️","🔥","🌋","🌁","🌊","🌫️"];
+
+  function showEmojiPicker(btn, onPick) {
+    const existing = document.querySelector(".emoji-picker");
+    if (existing) existing.remove();
+    const picker = document.createElement("div");
+    picker.className = "emoji-picker";
+    const rect = btn.getBoundingClientRect();
+    picker.style.position = "fixed";
+    picker.style.bottom = (window.innerHeight - rect.top + 8) + "px";
+    picker.style.right = (window.innerWidth - rect.right) + "px";
+    picker.innerHTML = EMOJIS.map(e => `<button type="button">${e}</button>`).join("");
+    document.body.append(picker);
+    const close = () => picker.remove();
+    picker.querySelectorAll("button").forEach(b => b.onclick = () => { onPick(b.textContent); close(); });
+    setTimeout(() => document.addEventListener("click", function h(ev) { if (!picker.contains(ev.target) && ev.target !== btn) { close(); document.removeEventListener("click", h); } }), 10);
+  }
 
   // ===== AUTH =====
   function authMsg(t, cls = "") { const el = $("authmsg"); el.textContent = t; el.className = "notice " + cls; el.classList.remove("hidden"); }
-
   $("signup").onclick = async () => {
     const name = $("name").value.trim(), email = $("email").value.trim(), pw = $("password").value;
     if (!name || !email || pw.length < 6) return authMsg("اكتب الاسم والبريد وكلمة مرور 6 أحرف على الأقل.", "danger");
@@ -588,19 +584,21 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     if (r.data.session) { user = r.data.user; await enter(); }
     else authMsg("تم إرسال طلب التسجيل. راجع إيميلك للتأكيد.", "ok");
   };
-
   $("login").onclick = async () => {
     const r = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
     if (r.error) return authMsg(r.error.message, "danger");
     user = r.data.user; await enter();
   };
-
   $("logout").onclick = async () => { await db.auth.signOut(); location.reload(); };
-
   db.auth.onAuthStateChange(async (e, s) => {
     if (e === "SIGNED_IN" && s?.user && !user) { user = s.user; await enter(); }
     if (e === "SIGNED_OUT") location.reload();
   });
+
+  // ===== NOTIFICATIONS helper =====
+  async function notify(uid, type, payload) {
+    try { await db.from("notifications").insert({ user_id: uid, type, payload }); } catch(e) {}
+  }
 
   // ===== ENTER =====
   async function enter() {
@@ -613,40 +611,59 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
         if (u.error) throw u.error;
         profile = u.data;
       } else profile = p.data;
-
       const rr = await db.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
       role = rr.data?.role || "member";
       const isAdmin = role === "owner" || role === "admin";
       show("adminNav", isAdmin);
       say("sideRole", role === "owner" ? "مالك المنصة" : role === "admin" ? "مشرف" : "عضو");
-
       const n = profile.display_name || user.email;
       say("sideName", n);
       say("homeGreeting", `أهلاً ${n} 👋`);
-      avatar($("sideAvatar"), n);
-      avatar($("topAvatar"), n);
-      avatar($("composerAvatar"), n);
+      avatar($("sideAvatar"), n); avatar($("topAvatar"), n); avatar($("composerAvatar"), n);
       $("settingName").value = profile.display_name || "";
       $("settingBio").value = profile.bio || "";
-
-      show("auth", false);
-      show("app", true);
+      show("auth", false); show("app", true);
       await loadFeed();
-      navigate("home");
-    } catch (e) {
-      authMsg("تعذر فتح الحساب: " + e.message, "danger");
-    }
+      navigate("home", false);
+      subscribeNotifications();
+    } catch (e) { authMsg("تعذر فتح الحساب: " + e.message, "danger"); }
+  }
+
+  // ===== NOTIFICATIONS realtime =====
+  let notifSub = null;
+  function subscribeNotifications() {
+    if (notifSub) db.removeChannel(notifSub);
+    notifSub = db.channel("notif-" + user.id)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` }, (payload) => {
+        const n = payload.new;
+        toast("🔔 إشعار جديد: " + (n.type === "friend_request" ? "طلب صداقة" : n.type === "friend_accept" ? "تم قبول صداقتك" : n.type === "like" ? "إعجاب بمنشورك" : n.type === "comment" ? "تعليق على منشورك" : n.type === "message" ? "رسالة جديدة" : "إشعار"));
+      })
+      .subscribe();
   }
 
   // ===== NAVIGATION =====
-  function navigate(page) {
-    document.querySelectorAll("[id^=page-]").forEach(s => s.classList.add("hidden"));
-    show("page-" + page);
-    document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === page));
-    if (page === "rooms") loadRooms();
-    if (page === "notifications") loadNotifications();
-    if (page === "profile") { profileTarget = null; renderProfile(); }
-    if (page === "admin") loadAdmin();
+  function navigate(page, animate = true) {
+    const current = document.querySelector(".page:not(.hidden)");
+    const target = $("page-" + page);
+    if (!target) return;
+    if (current === target) return;
+    const doSwitch = () => {
+      document.querySelectorAll(".page").forEach(s => s.classList.add("hidden"));
+      target.classList.remove("hidden");
+      if (animate) { target.style.animation = "none"; void target.offsetWidth; target.style.animation = ""; }
+      document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+      if (page === "rooms") loadRooms();
+      if (page === "notifications") loadNotifications();
+      if (page === "profile") { profileTarget = null; profileTab = "posts"; renderProfile(); }
+      if (page === "admin") loadAdmin();
+      if (page === "friends") loadFriends();
+      if (page === "messages") loadConversations();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    if (current && animate) {
+      current.classList.add("page-out");
+      setTimeout(() => { current.classList.remove("page-out"); doSwitch(); }, 180);
+    } else doSwitch();
   }
   document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => navigate(b.dataset.page));
 
@@ -659,8 +676,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     b.disabled = false;
     if (r.error) return say("postmsg", "تعذر النشر: " + r.error.message);
     $("postText").value = ""; say("postmsg", "تم النشر ✅");
-    loadFeed();
-    setTimeout(() => say("postmsg", ""), 2000);
+    loadFeed(); setTimeout(() => say("postmsg", ""), 2000);
   };
 
   async function loadFeed() {
@@ -668,20 +684,19 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     box.innerHTML = '<div class="panel empty"><div class="spinner"></div></div>';
     const r = await db.from("posts").select("id,user_id,content,created_at").eq("is_deleted", false).order("created_at", { ascending: false }).limit(50);
     if (r.error) { box.innerHTML = `<div class="panel empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
-    if (!r.data.length) {
-      box.innerHTML = '<div class="panel empty"><div class="icon">📝</div><h3>مفيش منشورات لسه</h3><p>ابدأ أول منشور في لمتنا!</p></div>';
-      return;
-    }
+    if (!r.data.length) { box.innerHTML = '<div class="panel empty"><div class="icon">📝</div><h3>مفيش منشورات لسه</h3><p>ابدأ أول منشور في لمتنا!</p></div>'; return; }
     const ids = [...new Set(r.data.map(x => x.user_id))];
     const pr = await db.from("profiles").select("id,display_name").in("id", ids);
     const names = {}; (pr.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
+    const roles = await db.from("user_roles").select("user_id,role").in("user_id", ids);
+    const rmap = {}; (roles.data || []).forEach(x => rmap[x.user_id] = x.role);
     const likes = await db.from("post_likes").select("post_id,user_id").in("post_id", r.data.map(x => x.id));
     const liked = new Set((likes.data || []).filter(x => x.user_id === user.id).map(x => x.post_id));
     const counts = {}; (likes.data || []).forEach(x => counts[x.post_id] = (counts[x.post_id] || 0) + 1);
-
     box.innerHTML = "";
     for (const p of r.data) {
       const n = names[p.user_id] || "عضو";
+      const rl = rmap[p.user_id] || "member";
       const canDel = role === "owner" || role === "admin" || p.user_id === user.id;
       const card = document.createElement("article");
       card.className = "post";
@@ -689,7 +704,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
         <div class="posthead">
           <div class="avatar sm">${esc(n[0])}</div>
           <div style="flex:1">
-            <div class="postname">${esc(n)}</div>
+            <div class="postname">${esc(n)} ${badge(rl)}</div>
             <div class="postmeta">${fmt(p.created_at)}</div>
           </div>
           ${canDel ? `<button class="ghost" data-delpost="${p.id}">🗑️</button>` : ""}
@@ -704,11 +719,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       `;
       box.append(card);
     }
-
     box.querySelectorAll("[data-like]").forEach(b => b.onclick = async () => {
       const id = b.dataset.like;
       if (liked.has(id)) await db.from("post_likes").delete().eq("post_id", id).eq("user_id", user.id);
-      else await db.from("post_likes").insert({ post_id: id, user_id: user.id });
+      else {
+        await db.from("post_likes").insert({ post_id: id, user_id: user.id });
+        const post = r.data.find(x => x.id === id);
+        if (post && post.user_id !== user.id) notify(post.user_id, "like", { post_id: id });
+      }
       loadFeed();
     });
     box.querySelectorAll("[data-delpost]").forEach(b => b.onclick = async () => {
@@ -744,25 +762,205 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       if (!c) return;
       const z = await db.from("comments").insert({ post_id: postId, user_id: user.id, content: c });
       if (z.error) return toast("خطأ: " + z.error.message);
-      $("ci-" + postId).value = "";
-      openComments(postId); openComments(postId);
+      const post = await db.from("posts").select("user_id").eq("id", postId).maybeSingle();
+      if (post.data && post.data.user_id !== user.id) notify(post.data.user_id, "comment", { post_id: postId });
+      $("ci-" + postId).value = ""; openComments(postId); openComments(postId);
     };
   }
 
+  // ===== FRIENDS =====
+  document.querySelectorAll("[data-ftab]").forEach(b => b.onclick = () => {
+    friendTab = b.dataset.ftab;
+    document.querySelectorAll("[data-ftab]").forEach(x => x.classList.toggle("active", x === b));
+    loadFriends();
+  });
+
+  async function loadFriends() {
+    const box = $("friendsContent");
+    box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+    if (friendTab === "friends") {
+      const r = await db.from("friendships").select("*").eq("status", "accepted").or(`requester.eq.${user.id},addressee.eq.${user.id}`);
+      if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+      if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">👥</div><h3>لا يوجد أصدقاء</h3><p>ابحث عن أعضاء وأضفهم</p></div>'; return; }
+      const ids = r.data.map(f => f.requester === user.id ? f.addressee : f.requester);
+      const p = await db.from("profiles").select("id,display_name").in("id", ids);
+      const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name);
+      box.innerHTML = r.data.map(f => {
+        const other = f.requester === user.id ? f.addressee : f.requester;
+        return `<div class="person">
+          <div class="avatar sm">${esc((names[other] || "ع")[0])}</div>
+          <div class="info"><b>${esc(names[other] || "عضو")}</b></div>
+          <button class="soft" data-msg="${other}">💬 مراسلة</button>
+          <button class="ghost" data-unfriend="${f.id}">حذف</button>
+        </div>`;
+      }).join("");
+      box.querySelectorAll("[data-msg]").forEach(b => b.onclick = () => openConversationWith(b.dataset.msg));
+      box.querySelectorAll("[data-unfriend]").forEach(b => b.onclick = async () => {
+        if (!confirm("حذف الصديق؟")) return;
+        await db.from("friendships").delete().eq("id", b.dataset.unfriend);
+        loadFriends();
+      });
+    } else if (friendTab === "incoming") {
+      const r = await db.from("friendships").select("*").eq("addressee", user.id).eq("status", "pending");
+      if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+      if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">📨</div><h3>لا توجد طلبات</h3></div>'; return; }
+      const ids = r.data.map(f => f.requester);
+      const p = await db.from("profiles").select("id,display_name").in("id", ids);
+      const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name);
+      box.innerHTML = r.data.map(f => `<div class="person">
+        <div class="avatar sm">${esc((names[f.requester] || "ع")[0])}</div>
+        <div class="info"><b>${esc(names[f.requester] || "عضو")}</b></div>
+        <button class="soft" data-accept="${f.id}">قبول</button>
+        <button class="ghost" data-reject="${f.id}">رفض</button>
+      </div>`).join("");
+      box.querySelectorAll("[data-accept]").forEach(b => b.onclick = async () => {
+        const f = r.data.find(x => x.id === b.dataset.accept);
+        await db.from("friendships").update({ status: "accepted" }).eq("id", b.dataset.accept);
+        notify(f.requester, "friend_accept", { by: user.id });
+        toast("تم القبول"); loadFriends();
+      });
+      box.querySelectorAll("[data-reject]").forEach(b => b.onclick = async () => {
+        await db.from("friendships").update({ status: "rejected" }).eq("id", b.dataset.reject);
+        loadFriends();
+      });
+    } else {
+      const r = await db.from("friendships").select("*").eq("requester", user.id).eq("status", "pending");
+      if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+      if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">📤</div><h3>لا توجد طلبات مرسلة</h3></div>'; return; }
+      const ids = r.data.map(f => f.addressee);
+      const p = await db.from("profiles").select("id,display_name").in("id", ids);
+      const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name);
+      box.innerHTML = r.data.map(f => `<div class="person">
+        <div class="avatar sm">${esc((names[f.addressee] || "ع")[0])}</div>
+        <div class="info"><b>${esc(names[f.addressee] || "عضو")}</b></div>
+        <button class="ghost" data-cancel="${f.id}">إلغاء</button>
+      </div>`).join("");
+      box.querySelectorAll("[data-cancel]").forEach(b => b.onclick = async () => {
+        await db.from("friendships").delete().eq("id", b.dataset.cancel);
+        loadFriends();
+      });
+    }
+  }
+
+  async function sendFriendRequest(targetId) {
+    const r = await db.from("friendships").insert({ requester: user.id, addressee: targetId });
+    if (r.error) return toast("خطأ: " + r.error.message);
+    notify(targetId, "friend_request", { by: user.id });
+    toast("تم إرسال طلب الصداقة ✅");
+    renderProfile();
+  }
+
+  // ===== MESSAGES =====
+  async function loadConversations() {
+    show("msgChatWrap", false); show("msgEmpty", true);
+    const box = $("convList");
+    box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+    const r = await db.from("private_conversations").select("*").or(`user1.eq.${user.id},user2.eq.${user.id}`).order("created_at", { ascending: false });
+    if (r.error) { box.innerHTML = `<div class="empty"><p>${esc(r.error.message)}</p></div>`; return; }
+    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">✉️</div><h3>لا توجد محادثات</h3><p>ابحث عن صديق وابدأ محادثة</p></div>'; return; }
+    const ids = r.data.map(c => c.user1 === user.id ? c.user2 : c.user1);
+    const p = await db.from("profiles").select("id,display_name").in("id", ids);
+    const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
+    box.innerHTML = r.data.map(c => {
+      const other = c.user1 === user.id ? c.user2 : c.user1;
+      return `<div class="convitem" data-conv="${c.id}" data-other="${other}">
+        <div class="avatar sm">${esc((names[other] || "ع")[0])}</div>
+        <div style="flex:1;min-width:0">
+          <div class="name">${esc(names[other] || "عضو")}</div>
+          <div class="preview">اضغط للدردشة</div>
+        </div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-conv]").forEach(el => el.onclick = () => openConversation(el.dataset.conv, el.dataset.other, names[el.dataset.other]));
+  }
+
+  async function openConversationWith(otherId) {
+    const u1 = [user.id, otherId].sort();
+    const existing = await db.from("private_conversations").select("*")
+      .or(`and(user1.eq.${u1[0]},user2.eq.${u1[1]}),and(user1.eq.${u1[1]},user2.eq.${u1[0]})`).maybeSingle();
+    let conv = existing.data;
+    if (!conv) {
+      const ins = await db.from("private_conversations").insert({ user1: user.id, user2: otherId }).select().single();
+      if (ins.error) return toast("خطأ: " + ins.error.message);
+      conv = ins.data;
+    }
+    navigate("messages");
+    setTimeout(() => {
+      document.querySelectorAll(".convitem").forEach(el => { if (el.dataset.conv === conv.id) el.click(); });
+    }, 400);
+    if (!document.querySelector(`.convitem[data-conv="${conv.id}"]`)) {
+      setTimeout(() => openConversation(conv.id, otherId), 500);
+    }
+  }
+
+  async function openConversation(convId, otherId, otherName) {
+    if (convSub) db.removeChannel(convSub);
+    currentConv = convId;
+    document.querySelectorAll(".convitem").forEach(el => el.classList.toggle("active", el.dataset.conv === convId));
+    if (!otherId) {
+      const c = await db.from("private_conversations").select("*").eq("id", convId).maybeSingle();
+      otherId = c.data.user1 === user.id ? c.data.user2 : c.data.user1;
+    }
+    if (!otherName) {
+      const p = await db.from("profiles").select("display_name").eq("id", otherId).maybeSingle();
+      otherName = p.data?.display_name || "عضو";
+    }
+    $("msgHeadName").textContent = otherName;
+    $("msgHeadStatus").textContent = "محادثة خاصة";
+    avatar($("msgHeadAvatar"), otherName);
+    show("msgEmpty", false); show("msgChatWrap", true);
+    await loadPrivateMessages(convId);
+    convSub = db.channel("conv-" + convId)
+      .on("postgres_changes", { event: "*", schema: "public", table: "private_messages", filter: `conversation_id=eq.${convId}` }, () => loadPrivateMessages(convId))
+      .subscribe();
+  }
+
+  async function loadPrivateMessages(convId) {
+    const box = $("msgChat");
+    const r = await db.from("private_messages").select("*").eq("conversation_id", convId).eq("is_deleted", false).order("created_at").limit(200);
+    if (r.error) { box.innerHTML = `<div class="muted">${esc(r.error.message)}</div>`; return; }
+    const ids = [...new Set(r.data.map(x => x.sender_id))];
+    const p = ids.length ? await db.from("profiles").select("id,display_name").in("id", ids) : { data: [] };
+    const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
+    box.innerHTML = r.data.map(m => {
+      const me = m.sender_id === user.id;
+      return `<div class="msg ${me ? "me" : ""}">
+        ${!me ? `<div class="avatar sm">${esc((names[m.sender_id] || "ع")[0])}</div>` : ""}
+        <div>
+          <div class="meta">${esc(names[m.sender_id] || "عضو")} · ${fmt(m.created_at)}</div>
+          <div class="bubble">${esc(m.content)}</div>
+        </div>
+      </div>`;
+    }).join("") || '<div class="empty"><div class="icon">💬</div><h3>ابدأ الدردشة</h3><p>اكتب أول رسالة</p></div>';
+    box.scrollTop = box.scrollHeight;
+  }
+
+  $("msgSend").onclick = async () => {
+    const c = $("msgInput").value.trim();
+    if (!c || !currentConv) return;
+    const conv = await db.from("private_conversations").select("*").eq("id", currentConv).maybeSingle();
+    const r = await db.from("private_messages").insert({ conversation_id: currentConv, sender_id: user.id, content: c });
+    if (r.error) return toast("خطأ: " + r.error.message);
+    if (conv.data) {
+      const other = conv.data.user1 === user.id ? conv.data.user2 : conv.data.user1;
+      notify(other, "message", { conversation_id: currentConv });
+    }
+    $("msgInput").value = "";
+  };
+  $("msgInput").onkeydown = (e) => { if (e.key === "Enter") $("msgSend").click(); };
+  $("msgClose").onclick = () => { if (convSub) { db.removeChannel(convSub); convSub = null; } currentConv = null; show("msgChatWrap", false); show("msgEmpty", true); };
+  $("msgEmojiBtn").onclick = (e) => showEmojiPicker(e.target, (em) => { $("msgInput").value += em; $("msgInput").focus(); });
+
   // ===== ROOMS =====
   async function loadRooms() {
-    show("roomChatWrap", false);
-    show("roomEmpty", true);
+    show("roomChatWrap", false); show("roomEmpty", true);
     const isAdmin = role === "owner" || role === "admin";
     show("newRoomBtn", isAdmin);
     const box = $("roomsList");
     box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
     const r = await db.from("rooms").select("*").order("created_at", { ascending: false });
     if (r.error) { box.innerHTML = `<div class="muted tiny">${esc(r.error.message)}</div>`; return; }
-    if (!r.data.length) {
-      box.innerHTML = '<div class="empty tiny"><div class="icon">💬</div><h3>لا توجد غرف</h3>' + (isAdmin ? '<p>أنشئ أول غرفة</p>' : '') + '</div>';
-      return;
-    }
+    if (!r.data.length) { box.innerHTML = '<div class="empty tiny"><div class="icon">💬</div><h3>لا توجد غرف</h3>' + (isAdmin ? '<p>أنشئ أول غرفة</p>' : '') + '</div>'; return; }
     box.innerHTML = r.data.map(rm => `
       <div class="roomitem" data-enter="${rm.id}">
         <div class="hash">#</div>
@@ -770,7 +968,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
           <div class="name">${esc(rm.name)}</div>
           <div class="desc">${esc(rm.description || "غرفة دردشة")}</div>
         </div>
-        ${(isAdmin || rm.created_by === user.id) ? `<button class="ghost" data-delroom="${rm.id}" onclick="event.stopPropagation()">🗑️</button>` : ""}
+        ${(isAdmin || rm.created_by === user.id) ? `<button class="ghost" data-delroom="${rm.id}">🗑️</button>` : ""}
       </div>
     `).join("");
     box.querySelectorAll("[data-enter]").forEach(el => el.onclick = () => enterRoom(el.dataset.enter));
@@ -782,18 +980,18 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     });
   }
 
-  $("newRoomBtn").onclick = () => show("roomCreateBox", !$("roomCreateBox").classList.contains("hidden") === false ? true : !$("roomCreateBox").classList.contains("hidden"));
   $("newRoomBtn").onclick = () => $("roomCreateBox").classList.toggle("hidden");
   $("cancelRoom").onclick = () => $("roomCreateBox").classList.add("hidden");
   $("createRoom").onclick = async () => {
     const name = $("roomName").value.trim(), desc = $("roomDesc").value.trim();
     if (!name) return toast("اكتب اسم الغرفة");
-    const r = await db.from("rooms").insert({ name, description: desc, created_by: user.id });
+    const r = await db.from("rooms").insert({ name, description: desc, created_by: user.id }).select().single();
     if (r.error) return toast("خطأ: " + r.error.message);
     $("roomName").value = ""; $("roomDesc").value = "";
     $("roomCreateBox").classList.add("hidden");
-    loadRooms();
     toast("تم إنشاء الغرفة ✅");
+    await loadRooms();
+    enterRoom(r.data.id);
   };
 
   async function enterRoom(roomId) {
@@ -802,19 +1000,26 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     if (rm.error || !rm.data) return toast("تعذر فتح الغرفة");
     $("roomViewName").textContent = rm.data.name;
     $("roomViewDesc").textContent = rm.data.description || "";
-    show("roomEmpty", false);
-    show("roomChatWrap", true);
-
+    show("roomEmpty", false); show("roomChatWrap", true);
+    document.querySelectorAll(".roomitem").forEach(el => el.classList.toggle("active", el.dataset.enter === roomId));
     await db.from("room_members").upsert({ room_id: roomId, user_id: user.id });
     const ban = await db.from("room_bans").select("user_id").eq("room_id", roomId).eq("user_id", user.id).maybeSingle();
     const banned = !!ban.data;
     show("roomBannedNotice", banned);
     $("roomInputRow").style.display = banned ? "none" : "flex";
-
+    await loadRoomStats(roomId);
     await loadRoomMessages(roomId);
-
     if (roomSub) db.removeChannel(roomSub);
     roomSub = db.channel("room-" + roomId).on("postgres_changes", { event: "*", schema: "public", table: "room_messages", filter: `room_id=eq.${roomId}` }, () => loadRoomMessages(roomId)).subscribe();
+  }
+
+  async function loadRoomStats(roomId) {
+    const m = await db.from("room_members").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
+    const mo = await db.from("room_moderators").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
+    const b = await db.from("room_bans").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
+    say("roomMembersCount", m.count ?? 0);
+    say("roomModsCount", mo.count ?? 0);
+    say("roomBansCount", b.count ?? 0);
   }
 
   async function loadRoomMessages(roomId) {
@@ -824,19 +1029,19 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     const ids = [...new Set(r.data.map(x => x.user_id))];
     const p = ids.length ? await db.from("profiles").select("id,display_name").in("id", ids) : { data: [] };
     const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
+    const rl = await db.from("user_roles").select("user_id,role").in("user_id", ids);
+    const rmap = {}; (rl.data || []).forEach(x => rmap[x.user_id] = x.role);
     box.innerHTML = r.data.map(m => {
       const me = m.user_id === user.id;
       const canDel = me || role === "owner" || role === "admin";
-      return `
-        <div class="msg ${me ? "me" : ""}">
-          ${!me ? `<div class="avatar sm">${esc((names[m.user_id] || "ع")[0])}</div>` : ""}
-          <div>
-            <div class="meta">${esc(names[m.user_id] || "عضو")} · ${fmt(m.created_at)}</div>
-            <div class="bubble">${esc(m.content)}</div>
-            ${canDel ? `<div class="actions"><button data-delmsg="${m.id}">حذف</button></div>` : ""}
-          </div>
+      return `<div class="msg ${me ? "me" : ""}">
+        ${!me ? `<div class="avatar sm">${esc((names[m.user_id] || "ع")[0])}</div>` : ""}
+        <div>
+          <div class="meta">${esc(names[m.user_id] || "عضو")} ${badge(rmap[m.user_id] || "member")} · ${fmt(m.created_at)}</div>
+          <div class="bubble">${esc(m.content)}</div>
+          ${canDel ? `<div class="actions"><button data-delmsg="${m.id}">حذف</button></div>` : ""}
         </div>
-      `;
+      </div>`;
     }).join("") || '<div class="empty"><div class="icon">💬</div><h3>ابدأ الدردشة</h3><p>اكتب أول رسالة</p></div>';
     box.scrollTop = box.scrollHeight;
     box.querySelectorAll("[data-delmsg]").forEach(b => b.onclick = async () => {
@@ -853,7 +1058,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     $("roomInput").value = "";
   };
   $("roomInput").onkeydown = (e) => { if (e.key === "Enter") $("roomSend").click(); };
-  $("roomLeave").onclick = () => { if (roomSub) { db.removeChannel(roomSub); roomSub = null; } currentRoom = null; loadRooms(); };
+  $("roomEmojiBtn").onclick = (e) => showEmojiPicker(e.target, (em) => { $("roomInput").value += em; $("roomInput").focus(); });
+  $("roomLeave").onclick = () => {
+    if (roomSub) { db.removeChannel(roomSub); roomSub = null; }
+    currentRoom = null;
+    show("roomChatWrap", false); show("roomEmpty", true);
+    document.querySelectorAll(".roomitem").forEach(el => el.classList.remove("active"));
+    loadRooms();
+  };
 
   // ===== DISCOVER =====
   $("searchPeople").onclick = async () => {
@@ -865,13 +1077,13 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     const res = await r;
     if (res.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(res.error.message)}</p></div>`; return; }
     if (!res.data.length) { box.innerHTML = '<div class="empty"><div class="icon">🔍</div><h3>لا نتائج</h3><p>جرّب كلمة تانية</p></div>'; return; }
+    const ids = res.data.map(x => x.id);
+    const rl = await db.from("user_roles").select("user_id,role").in("user_id", ids);
+    const rmap = {}; (rl.data || []).forEach(x => rmap[x.user_id] = x.role);
     box.innerHTML = res.data.map(p => `
       <div class="person">
         <div class="avatar sm">${esc((p.display_name || "ع")[0])}</div>
-        <div class="info">
-          <b>${esc(p.display_name)}</b>
-          <small>${esc(p.bio || "عضو في لمتنا")}</small>
-        </div>
+        <div class="info"><b>${esc(p.display_name)} ${badge(rmap[p.id] || "member")}</b><small>${esc(p.bio || "عضو في لمتنا")}</small></div>
         <button class="soft" data-view="${p.id}">عرض</button>
       </div>
     `).join("");
@@ -885,7 +1097,8 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     const r = await db.from("notifications").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50);
     if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
     if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">🔔</div><h3>لا توجد إشعارات</h3></div>'; return; }
-    box.innerHTML = r.data.map(n => `<div class="notice"><b>${esc(n.type)}</b> · <span class="muted tiny">${fmt(n.created_at)}</span></div>`).join("");
+    const typeLabels = { friend_request: "طلب صداقة جديد", friend_accept: "تم قبول طلب الصداقة", like: "إعجاب بمنشورك", comment: "تعليق على منشورك", message: "رسالة جديدة", like_post: "إعجاب", comment_post: "تعليق" };
+    box.innerHTML = r.data.map(n => `<div class="notice"><b>${esc(typeLabels[n.type] || n.type)}</b> · <span class="muted tiny">${fmt(n.created_at)}</span></div>`).join("");
   }
 
   // ===== PROFILE =====
@@ -894,10 +1107,33 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     const p = uid === user.id ? profile : (await db.from("profiles").select("*").eq("id", uid).maybeSingle()).data;
     if (!p) { $("profileContent").innerHTML = '<div class="empty"><h3>لا يوجد مستخدم</h3></div>'; return; }
     const name = p.display_name || "عضو";
+    const rl = uid === user.id ? role : ((await db.from("user_roles").select("role").eq("user_id", uid).maybeSingle()).data?.role || "member");
     say("profileTitle", name);
     say("profileMeta", uid === user.id ? "ملفك الشخصي" : "عضو في لمتنا");
     say("profileBioText", p.bio || "لسه مفيش نبذة شخصية.");
     avatar($("profileAvatar"), name);
+    $("profileBadge").innerHTML = badge(rl);
+
+    // Actions
+    const actions = $("profileActions");
+    if (uid !== user.id) {
+      const fr = await db.from("friendships").select("*").or(`and(requester.eq.${user.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${user.id})`).maybeSingle();
+      const f = fr.data;
+      if (!f) actions.innerHTML = `<button id="addFriendBtn" class="soft">➕ إضافة صديق</button>`;
+      else if (f.status === "pending" && f.requester === user.id) actions.innerHTML = `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
+      else if (f.status === "pending" && f.addressee === user.id) actions.innerHTML = `<button class="soft" id="acceptFriendBtn">✅ قبول الصداقة</button>`;
+      else if (f.status === "accepted") actions.innerHTML = `<button class="soft" id="messageFriendBtn">💬 مراسلة</button>`;
+      else actions.innerHTML = `<button class="soft" id="addFriendBtn">➕ إضافة صديق</button>`;
+      if ($("addFriendBtn")) $("addFriendBtn").onclick = () => sendFriendRequest(uid);
+      if ($("acceptFriendBtn")) $("acceptFriendBtn").onclick = async () => {
+        await db.from("friendships").update({ status: "accepted" }).eq("id", f.id);
+        notify(uid, "friend_accept", { by: user.id });
+        renderProfile();
+      };
+      if ($("messageFriendBtn")) $("messageFriendBtn").onclick = () => openConversationWith(uid);
+    } else {
+      actions.innerHTML = "";
+    }
 
     document.querySelectorAll("[data-ptab]").forEach(b => {
       b.classList.toggle("active", b.dataset.ptab === profileTab);
@@ -932,9 +1168,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     if (r.error) return say("saveMsg", "خطأ: " + r.error.message);
     profile = r.data; say("saveMsg", "تم الحفظ ✅");
     say("sideName", dn);
-    avatar($("sideAvatar"), dn);
-    avatar($("topAvatar"), dn);
-    avatar($("composerAvatar"), dn);
+    avatar($("sideAvatar"), dn); avatar($("topAvatar"), dn); avatar($("composerAvatar"), dn);
     setTimeout(() => say("saveMsg", ""), 2000);
   };
 
@@ -960,7 +1194,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       if (error) throw error;
       chat.innerHTML += `<div class="aimsg ai">${esc(data?.reply || "لا رد.")}</div>`;
     } catch (e) {
-      chat.innerHTML += `<div class="aimsg ai">⚠️ المساعد غير مفعّل حاليًا. (${esc(e.message || e)})</div>`;
+      chat.innerHTML += `<div class="aimsg ai">⚠️ المساعد غير مفعّل حاليًا.</div>`;
     }
     chat.scrollTop = chat.scrollHeight;
   }
@@ -977,7 +1211,6 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     say("postCount", pc.count ?? "—");
     say("roomCount", rc.count ?? "—");
     say("reportCount", rpc.count ?? "—");
-
     const m = await db.from("profiles").select("id,display_name,is_banned").limit(200);
     const roles = await db.from("user_roles").select("user_id,role");
     const rmap = {}; (roles.data || []).forEach(r => rmap[r.user_id] = r.role);
@@ -985,36 +1218,30 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       <div class="person">
         <div class="avatar sm">${esc((u.display_name || "ع")[0])}</div>
         <div class="info">
-          <b>${esc(u.display_name)} <span class="muted tiny">${rmap[u.id] || "member"}</span></b>
+          <b>${esc(u.display_name)} ${badge(rmap[u.id] || "member")}</b>
           ${u.is_banned ? '<small style="color:var(--danger)">محظور</small>' : ''}
         </div>
-        ${role === "owner" ? `<button class="soft" data-role="${u.id}">تغيير الدور</button><button class="ghost danger" data-ban="${u.id}">${u.is_banned ? "فك الحظر" : "حظر"}</button>` : ""}
+        ${role === "owner" ? `<button class="soft" data-role="${u.id}">الدور</button><button class="ghost" data-ban="${u.id}">${u.is_banned ? "فك الحظر" : "حظر"}</button>` : ""}
       </div>
     `).join("") || '<div class="empty"><h3>لا يوجد أعضاء</h3></div>';
-
     document.querySelectorAll("[data-role]").forEach(b => b.onclick = async () => {
-      const r = prompt("الدور الجديد (owner/admin/moderator/member):", rmap[b.dataset.role] || "member");
-      if (!r || !["owner", "admin", "moderator", "member"].includes(r)) return;
-      const z = await db.from("user_roles").upsert({ user_id: b.dataset.role, role: r });
-      if (z.error) return toast("خطأ: " + z.error.message);
-      toast("تم التحديث");
-      loadAdmin();
+      openModal(`<h3>تغيير الدور</h3><p class="muted">اختر الدور الجديد</p><div class="col" style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><button data-pick="owner" class="soft">مالك</button><button data-pick="admin" class="soft">مشرف</button><button data-pick="moderator" class="soft">مشرف غرفة</button><button data-pick="member" class="soft">عضو</button><button class="outline" id="mClose">إلغاء</button></div>`);
+      $("mClose").onclick = closeModal;
+      document.querySelectorAll("[data-pick]").forEach(pb => pb.onclick = async () => {
+        const z = await db.from("user_roles").upsert({ user_id: b.dataset.role, role: pb.dataset.pick });
+        closeModal();
+        if (z.error) return toast("خطأ: " + z.error.message);
+        toast("تم التحديث"); loadAdmin();
+      });
     });
     document.querySelectorAll("[data-ban]").forEach(b => b.onclick = async () => {
       const target = m.data.find(x => x.id === b.dataset.ban);
       const z = await db.from("profiles").update({ is_banned: !target.is_banned }).eq("id", b.dataset.ban);
       if (z.error) return toast("خطأ: " + z.error.message);
-      toast(target.is_banned ? "تم فك الحظر" : "تم الحظر");
-      loadAdmin();
+      toast(target.is_banned ? "تم فك الحظر" : "تم الحظر"); loadAdmin();
     });
-
     const reps = await db.from("reports").select("*").order("created_at", { ascending: false }).limit(50);
-    $("reportsList").innerHTML = (reps.data || []).map(rp => `
-      <div class="notice">
-        <b>${esc(rp.target_type)}</b> · ${esc(rp.reason || "")} · <span class="muted tiny">${fmt(rp.created_at)}</span>
-        <span class="tiny">[${esc(rp.status)}]</span>
-      </div>
-    `).join("") || '<div class="empty"><h3>لا توجد بلاغات</h3></div>';
+    $("reportsList").innerHTML = (reps.data || []).map(rp => `<div class="notice"><b>${esc(rp.target_type)}</b> · ${esc(rp.reason || "")} · <span class="muted tiny">${fmt(rp.created_at)}</span> <span class="tiny">[${esc(rp.status)}]</span></div>`).join("") || '<div class="empty"><h3>لا توجد بلاغات</h3></div>';
   }
 
   // ===== BOOT =====
