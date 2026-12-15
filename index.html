@@ -11,224 +11,586 @@
 :root{
   --bg:#f0f2f8;--bg2:#e6e9f3;--panel:#ffffff;--panel2:#fafbfe;
   --ink:#141828;--ink2:#3a4258;--muted:#7b8299;--line:#e2e6f0;
-  --brand:#6c5ce7;--brand2:#a29bfe;--soft:#eeebff;
-  --ok:#00b894;--danger:#e74c3c;--warn:#f39c12;
+  --brand:#6c5ce7;--brand2:#a29bfe;--brand3:#fd79a8;--soft:#eeebff;
+  --ok:#00b894;--danger:#e74c3c;--warn:#f39c12;--info:#74b9ff;
   --shadow-sm:0 2px 8px rgba(20,26,45,.06);
   --shadow-md:0 8px 24px rgba(20,26,45,.09);
   --shadow-lg:0 16px 40px rgba(20,26,45,.14);
   --radius:16px;--radius-sm:12px;
+  --grad:linear-gradient(135deg,var(--brand),var(--brand3));
 }
 [data-theme=dark]{
   --bg:#0a0d15;--bg2:#121724;--panel:#151a29;--panel2:#1b2135;
   --ink:#eef1fa;--ink2:#c5cbe0;--muted:#8a92ad;--line:#242b40;
-  --brand:#a29bfe;--brand2:#6c5ce7;--soft:#2a2548;
+  --brand:#a29bfe;--brand2:#6c5ce7;--brand3:#fd79a8;--soft:#2a2548;
   --shadow-sm:0 2px 8px rgba(0,0,0,.3);
   --shadow-md:0 8px 24px rgba(0,0,0,.4);
   --shadow-lg:0 16px 40px rgba(0,0,0,.5);
 }
+[data-theme=deep]{
+  --bg:#05070d;--bg2:#0a0e1a;--panel:#0f1320;--panel2:#141a2c;
+  --ink:#d8dce8;--ink2:#a8b0c8;--muted:#6b7391;--line:#1a2138;
+  --brand:#8b7ff5;--brand2:#6c5ce7;--brand3:#fd79a8;--soft:#1f1b3a;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.5);
+  --shadow-md:0 8px 24px rgba(0,0,0,.6);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.7);
+}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Arial,Tahoma,sans-serif;font-size:14px;transition:background .2s,color .2s;overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Cairo',Arial,Tahoma,sans-serif;font-size:14px;
+  transition:background .3s,color .3s;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
 button,input,textarea,select{font-family:inherit;font-size:inherit}
-button{border:0;border-radius:12px;padding:10px 16px;background:var(--brand);color:#fff;cursor:pointer;font-weight:700;transition:transform .1s,box-shadow .2s,opacity .2s}
-button:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
-button:active{transform:translateY(0)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button{
+  border:0;border-radius:12px;padding:10px 16px;background:var(--grad);
+  color:#fff;cursor:pointer;font-weight:700;
+  transition:transform .12s,box-shadow .2s,opacity .2s,filter .15s;
+  position:relative;overflow:hidden;
+}
+button:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);filter:brightness(1.05)}
+button:active{transform:translateY(0) scale(.98)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:grayscale(.5)}
 button.outline{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-button.outline:hover{border-color:var(--brand);color:var(--brand)}
-button.soft{background:var(--soft);color:var(--brand)}
-button.ghost{background:transparent;color:var(--muted);padding:8px}
-button.ghost:hover{color:var(--brand);background:var(--soft)}
-button.danger{background:var(--danger)}
+button.outline:hover{border-color:var(--brand);color:var(--brand);filter:none}
+button.soft{background:var(--soft);color:var(--brand);filter:none}
+button.ghost{background:transparent;color:var(--muted);padding:8px;filter:none}
+button.ghost:hover{color:var(--brand);background:var(--soft);box-shadow:none;transform:none}
+button.danger{background:linear-gradient(135deg,#e74c3c,#c0392b);filter:none}
 button.icon{width:40px;height:40px;padding:0;display:grid;place-items:center}
-input,textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);margin:6px 0;transition:border-color .2s}
-input:focus,textarea:focus,select:focus{outline:0;border-color:var(--brand)}
+input,textarea,select{
+  width:100%;padding:12px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--panel);color:var(--ink);
+  margin:6px 0;transition:border-color .2s,box-shadow .2s;
+}
+input:focus,textarea:focus,select:focus{
+  outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--soft);
+}
 textarea{min-height:100px;resize:vertical;line-height:1.7}
+select{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(10px) 50%,calc(15px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:30px}
 .muted{color:var(--muted)}.tiny{font-size:12px}.small{font-size:13px}
 .hidden{display:none!important}
 .row{display:flex;align-items:center;gap:10px}
 .row.between{justify-content:space-between}
 .row.wrap{flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:10px}
 .center{text-align:center}
+.grow{flex:1}
 
-#auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,rgba(108,92,231,.18),transparent 60%),var(--bg)}
-.authcard{width:100%;max-width:440px;background:var(--panel);border-radius:24px;padding:36px 32px;box-shadow:var(--shadow-lg);border:1px solid var(--line);animation:pop .4s ease}
-@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
-.brand{font-size:32px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
-.brandtag{font-size:12px;color:var(--muted);margin-top:4px}
-.notice{padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--brand);margin:10px 0;font-size:13px;border-right:3px solid var(--brand)}
+/* ===== AUTH ===== */
+#auth{
+  min-height:100vh;display:grid;place-items:center;padding:20px;
+  background:
+    radial-gradient(ellipse at top left,rgba(108,92,231,.2),transparent 55%),
+    radial-gradient(ellipse at bottom right,rgba(253,121,168,.15),transparent 55%),
+    var(--bg);
+}
+.authcard{
+  width:100%;max-width:440px;background:var(--panel);
+  border-radius:24px;padding:36px 32px;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  animation:pop .5s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(20px)}to{opacity:1;transform:none}}
+.brand{
+  font-size:34px;font-weight:900;letter-spacing:-1.5px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;display:inline-block;
+}
+.brandtag{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
+.notice{
+  padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--brand);
+  margin:10px 0;font-size:13px;border-right:3px solid var(--brand;animation:slideIn .3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .notice.danger{background:#ffe7e5;color:#c0392b;border-color:var(--danger)}
 .notice.ok{background:#d8f5ec;color:#00805f;border-color:var(--ok)}
 [data-theme=dark] .notice.danger{background:#3a1c1a;color:#ff9b91}
 [data-theme=dark] .notice.ok{background:#0e2a22;color:#4ce0b3}
-.fieldlabel{font-size:12px;color:var(--muted);display:block;margin-top:14px;font-weight:600;margin-bottom:-4px}
+[data-theme=deep] .notice.danger{background:#2a1312;color:#ff9b91}
+[data-theme=deep] .notice.ok{background:#0a1f19;color:#4ce0b3}
+.fieldlabel{font-size:12px;color:var(--muted);display:block;margin-top:14px;font-weight:700;margin-bottom:2px}
 
+/* ===== APP SHELL ===== */
 .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-@media(max-width:900px){.app{grid-template-columns:1fr;padding-bottom:72px}}
-.sidebar{background:var(--panel);border-left:1px solid var(--line);height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:18px 12px;z-index:30}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding-bottom:76px}}
+
+.sidebar{
+  background:var(--panel);border-left:1px solid var(--line);
+  height:100vh;position:sticky;top:0;display:flex;flex-direction:column;
+  padding:18px 12px;z-index:30;
+}
 @media(max-width:900px){.sidebar{display:none}}
 .sidebar .brand{padding:0 10px 18px;font-size:24px}
-.snav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
-.snav .navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:transparent;color:var(--ink2);padding:12px 14px;border-radius:12px;font-weight:600;font-size:14.5px;position:relative;transition:background .15s,color .15s}
-.snav .navbtn:hover{background:var(--bg2);color:var(--ink);transform:none;box-shadow:none}
+.snav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto;padding:4px}
+.snav .navbtn{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+  background:transparent;color:var(--ink2);padding:12px 14px;border-radius:12px;
+  font-weight:600;font-size:14.5px;position:relative;
+  transition:background .15s,color .15s,transform .1s;
+}
+.snav .navbtn:hover{background:var(--bg2);color:var(--ink);transform:translateX(-2px);box-shadow:none;filter:none}
 .snav .navbtn.active{background:var(--soft);color:var(--brand)}
-.snav .navbtn.active::before{content:'';position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:4px;height:22px;background:var(--brand);border-radius:4px 0 0 4px}
-.navicon{width:24px;height:24px;display:grid;place-items:center;font-size:18px}
+.snav .navbtn.active::before{
+  content:'';position:absolute;right:-12px;top:50%;transform:translateY(-50%);
+  width:4px;height:22px;background:var(--brand);border-radius:4px 0 0 4px;
+}
+.snav .navbtn .badge-count{
+  margin-right:auto;background:var(--danger);color:#fff;
+  font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px;min-width:18px;text-align:center;
+}
+.navicon{width:24px;height:24px;display:grid;place-items:center;font-size:18px;flex:none}
 .sbottom{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-.userchip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .15s}
+.userchip{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;
+  cursor:pointer;transition:background .15s;
+}
 .userchip:hover{background:var(--bg2)}
 .userchip .info{flex:1;min-width:0}
 .userchip .info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .userchip .info small{font-size:11px;color:var(--muted)}
-.mobilebar{display:none;position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 14px;align-items:center;gap:10px}
+
+.mobilebar{
+  display:none;position:sticky;top:0;z-index:40;
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:10px 14px;align-items:center;gap:10px;
+}
 @media(max-width:900px){.mobilebar{display:flex}}
 .mobilebar .brand{font-size:20px;padding:0}
-.bottomnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px;z-index:40;grid-template-columns:repeat(5,1fr)}
+
+.bottomnav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:var(--panel);border-top:1px solid var(--line);
+  padding:6px 4px;z-index:40;grid-template-columns:repeat(5,1fr);
+  box-shadow:0 -4px 20px rgba(0,0,0,.08);
+}
 @media(max-width:900px){.bottomnav{display:grid}}
-.bottomnav button{background:transparent;color:var(--muted);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;border-radius:10px}
+.bottomnav button{
+  background:transparent;color:var(--muted);padding:8px 4px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:600;border-radius:10px;filter:none;
+}
 .bottomnav button .navicon{font-size:20px}
-.bottomnav button.active{color:var(--brand)}
+.bottomnav button.active{color:var(--brand);background:var(--soft)}
+.bottomnav button:hover{transform:none;box-shadow:none}
+
+/* ===== MAIN ===== */
 .main{padding:24px 28px;max-width:1100px;width:100%;margin:0 auto}
 @media(max-width:900px){.main{padding:14px}}
 .page-title{font-size:24px;font-weight:800;margin:0 0 4px;letter-spacing:-.5px}
 .page-desc{color:var(--muted);margin:0 0 20px;font-size:13.5px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm);
+}
 .panel h3{margin:0 0 14px;font-size:16px;font-weight:700}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none;font-size:15px}
+
+/* ===== AVATAR ===== */
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--grad);color:#fff;
+  display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none;
+  font-size:15px;box-shadow:var(--shadow-sm);
+}
 .avatar.sm{width:32px;height:32px;font-size:12px}
-.avatar.lg{width:88px;height:88px;font-size:30px;border:4px solid var(--panel);box-shadow:var(--shadow-md)}
+.avatar.lg{width:88px;height:88px;font-size:32px;border:4px solid var(--panel);box-shadow:var(--shadow-md)}
+.avatar img{width:100%;height:100%;object-fit:cover}
 
-.page{animation:pageIn .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.page-out{animation:pageOut .2s forwards}
-@keyframes pageOut{to{opacity:0;transform:translateY(-8px)}}
+/* ===== PAGE TRANSITIONS ===== */
+.page{animation:pageIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page-out{animation:pageOut .22s cubic-bezier(.4,0,1,1) forwards}
+@keyframes pageOut{to{opacity:0;transform:translateY(-10px)}}
 
+/* ===== FEED ===== */
 .feed{display:flex;flex-direction:column;gap:14px}
-.post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);animation:cardIn .35s ease both}
-@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.post{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);
+  animation:cardIn .4s cubic-bezier(.2,.8,.2,1) both;
+  transition:box-shadow .2s,transform .2s;
+}
+.post:hover{box-shadow:var(--shadow-md)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 .posthead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.postname{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:6px}
-.postmeta{font-size:11.5px;color:var(--muted)}
-.postbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14.5px;color:var(--ink);margin-bottom:14px}
-.postactions{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-.postactions button{flex:1;background:transparent;color:var(--muted);padding:8px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
-.postactions button:hover{background:var(--bg2);color:var(--brand);transform:none;box-shadow:none}
-.postactions button.liked{color:var(--danger)}
+.postname{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.postmeta{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.postbody{
+  white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;
+  font-size:14.5px;color:var(--ink);margin-bottom:14px;
+}
+.postimage{width:100%;max-height:500px;object-fit:cover;border-radius:12px;margin-bottom:14px;cursor:pointer;transition:transform .2s}
+.postimage:hover{transform:scale(1.01)}
+.postvideo{width:100%;border-radius:12px;margin-bottom:14px}
+.postactions{
+  display:flex;gap:6px;border-top:1px solid var(--line);
+  padding-top:10px;margin-top:4px;flex-wrap:wrap;
+}
+.postactions button{
+  flex:1;min-width:80px;background:transparent;color:var(--muted);
+  padding:8px;font-size:13px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:10px;
+}
+.postactions button:hover{background:var(--bg2);color:var(--brand);transform:none;box-shadow:none;filter:none}
+.postactions button.active{color:var(--danger);font-weight:800}
+.reactions-bar{
+  display:flex;gap:2px;padding:6px 12px;background:var(--bg2);
+  border-radius:20px;margin-top:-10px;margin-bottom:10px;
+}
+.reactions-bar .r{
+  padding:4px 8px;font-size:18px;cursor:pointer;border-radius:50%;
+  transition:transform .15s,background .15s;line-height:1;
+}
+.reactions-bar .r:hover{transform:scale(1.3);background:var(--panel)}
+.reactions-bar .r.picked{background:var(--soft)}
 .comment-box{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;animation:cardIn .25s ease}
-.comment{display:flex;gap:8px;padding:8px 0}
+.comment{display:flex;gap:8px;padding:8px 0;position:relative}
+.comment.reply{padding-right:36px}
 .comment .content{flex:1;font-size:13.5px;line-height:1.6}
-.composer{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
-.composer .row{gap:12px}
-.composer textarea{border:0;background:var(--bg2);margin:0;flex:1;min-height:60px;padding:12px 16px;font-size:14px}
+.composer{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-bottom:18px;box-shadow:var(--shadow-sm);
+}
+.composer .row{gap:12px;align-items:flex-start}
+.composer textarea{
+  border:0;background:var(--bg2);margin:0;flex:1;min-height:60px;
+  padding:12px 16px;font-size:14px;border-radius:12px;
+}
 .composer textarea:focus{background:var(--panel2);box-shadow:0 0 0 2px var(--brand)}
-.composer .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.composer .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
 
-.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:800;vertical-align:middle}
-.badge.owner{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff}
+/* ===== BADGES ===== */
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:20px;
+  font-size:10.5px;font-weight:800;vertical-align:middle;line-height:1.4;
+}
+.badge.owner{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;box-shadow:0 2px 6px rgba(243,156,18,.4)}
 .badge.admin{background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff}
 .badge.mod{background:linear-gradient(135deg,#00b894,#55efc4);color:#fff}
+.badge.level{background:var(--grad);color:#fff}
 .badge.member{background:var(--bg2);color:var(--muted)}
+.badge.locked{background:var(--danger);color:#fff}
 
+/* ===== ROOMS ===== */
 .rooms-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;min-height:70vh}
 @media(max-width:900px){.rooms-layout{grid-template-columns:1fr}}
-.roomlist{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm);max-height:75vh;overflow:auto}
-.roomlist h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:700}
-.roomitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:4px;transition:background .15s,transform .1s}
+.roomlist{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow-sm);max-height:75vh;overflow:auto;
+}
+.roomlist h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.roomitem{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:12px;cursor:pointer;margin-bottom:4px;
+  transition:background .15s,transform .1s;
+}
 .roomitem:hover{background:var(--bg2);transform:translateX(-2px)}
 .roomitem.active{background:var(--soft);color:var(--brand)}
-.roomitem .name{font-weight:700;font-size:13.5px}
+.roomitem .name{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:5px}
 .roomitem .desc{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.roomitem .hash{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
-.roomchat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-sm);max-height:75vh}
+.roomitem .hash{
+  width:34px;height:34px;border-radius:10px;background:var(--soft);
+  color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;
+}
+.roomchat{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:var(--shadow-sm);max-height:75vh;
+}
 .roomhead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.roomhead .name{font-weight:800;font-size:16px}
+.roomhead .name{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}
 .roomhead .desc{font-size:12px;color:var(--muted)}
-.roomstats{display:flex;gap:14px;padding:10px 18px;background:var(--bg2);font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.roomstats{
+  display:flex;gap:14px;padding:10px 18px;background:var(--bg2);
+  font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);
+  flex-wrap:wrap;align-items:center;
+}
 .roomstats b{color:var(--ink);font-weight:700}
 .chatbox{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{display:flex;gap:10px;max-width:80%;animation:cardIn .3s ease}
 .msg.me{margin-right:auto;flex-direction:row-reverse}
-.msg .bubble{background:var(--bg2);padding:10px 14px;border-radius:16px 16px 16px 4px;font-size:14px;line-height:1.6;max-width:100%;overflow-wrap:anywhere}
-.msg.me .bubble{background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px}
-.msg .meta{font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600}
+.msg .bubble{
+  background:var(--bg2);padding:10px 14px;
+  border-radius:16px 16px 16px 4px;
+  font-size:14px;line-height:1.6;max-width:100%;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.msg.me .bubble{background:var(--grad);color:#fff;border-radius:16px 16px 4px 16px}
+.msg .meta{font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:600;display:flex;align-items:center;gap:5px}
 .msg .actions{display:flex;gap:4px;margin-top:4px}
-.msg .actions button{background:transparent;padding:2px 6px;font-size:11px;color:var(--muted)}
+.msg .actions button{background:transparent;padding:2px 6px;font-size:11px;color:var(--muted);filter:none}
 .msg .actions button:hover{color:var(--danger);background:transparent;box-shadow:none;transform:none}
-.chatinput{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.chatinput{
+  padding:12px 16px;border-top:1px solid var(--line);
+  display:flex;gap:8px;align-items:center;
+}
 .chatinput input{flex:1;margin:0}
 .chatinput button{padding:10px 18px}
-.chatinput .emoji-btn{background:transparent;color:var(--muted);padding:8px;font-size:20px;box-shadow:none}
+.chatinput .emoji-btn{
+  background:transparent;color:var(--muted);padding:8px;font-size:20px;
+  box-shadow:none;filter:none;
+}
 .chatinput .emoji-btn:hover{color:var(--brand);background:var(--soft);transform:none;box-shadow:none}
+.typing-indicator{font-size:12px;color:var(--muted);padding:0 16px 8px;font-style:italic}
 
-.person{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;transition:background .15s}
+/* ===== LISTS ===== */
+.person{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  border-radius:12px;transition:background .15s;
+}
 .person:hover{background:var(--bg2)}
 .person .info{flex:1;min-width:0}
-.person .info b{font-size:14px;display:block}
+.person .info b{font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .person .info small{font-size:12px;color:var(--muted)}
 
-.profilehead{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;animation:cardIn .3s ease}
-.cover{height:160px;background:linear-gradient(135deg,var(--brand),var(--brand2));position:relative}
-.cover::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.25),transparent 60%)}
-.profilebar{padding:0 24px 20px;margin-top:-44px;position:relative}
+/* ===== PROFILE ===== */
+.profilehead{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);margin-bottom:16px;
+  animation:cardIn .35s ease;
+}
+.cover{
+  height:180px;background:var(--grad);position:relative;
+  background-size:cover;background-position:center;
+}
+.cover::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.2),transparent 60%);
+}
+.profilebar{padding:0 24px 20px;margin-top:-48px;position:relative;z-index:2}
 .profilebar .avatar{margin-bottom:10px}
-.profilebar h2{font-size:22px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
+.profilebar h2{font-size:22px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profilebar .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.profilebar .meta span{display:flex;align-items:center;gap:5px}
 .profilebar .bio{margin-top:10px;color:var(--ink2);line-height:1.6;font-size:14px}
-.profiletabs{display:flex;gap:4px;border-top:1px solid var(--line);padding:12px 24px 0;overflow:auto}
-.profiletabs button{background:transparent;color:var(--muted);padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;font-size:13.5px}
+.profiletabs{
+  display:flex;gap:4px;border-top:1px solid var(--line);
+  padding:12px 24px 0;overflow:auto;
+}
+.profiletabs button{
+  background:transparent;color:var(--muted);padding:10px 16px;
+  border-radius:10px 10px 0 0;font-weight:600;font-size:13.5px;filter:none;
+}
+.profiletabs button:hover{color:var(--brand);box-shadow:none;transform:none}
 .profiletabs button.active{color:var(--brand);background:var(--soft)}
 
-.setrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+/* ===== SETTINGS ===== */
+.setrow{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;padding:16px 0;border-bottom:1px solid var(--line);
+}
 .setrow:last-child{border:0}
 .setrow .info b{display:block;font-size:14px;font-weight:700}
 .setrow .info p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
 
+/* ===== STATS ===== */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:center;box-shadow:var(--shadow-sm);transition:transform .2s}
-.stat:hover{transform:translateY(-2px)}
-.stat .icon{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px;font-size:20px}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;text-align:center;box-shadow:var(--shadow-sm);
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.stat .icon{
+  width:44px;height:44px;border-radius:12px;background:var(--soft);
+  color:var(--brand);display:grid;place-items:center;margin:0 auto 10px;font-size:20px;
+}
 .stat b{font-size:24px;font-weight:800;color:var(--brand);display:block;margin-top:4px}
 .stat span{font-size:12px;color:var(--muted)}
 
+/* ===== LEVEL BAR ===== */
+.level-card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;gap:16px;
+}
+.level-badge{
+  width:60px;height:60px;border-radius:50%;background:var(--grad);
+  color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;
+  box-shadow:0 4px 16px rgba(108,92,231,.35);flex:none;position:relative;
+}
+.level-info{flex:1;min-width:0}
+.level-info .lvl-title{font-weight:800;font-size:15px}
+.level-info .lvl-sub{font-size:12px;color:var(--muted);margin-bottom:6px}
+.progress-bar{
+  height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:var(--grad);border-radius:10px;
+  transition:width .6s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ===== AI CHAT ===== */
 .aichat{height:55vh;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.aimsg{max-width:85%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;animation:cardIn .25s ease}
-.aimsg.user{margin-right:auto;background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px}
+.aimsg{
+  max-width:85%;padding:12px 16px;border-radius:16px;font-size:14px;
+  line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;
+  animation:cardIn .25s ease;
+}
+.aimsg.user{
+  margin-right:auto;background:var(--grad);color:#fff;
+  border-radius:16px 16px 4px 16px;
+}
 .aimsg.ai{background:var(--bg2);border-radius:16px 16px 16px 4px}
 
+/* ===== EMPTY ===== */
 .empty{text-align:center;padding:48px 20px;color:var(--muted)}
-.empty .icon{font-size:48px;margin-bottom:10px;opacity:.5}
-.empty h3{margin:0 0 6px;color:var(--ink2);font-size:16px}
+.empty .icon{font-size:56px;margin-bottom:12px;opacity:.6;filter:grayscale(.3)}
+.empty h3{margin:0 0 6px;color:var(--ink2);font-size:16px;font-weight:700}
+.empty p{margin:0;font-size:13.5px}
 
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:12px;z-index:200;transition:transform .3s;font-weight:600;font-size:14px;box-shadow:var(--shadow-lg)}
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:12px;
+  z-index:200;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  font-weight:600;font-size:14px;box-shadow:var(--shadow-lg);
+  max-width:90vw;text-align:center;
+}
 #toast.show{transform:translateX(-50%) translateY(0)}
 
-.spinner{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin 1s linear infinite;display:inline-block}
+/* ===== SPINNER ===== */
+.spinner{
+  width:22px;height:22px;border:3px solid var(--line);
+  border-top-color:var(--brand);border-radius:50%;
+  animation:spin 1s linear infinite;display:inline-block;
+}
 @keyframes spin{to{transform:rotate(360deg)}}
+.skeleton{background:linear-gradient(90deg,var(--bg2) 25%,var(--panel) 50%,var(--bg2) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:10px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-.modal-backdrop{position:fixed;inset:0;background:#0008;z-index:150;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s}
+/* ===== MODAL ===== */
+.modal-backdrop{
+  position:fixed;inset:0;background:#0008;z-index:150;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s;
+  backdrop-filter:blur(4px);
+}
 .modal-backdrop.open{opacity:1;pointer-events:auto}
-.modal{background:var(--panel);border-radius:20px;padding:24px;max-width:420px;width:90%;box-shadow:var(--shadow-lg);transform:scale(.95);transition:.2s}
-.modal-backdrop.open .modal{transform:scale(1)}
+.modal{
+  background:var(--panel);border-radius:20px;padding:24px;
+  max-width:440px;width:92%;box-shadow:var(--shadow-lg);
+  transform:scale(.94) translateY(10px);transition:.25s cubic-bezier(.2,.8,.2,1);
+  max-height:85vh;overflow:auto;
+}
+.modal-backdrop.open .modal{transform:scale(1) translateY(0)}
+.modal h3{margin:0 0 12px;font-size:18px}
 
-/* Emoji picker */
-.emoji-picker{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:240px;overflow:auto;z-index:100;width:300px}
-.emoji-picker button{background:transparent;padding:6px;font-size:20px;border-radius:8px;box-shadow:none}
-.emoji-picker button:hover{background:var(--soft);transform:none;box-shadow:none}
+/* ===== EMOJI PICKER ===== */
+.emoji-picker{
+  position:fixed;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:10px;box-shadow:var(--shadow-lg);
+  display:grid;grid-template-columns:repeat(8,1fr);gap:4px;
+  max-height:240px;overflow:auto;z-index:200;width:320px;max-width:92vw;
+  animation:pop .2s ease;
+}
+.emoji-picker button{
+  background:transparent;padding:6px;font-size:20px;border-radius:8px;
+  box-shadow:none;filter:none;line-height:1;
+}
+.emoji-picker button:hover{background:var(--soft);transform:scale(1.2);box-shadow:none}
 
-/* Messages layout */
+/* ===== MESSAGES ===== */
 .msgs-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;min-height:70vh}
 @media(max-width:900px){.msgs-layout{grid-template-columns:1fr}}
-.convlist{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm);max-height:75vh;overflow:auto}
-.convitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:4px;transition:background .15s}
-.convitem:hover{background:var(--bg2)}
+.convlist{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow-sm);max-height:75vh;overflow:auto;
+}
+.convitem{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:12px;cursor:pointer;margin-bottom:4px;
+  transition:background .15s,transform .1s;position:relative;
+}
+.convitem:hover{background:var(--bg2);transform:translateX(-2px)}
 .convitem.active{background:var(--soft)}
 .convitem .name{font-weight:700;font-size:13.5px}
 .convitem .preview{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
-.chatwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-sm);max-height:75vh;position:relative}
+.convitem .unread{
+  width:20px;height:20px;border-radius:50%;background:var(--danger);color:#fff;
+  font-size:11px;font-weight:800;display:grid;place-items:center;
+}
+.chatwrap{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:var(--shadow-sm);max-height:75vh;position:relative;
+}
 .chathead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.chathead .name{font-weight:800;font-size:15px}
-.friend-tabs{display:flex;gap:4px;margin-bottom:14px}
-.friend-tabs button{background:transparent;color:var(--muted);padding:8px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.chathead .name{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
+.chathead .status{font-size:11.5px;color:var(--muted)}
+.chathead .status.online{color:var(--ok)}
+.friend-tabs{display:flex;gap:4px;margin-bottom:14px;overflow:auto}
+.friend-tabs button{
+  background:transparent;color:var(--muted);padding:8px 14px;
+  border-radius:10px;font-weight:600;font-size:13px;white-space:nowrap;filter:none;
+}
+.friend-tabs button:hover{color:var(--brand);box-shadow:none;transform:none}
 .friend-tabs button.active{background:var(--soft);color:var(--brand)}
+
+/* ===== BANNER ===== */
+.site-banner{
+  background:var(--grad);color:#fff;padding:10px 16px;
+  text-align:center;font-weight:600;font-size:13.5px;
+  position:sticky;top:0;z-index:35;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.site-banner button{background:rgba(255,255,255,.2);padding:4px 10px;font-size:12px;filter:none}
+.site-banner button:hover{background:rgba(255,255,255,.3);box-shadow:none;transform:none}
+
+/* ===== SEARCH ===== */
+.searchbar{
+  display:flex;align-items:center;gap:8px;background:var(--panel);
+  border:1.5px solid var(--line);border-radius:12px;padding:0 12px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.searchbar:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--soft)}
+.searchbar input{border:0;background:transparent;margin:0;padding:12px 0;flex:1;box-shadow:none!important}
+.searchbar input:focus{box-shadow:none!important}
+
+/* ===== ONLINE DOT ===== */
+.online-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--muted);
+  display:inline-block;border:2px solid var(--panel);
+}
+.online-dot.online{background:var(--ok);box-shadow:0 0 0 2px rgba(0,184,148,.2)}
+
+/* ===== CONTEXT MENU ===== */
+.ctx-menu{
+  position:fixed;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:6px;box-shadow:var(--shadow-lg);
+  z-index:300;min-width:180px;animation:pop .15s ease;
+}
+.ctx-menu button{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:right;
+  background:transparent;color:var(--ink2);padding:8px 12px;font-weight:600;font-size:13px;
+  border-radius:8px;filter:none;justify-content:flex-start;
+}
+.ctx-menu button:hover{background:var(--bg2);color:var(--ink);box-shadow:none;transform:none}
+.ctx-menu button.danger:hover{background:#fee;color:var(--danger)}
+
+/* ===== TYPING ===== */
+.typing-dots{display:inline-flex;gap:3px}
+.typing-dots span{
+  width:6px;height:6px;border-radius:50%;background:var(--muted);
+  animation:bounce 1.4s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* ===== RIPPLE ===== */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rippleAnim .6s ease;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
 </style>
 </head>
 <body>
@@ -263,11 +625,12 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     <div class="brand">لمتنا</div>
     <nav class="snav">
       <button class="navbtn active" data-page="home"><span class="navicon">🏠</span> الرئيسية</button>
-      <button class="navbtn" data-page="friends"><span class="navicon">👥</span> الأصدقاء</button>
-      <button class="navbtn" data-page="messages"><span class="navicon">✉️</span> الرسائل</button>
+      <button class="navbtn" data-page="friends"><span class="navicon">👥</span> الأصدقاء<span class="badge-count hidden" id="friendBadge">0</span></button>
+      <button class="navbtn" data-page="messages"><span class="navicon">✉️</span> الرسائل<span class="badge-count hidden" id="msgBadge">0</span></button>
       <button class="navbtn" data-page="rooms"><span class="navicon">💬</span> غرف الدردشة</button>
       <button class="navbtn" data-page="discover"><span class="navicon">🔍</span> اكتشف الأعضاء</button>
-      <button class="navbtn" data-page="notifications"><span class="navicon">🔔</span> الإشعارات</button>
+      <button class="navbtn" data-page="leaderboard"><span class="navicon">🏆</span> المتصدرون</button>
+      <button class="navbtn" data-page="notifications"><span class="navicon">🔔</span> الإشعارات<span class="badge-count hidden" id="notifBadge">0</span></button>
       <button class="navbtn" data-page="profile"><span class="navicon">👤</span> ملفي الشخصي</button>
       <button class="navbtn" data-page="settings"><span class="navicon">⚙️</span> الإعدادات</button>
       <button class="navbtn" data-page="help"><span class="navicon">🤖</span> المساعد الذكي</button>
@@ -285,7 +648,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     </div>
   </aside>
 
-  <!-- MOBILE BAR -->
+  <!-- MOBILE TOP BAR -->
   <div class="mobilebar">
     <div class="brand">لمتنا</div>
     <div style="flex:1"></div>
@@ -294,24 +657,57 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
 
   <main class="main">
 
-    <!-- HOME -->
+    <!-- SITE BANNER -->
+    <div id="siteBanner" class="site-banner hidden">
+      <span id="siteBannerText"></span>
+      <button id="siteBannerClose">✕</button>
+    </div>
+
+    <!-- ============ HOME ============ -->
     <section id="page-home" class="page">
-      <h1 class="page-title" id="homeGreeting">الرئيسية</h1>
-      <p class="page-desc">شارك أفكارك وتابع جديد لمتنا.</p>
+      <div class="row between" style="margin-bottom:18px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h1 class="page-title" id="homeGreeting">الرئيسية</h1>
+          <p class="page-desc" style="margin:0">شارك أفكارك وتابع جديد لمتنا.</p>
+        </div>
+        <div class="searchbar" style="min-width:220px;flex:1;max-width:400px">
+          <span style="color:var(--muted)">🔍</span>
+          <input id="globalSearch" placeholder="ابحث عن عضو بالاسم أو الـ ID...">
+        </div>
+      </div>
+
+      <!-- LEVEL CARD -->
+      <div class="level-card" id="homeLevelCard">
+        <div class="level-badge" id="homeLevelBadge">1</div>
+        <div class="level-info">
+          <div class="lvl-title" id="homeLevelTitle">المستوى 1</div>
+          <div class="lvl-sub" id="homeLevelSub">0 / 50 XP للمستوى التالي</div>
+          <div class="progress-bar"><div class="progress-fill" id="homeLevelProgress" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- COMPOSER -->
       <div class="composer">
         <div class="row">
           <div class="avatar" id="composerAvatar">ل</div>
           <textarea id="postText" placeholder="بتفكر في إيه؟"></textarea>
         </div>
         <div class="foot">
-          <span class="muted tiny" id="postmsg"></span>
+          <div class="row" style="gap:6px">
+            <button class="ghost" id="composerEmoji" title="إيموجي">😀</button>
+            <button class="ghost" id="composerImage" title="صورة">🖼️</button>
+            <button class="ghost" id="composerVideo" title="فيديو">🎥</button>
+          </div>
           <button id="publish">نشر</button>
         </div>
+        <div id="composerPreview" class="hidden" style="margin-top:10px"></div>
+        <span class="muted tiny" id="postmsg"></span>
       </div>
+
       <div id="feed" class="feed"></div>
     </section>
 
-    <!-- FRIENDS -->
+    <!-- ============ FRIENDS ============ -->
     <section id="page-friends" class="hidden page">
       <h1 class="page-title">الأصدقاء</h1>
       <p class="page-desc">طلبات الصداقة وأصدقاؤك.</p>
@@ -319,13 +715,15 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
         <button class="active" data-ftab="friends">أصدقائي</button>
         <button data-ftab="incoming">طلبات واردة</button>
         <button data-ftab="outgoing">طلبات مرسلة</button>
+        <button data-ftab="following">أتابعهم</button>
+        <button data-ftab="followers">يتابعني</button>
       </div>
       <div class="panel" id="friendsContent">
         <div class="empty"><div class="spinner"></div></div>
       </div>
     </section>
 
-    <!-- MESSAGES -->
+    <!-- ============ MESSAGES ============ -->
     <section id="page-messages" class="hidden page">
       <h1 class="page-title">الرسائل</h1>
       <p class="page-desc">محادثاتك الخاصة مع أصدقائك.</p>
@@ -339,11 +737,12 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
             <div class="avatar sm" id="msgHeadAvatar">ع</div>
             <div style="flex:1">
               <div class="name" id="msgHeadName"></div>
-              <div class="muted tiny" id="msgHeadStatus"></div>
+              <div class="status" id="msgHeadStatus"></div>
             </div>
             <button class="ghost" id="msgClose">إغلاق</button>
           </div>
           <div class="chatbox" id="msgChat"></div>
+          <div class="typing-indicator hidden" id="msgTyping">يكتب<span class="typing-dots"><span></span><span></span><span></span></span></div>
           <div class="chatinput">
             <button class="emoji-btn" id="msgEmojiBtn">😀</button>
             <input id="msgInput" placeholder="اكتب رسالتك...">
@@ -358,41 +757,47 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       </div>
     </section>
 
-    <!-- ROOMS -->
+    <!-- ============ ROOMS ============ -->
     <section id="page-rooms" class="hidden page">
-      <div class="row between" style="margin-bottom:18px">
+      <div class="row between" style="margin-bottom:18px;flex-wrap:wrap;gap:10px">
         <div>
           <h1 class="page-title" style="margin:0">غرف الدردشة</h1>
           <p class="page-desc" style="margin:0">انضم لغرف نصية واتكلم مع الناس.</p>
         </div>
         <button id="newRoomBtn" class="soft hidden">+ غرفة جديدة</button>
       </div>
+
       <div id="roomCreateBox" class="panel hidden">
         <h3>إنشاء غرفة جديدة</h3>
         <div class="row wrap" style="gap:10px">
-          <input id="roomName" placeholder="اسم الغرفة" style="flex:2;margin:0;min-width:200px">
-          <input id="roomDesc" placeholder="وصف (اختياري)" style="flex:3;margin:0;min-width:200px">
+          <input id="roomName" placeholder="اسم الغرفة" style="flex:1;min-width:200px;margin:0">
+          <input id="roomDesc" placeholder="وصف (اختياري)" style="flex:2;min-width:200px;margin:0">
           <button id="createRoom">إنشاء</button>
           <button id="cancelRoom" class="outline">إلغاء</button>
         </div>
       </div>
+
       <div class="rooms-layout">
         <div class="roomlist">
-          <h3>الغرف</h3>
+          <h3>الغرف <span class="muted tiny" id="roomsCount"></span></h3>
           <div id="roomsList"></div>
         </div>
+
         <div id="roomChatWrap" class="roomchat hidden">
           <div class="roomhead">
             <div style="flex:1">
               <div class="name" id="roomViewName"></div>
               <div class="desc" id="roomViewDesc"></div>
             </div>
+            <button class="ghost" id="roomInfoBtn">ℹ️</button>
             <button class="ghost" id="roomLeave">خروج</button>
           </div>
           <div class="roomstats">
             <span>👥 <b id="roomMembersCount">0</b> عضو</span>
             <span>🛡️ <b id="roomModsCount">0</b> مشرف</span>
             <span>🚫 <b id="roomBansCount">0</b> محظور</span>
+            <span id="roomLockBadge" class="badge locked hidden">🔒 مغلق</span>
+            <span id="roomReadonlyBadge" class="badge hidden" style="background:var(--warn);color:#fff">👁️ للقراءة فقط</span>
           </div>
           <div id="roomBannedNotice" class="notice danger hidden" style="margin:12px 16px">أنت محظور من هذه الغرفة.</div>
           <div id="roomChat" class="chatbox"></div>
@@ -402,6 +807,7 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
             <button id="roomSend">إرسال</button>
           </div>
         </div>
+
         <div id="roomEmpty" class="panel empty" style="grid-column:2">
           <div class="icon">💬</div>
           <h3>اختر غرفة</h3>
@@ -410,38 +816,59 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       </div>
     </section>
 
-    <!-- DISCOVER -->
+    <!-- ============ DISCOVER ============ -->
     <section id="page-discover" class="hidden page">
       <h1 class="page-title">اكتشف الأعضاء</h1>
-      <p class="page-desc">دور على أعضاء لمتنا وتعرّف عليهم.</p>
+      <p class="page-desc">دور على أعضاء لمتنا بالاسم أو الرقم التعريفي.</p>
       <div class="panel">
-        <div class="row">
-          <input id="peopleSearch" placeholder="اكتب اسم العضو للبحث..." style="flex:1;margin:0">
-          <button id="searchPeople">بحث</button>
+        <div class="searchbar">
+          <span style="color:var(--muted)">🔍</span>
+          <input id="peopleSearch" placeholder="اكتب اسم أو #ID (مثلاً #1) للبحث...">
+          <button id="searchPeople" class="soft">بحث</button>
         </div>
       </div>
       <div class="panel" id="peopleResults">
-        <div class="empty"><div class="icon">🔍</div><h3>ابحث عن أعضاء</h3><p>اكتب اسم للبحث</p></div>
+        <div class="empty"><div class="icon">🔍</div><h3>ابحث عن أعضاء</h3><p>اكتب اسم أو #ID</p></div>
       </div>
     </section>
 
-    <!-- NOTIFICATIONS -->
+    <!-- ============ LEADERBOARD ============ -->
+    <section id="page-leaderboard" class="hidden page">
+      <h1 class="page-title">المتصدرون 🏆</h1>
+      <p class="page-desc">أعلى الأعضاء في المستوى والنشاط.</p>
+      <div class="panel">
+        <h3>أعلى المستويات</h3>
+        <div id="topLevels"><div class="empty"><div class="spinner"></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>الأكثر نشاطاً</h3>
+        <div id="topActive"><div class="empty"><div class="spinner"></div></div></div>
+      </div>
+    </section>
+
+    <!-- ============ NOTIFICATIONS ============ -->
     <section id="page-notifications" class="hidden page">
-      <h1 class="page-title">الإشعارات</h1>
-      <p class="page-desc">آخر التحديثات والتفاعلات.</p>
+      <div class="row between" style="margin-bottom:18px">
+        <div>
+          <h1 class="page-title" style="margin:0">الإشعارات</h1>
+          <p class="page-desc" style="margin:0">آخر التحديثات والتفاعلات.</p>
+        </div>
+        <button class="soft" id="markAllRead">تحديد الكل كمقروء</button>
+      </div>
       <div class="panel" id="notificationsList">
         <div class="empty"><div class="icon">🔔</div><h3>لا توجد إشعارات</h3></div>
       </div>
     </section>
 
-    <!-- PROFILE -->
+    <!-- ============ PROFILE ============ -->
     <section id="page-profile" class="hidden page">
       <div class="profilehead">
-        <div class="cover"></div>
+        <div class="cover" id="profileCover"></div>
         <div class="profilebar">
           <div class="avatar lg" id="profileAvatar">ل</div>
           <h2 id="profileTitle">ملفي الشخصي <span id="profileBadge"></span></h2>
           <div class="muted tiny" id="profileMeta">عضو في لمتنا</div>
+          <div class="meta" id="profileDetails"></div>
           <p class="bio" id="profileBioText">لسه مفيش نبذة شخصية.</p>
           <div id="profileActions" style="margin-top:14px"></div>
         </div>
@@ -454,29 +881,107 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       <div id="profileContent"></div>
     </section>
 
-    <!-- SETTINGS -->
+    <!-- ============ SETTINGS ============ -->
     <section id="page-settings" class="hidden page">
       <h1 class="page-title">الإعدادات</h1>
       <p class="page-desc">تحكم في حسابك وتجربتك.</p>
+
       <div class="panel">
         <h3>الملف الشخصي</h3>
         <label class="fieldlabel">الاسم الظاهر</label>
         <input id="settingName">
         <label class="fieldlabel">نبذة عنك</label>
         <textarea id="settingBio" placeholder="اكتب حاجة عن نفسك..."></textarea>
-        <button id="saveProfile" style="margin-top:8px">حفظ التغييرات</button>
+        <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label class="fieldlabel">الدولة</label>
+            <select id="settingCountry">
+              <option value="">اختر الدولة</option>
+            </select>
+          </div>
+          <div>
+            <label class="fieldlabel">الحالة الاجتماعية</label>
+            <select id="settingMarital">
+              <option value="">اختر</option>
+              <option value="single">أعزب</option>
+              <option value="married">متزوج</option>
+              <option value="engaged">مخطوب</option>
+              <option value="divorced">مطلق</option>
+              <option value="widowed">أرمل</option>
+            </select>
+          </div>
+        </div>
+        <label class="fieldlabel">تاريخ الميلاد</label>
+        <input id="settingBirthDate" type="date">
+        <button id="saveProfile" style="margin-top:10px">حفظ التغييرات</button>
         <span class="muted tiny" id="saveMsg" style="margin-right:10px"></span>
       </div>
+
       <div class="panel">
         <h3>المظهر</h3>
         <div class="setrow">
-          <div class="info"><b>الوضع الليلي</b><p>تبديل بين الوضع الفاتح والداكن.</p></div>
-          <button id="themeBtn" class="soft">تفعيل</button>
+          <div class="info">
+            <b>الوضع الفاتح</b>
+            <p>تصميم فاتح ومريح للعين.</p>
+          </div>
+          <button class="soft theme-opt" data-theme="light">تفعيل</button>
         </div>
+        <div class="setrow">
+          <div class="info">
+            <b>الوضع الداكن</b>
+            <p>تصميم داكن مريح ليلاً.</p>
+          </div>
+          <button class="soft theme-opt" data-theme="dark">تفعيل</button>
+        </div>
+        <div class="setrow">
+          <div class="info">
+            <b>الوضع الغامق العميق</b>
+            <p>تصميم أسود غامق جداً.</p>
+          </div>
+          <button class="soft theme-opt" data-theme="deep">تفعيل</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>الخصوصية</h3>
+        <div class="setrow">
+          <div class="info"><b>من يقدر يرسل طلبات صداقة؟</b></div>
+          <select id="privFriendRequests" style="max-width:160px">
+            <option value="everyone">الكل</option>
+            <option value="friends">الأصدقاء فقط</option>
+            <option value="nobody">لا أحد</option>
+          </select>
+        </div>
+        <div class="setrow">
+          <div class="info"><b>من يقدر يراسلك؟</b></div>
+          <select id="privMessages" style="max-width:160px">
+            <option value="everyone">الكل</option>
+            <option value="friends">الأصدقاء فقط</option>
+            <option value="nobody">لا أحد</option>
+          </select>
+        </div>
+        <div class="setrow">
+          <div class="info"><b>إظهار تاريخ الميلاد</b></div>
+          <input type="checkbox" id="privShowBirth" style="width:auto">
+        </div>
+        <div class="setrow">
+          <div class="info"><b>إظهار الحالة الاجتماعية</b></div>
+          <input type="checkbox" id="privShowMarital" style="width:auto">
+        </div>
+        <div class="setrow">
+          <div class="info"><b>إظهار حالة الاتصال</b></div>
+          <input type="checkbox" id="privShowOnline" style="width:auto">
+        </div>
+        <div class="setrow">
+          <div class="info"><b>إظهار الدولة</b></div>
+          <input type="checkbox" id="privShowCountry" style="width:auto">
+        </div>
+        <button id="savePrivacy" style="margin-top:10px">حفظ الخصوصية</button>
+        <span class="muted tiny" id="privacyMsg" style="margin-right:10px"></span>
       </div>
     </section>
 
-    <!-- HELP -->
+    <!-- ============ HELP ============ -->
     <section id="page-help" class="hidden page">
       <h1 class="page-title">المساعد الذكي</h1>
       <p class="page-desc">اسأل أي حاجة عن لمتنا أو أي حاجة عامة.</p>
@@ -489,29 +994,57 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       </div>
     </section>
 
-    <!-- ADMIN -->
+    <!-- ============ ADMIN ============ -->
     <section id="page-admin" class="hidden page">
       <h1 class="page-title">إدارة المنصة</h1>
       <p class="page-desc">لوحة المالك — تحكم كامل في المنصة.</p>
+
       <div class="stats">
         <div class="stat"><div class="icon">👥</div><b id="memberCount">—</b><span>الأعضاء</span></div>
         <div class="stat"><div class="icon">📝</div><b id="postCount">—</b><span>المنشورات</span></div>
         <div class="stat"><div class="icon">💬</div><b id="roomCount">—</b><span>الغرف</span></div>
         <div class="stat"><div class="icon">🚩</div><b id="reportCount">—</b><span>البلاغات</span></div>
+        <div class="stat"><div class="icon">✉️</div><b id="msgCount">—</b><span>الرسائل</span></div>
+        <div class="stat"><div class="icon">🟢</div><b id="onlineCount">—</b><span>متصل الآن</span></div>
       </div>
+
+      <div class="panel">
+        <h3>الإعلان العام</h3>
+        <div class="row wrap" style="gap:10px">
+          <input id="bannerMessage" placeholder="نص الإعلان..." style="flex:1;min-width:200px;margin:0">
+          <button id="saveBanner">حفظ وتفعيل</button>
+          <button id="disableBanner" class="outline">تعطيل</button>
+        </div>
+      </div>
+
       <div class="panel">
         <h3>الأعضاء والأدوار</h3>
+        <div class="searchbar" style="margin-bottom:12px">
+          <span style="color:var(--muted)">🔍</span>
+          <input id="adminMemberSearch" placeholder="بحث بالاسم أو #ID...">
+        </div>
         <div id="membersList"><div class="empty"><div class="spinner"></div></div></div>
       </div>
+
+      <div class="panel">
+        <h3>الغرف</h3>
+        <div id="adminRoomsList"><div class="empty"><div class="spinner"></div></div></div>
+      </div>
+
       <div class="panel">
         <h3>البلاغات</h3>
         <div id="reportsList"><div class="empty"><div class="spinner"></div></div></div>
+      </div>
+
+      <div class="panel">
+        <h3>سجل النشاط</h3>
+        <div id="auditList"><div class="empty"><div class="spinner"></div></div></div>
       </div>
     </section>
 
   </main>
 
-  <!-- BOTTOM NAV -->
+  <!-- BOTTOM NAV (mobile) -->
   <nav class="bottomnav">
     <button class="active" data-page="home"><span class="navicon">🏠</span> الرئيسية</button>
     <button data-page="friends"><span class="navicon">👥</span> الأصدقاء</button>
@@ -525,18 +1058,27 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalBox"></div></div>
 <script>
 (() => {
+  // ============================================================
+  // لمتنا — المرحلة 1 — JavaScript الأساسي
+  // ============================================================
   const URL = "https://wqbkpgcvracaoreskafo.supabase.co";
   const KEY = "sb_publishable_aBsxEFjtIZi9AfByiHIgMQ_xP-TKyzg";
   const db = window.supabase.createClient(URL, KEY);
-  let user = null, profile = null, role = "member";
+
+  // ===== STATE =====
+  let user = null, profile = null, role = "member", permissions = {};
+  let privacy = null;
   let profileTarget = null, profileTab = "posts";
   let currentRoom = null, roomSub = null;
   let currentConv = null, convSub = null;
   let friendTab = "friends";
+  let notifSub = null;
+  let composerImage = null, composerVideo = null;
 
+  // ===== HELPERS =====
   const $ = id => document.getElementById(id);
-  const show = (id, v = true) => $(id).classList.toggle("hidden", !v);
-  const say = (id, t) => $(id).textContent = t;
+  const show = (id, v = true) => $(id)?.classList.toggle("hidden", !v);
+  const say = (id, t) => { const el = $(id); if (el) el.textContent = t; };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt = (d) => {
     const now = new Date(), then = new Date(d), diff = (now - then) / 1000;
@@ -546,99 +1088,224 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     if (diff < 604800) return `منذ ${Math.floor(diff/86400)} ي`;
     return then.toLocaleDateString("ar-EG");
   };
-  const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); };
-  const avatar = (el, name) => { el.textContent = (name || "ل").trim().slice(0, 1); };
+  const fmtDate = (d) => d ? new Date(d).toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" }) : "";
+  const toast = (m) => {
+    const t = $("toast"); t.textContent = m; t.classList.add("show");
+    clearTimeout(window._toastT);
+    window._toastT = setTimeout(() => t.classList.remove("show"), 2600);
+  };
+  const avatar = (el, name) => { if (el) el.textContent = (name || "ل").trim().slice(0, 1); };
   const badge = (r) => r === "owner" ? '<span class="badge owner">مالك</span>' : r === "admin" ? '<span class="badge admin">مشرف</span>' : r === "moderator" ? '<span class="badge mod">مشرف غرفة</span>' : "";
+  const levelBadge = (lvl) => `<span class="badge level">Lv.${lvl || 1}</span>`;
+  const xpForLevel = (lvl) => Math.ceil(Math.pow(lvl - 1, 2) * 50);
 
   // ===== MODAL =====
   function openModal(html) { $("modalBox").innerHTML = html; $("modalBackdrop").classList.add("open"); }
   function closeModal() { $("modalBackdrop").classList.remove("open"); }
   $("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
 
+  // ===== RIPPLE =====
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || btn.classList.contains("ghost")) return;
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+    ripple.className = "ripple";
+    ripple.style.width = ripple.style.height = size + "px";
+    ripple.style.left = (e.clientX - rect.left - size/2) + "px";
+    ripple.style.top = (e.clientY - rect.top - size/2) + "px";
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+
   // ===== EMOJI =====
-  const EMOJIS = ["😀","😁","😂","🤣","😊","😍","🥰","😘","😎","🤔","😅","😇","🙂","😉","😋","😜","🤪","😝","🤑","🤗","🤭","🤫","😐","😑","😶","😏","😒","🙄","😬","😌","😔","😪","🤤","😴","😷","🤒","🤕","🤢","🤮","🥵","🥶","😵","🤯","🤠","🥳","😎","🤓","🧐","😕","😟","🙁","😮","😯","😲","😳","🥺","😦","😧","😨","😰","😥","😢","😭","😱","😖","😣","😞","😓","😩","😫","🥱","😤","😡","😠","🤬","😈","👿","💀","☠️","💩","🤡","👹","👺","👻","👽","👾","🤖","❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","👍","👎","👌","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","☝️","✋","🤚","🖐️","🖖","👋","🤝","🙏","💪","🦾","✍️","💅","👏","🙌","👐","🤲","🤜","🤛","✊","👊","🎉","🎊","🎈","🎁","🎂","🍰","🍕","🍔","🍟","🌮","🌯","🍿","🍩","🍪","☕","🍵","🍺","🍻","🥂","🍷","🥤","🍹","⚽","🏀","🏈","⚾","🎾","🏐","🎱","🏓","🏸","🥊","🎯","🎮","🕹️","🎲","🎰","🎸","🎹","🎺","🎻","🥁","🎤","🎧","🎬","📷","📸","📹","💻","⌨️","🖥️","🖨️","🖱️","💾","💿","📀","📱","☎️","📞","📟","📠","📺","📻","🧭","⏰","⌚","📡","🔋","🔌","💡","🔦","🕯️","🔥","💧","🌊","⭐","🌟","✨","⚡","☀️","🌤️","⛅","🌧️","⛈️","🌈","❄️","☃️","🌙","🌛","🌜","🌚","🌝","🌞","🌍","🌎","🌏","🌕","🌖","🌗","🌘","🌑","🌒","🌓","🌔","🌠","🎇","🎆","🌈","☔","⚡","❄️","⛄","☄️","🔥","🌋","🌁","🌊","🌫️"];
+  const EMOJIS = ["😀","😁","😂","🤣","😊","😍","🥰","😘","😎","🤔","😅","😇","🙂","😉","😋","😜","🤪","😝","🤑","🤗","🤭","🤫","😐","😑","😶","😏","😒","🙄","😬","😌","😔","😪","🤤","😴","😷","🤒","🤕","🤢","🤮","🥵","🥶","😵","🤯","🤠","🥳","🤓","🧐","😕","😟","🙁","😮","😯","😲","😳","🥺","😦","😧","😨","😰","😥","😢","😭","😱","😖","😣","😞","😓","😩","😫","🥱","😤","😡","😠","🤬","😈","👿","💀","☠️","💩","🤡","👹","👺","👻","👽","👾","🤖","❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","👍","👎","👌","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","☝️","✋","🤚","🖐️","🖖","👋","🤝","🙏","💪","🦾","✍️","💅","👏","🙌","👐","🤲","🤜","🤛","✊","👊","🎉","🎊","🎈","🎁","🎂","🍰","🍕","🍔","🍟","🌮","🌯","🍿","🍩","🍪","☕","🍵","🍺","🍻","🥂","🍷","🥤","🍹","⚽","🏀","🏈","⚾","🎾","🏐","🎱","🏓","🏸","🥊","🎯","🎮","🕹️","🎲","🎰","🎸","🎹","🎺","🎻","🥁","🎤","🎧","🎬","📷","📸","📹","💻","⌨️","🖥️","🖨️","🖱️","💾","💿","📀","📱","☎️","📞","📟","📠","📺","📻","🧭","⏰","⌚","📡","🔋","🔌","💡","🔦","🕯️","🔥","💧","🌊","⭐","🌟","✨","⚡","☀️","🌤️","⛅","🌧️","⛈️","🌈","❄️","☃️","🌙","🌛","🌜","🌚","🌝","🌞","🌍","🌎","🌏","🌕","🌖","🌗","🌘","🌑","🌒","🌓","🌔","🌠","🎇","🎆","☔","⛄","☄️","🌋","🌁","🌫️"];
 
   function showEmojiPicker(btn, onPick) {
-    const existing = document.querySelector(".emoji-picker");
-    if (existing) existing.remove();
+    document.querySelectorAll(".emoji-picker").forEach(p => p.remove());
     const picker = document.createElement("div");
     picker.className = "emoji-picker";
     const rect = btn.getBoundingClientRect();
-    picker.style.position = "fixed";
     picker.style.bottom = (window.innerHeight - rect.top + 8) + "px";
     picker.style.right = (window.innerWidth - rect.right) + "px";
+    if (rect.right < 340) {
+      picker.style.right = "auto";
+      picker.style.left = Math.max(10, rect.left) + "px";
+    }
     picker.innerHTML = EMOJIS.map(e => `<button type="button">${e}</button>`).join("");
     document.body.append(picker);
     const close = () => picker.remove();
     picker.querySelectorAll("button").forEach(b => b.onclick = () => { onPick(b.textContent); close(); });
-    setTimeout(() => document.addEventListener("click", function h(ev) { if (!picker.contains(ev.target) && ev.target !== btn) { close(); document.removeEventListener("click", h); } }), 10);
+    setTimeout(() => document.addEventListener("click", function h(ev) {
+      if (!picker.contains(ev.target) && ev.target !== btn) { close(); document.removeEventListener("click", h); }
+    }), 10);
+  }
+
+  // ===== COUNTRIES =====
+  const COUNTRIES = [
+    {code:"SA",name:"السعودية",flag:"🇸🇦"},{code:"EG",name:"مصر",flag:"🇪🇬"},{code:"AE",name:"الإمارات",flag:"🇦🇪"},
+    {code:"KW",name:"الكويت",flag:"🇰🇼"},{code:"QA",name:"قطر",flag:"🇶🇦"},{code:"BH",name:"البحرين",flag:"🇧🇭"},
+    {code:"OM",name:"عمان",flag:"🇴🇲"},{code:"JO",name:"الأردن",flag:"🇯🇴"},{code:"LB",name:"لبنان",flag:"🇱🇧"},
+    {code:"SY",name:"سوريا",flag:"🇸🇾"},{code:"IQ",name:"العراق",flag:"🇮🇶"},{code:"YE",name:"اليمن",flag:"🇾🇪"},
+    {code:"PS",name:"فلسطين",flag:"🇵🇸"},{code:"MA",name:"المغرب",flag:"🇲🇦"},{code:"DZ",name:"الجزائر",flag:"🇩🇿"},
+    {code:"TN",name:"تونس",flag:"🇹🇳"},{code:"LY",name:"ليبيا",flag:"🇱🇾"},{code:"SD",name:"السودان",flag:"🇸🇩"},
+    {code:"SO",name:"الصومال",flag:"🇸🇴"},{code:"MR",name:"موريتانيا",flag:"🇲🇷"},{code:"DJ",name:"جيبوتي",flag:"🇩🇯"},
+    {code:"KM",name:"جزر القمر",flag:"🇰🇲"},{code:"TR",name:"تركيا",flag:"🇹🇷"},{code:"IR",name:"إيران",flag:"🇮🇷"},
+    {code:"PK",name:"باكستان",flag:"🇵🇰"},{code:"IN",name:"الهند",flag:"🇮🇳"},{code:"ID",name:"إندونيسيا",flag:"🇮🇩"},
+    {code:"MY",name:"ماليزيا",flag:"🇲🇾"},{code:"US",name:"أمريكا",flag:"🇺🇸"},{code:"GB",name:"بريطانيا",flag:"🇬🇧"},
+    {code:"FR",name:"فرنسا",flag:"🇫🇷"},{code:"DE",name:"ألمانيا",flag:"🇩🇪"},{code:"IT",name:"إيطاليا",flag:"🇮🇹"},
+    {code:"ES",name:"إسبانيا",flag:"🇪🇸"},{code:"CA",name:"كندا",flag:"🇨🇦"},{code:"AU",name:"أستراليا",flag:"🇦🇺"},
+    {code:"BR",name:"البرازيل",flag:"🇧🇷"},{code:"RU",name:"روسيا",flag:"🇷🇺"},{code:"CN",name:"الصين",flag:"🇨🇳"},
+    {code:"JP",name:"اليابان",flag:"🇯🇵"},{code:"KR",name:"كوريا الجنوبية",flag:"🇰🇷"},{code:"NG",name:"نيجيريا",flag:"🇳🇬"},
+    {code:"KE",name:"كينيا",flag:"🇰🇪"},{code:"ZA",name:"جنوب أفريقيا",flag:"🇿🇦"},{code:"ET",name:"إثيوبيا",flag:"🇪🇹"},
+    {code:"NL",name:"هولندا",flag:"🇳🇱"},{code:"BE",name:"بلجيكا",flag:"🇧🇪"},{code:"SE",name:"السويد",flag:"🇸🇪"},
+    {code:"NO",name:"النرويج",flag:"🇳🇴"},{code:"DK",name:"الدنمارك",flag:"🇩🇰"},{code:"FI",name:"فنلندا",flag:"🇫🇮"},
+    {code:"CH",name:"سويسرا",flag:"🇨🇭"},{code:"AT",name:"النمسا",flag:"🇦🇹"},{code:"PL",name:"بولندا",flag:"🇵🇱"},
+    {code:"PT",name:"البرتغال",flag:"🇵🇹"},{code:"GR",name:"اليونان",flag:"🇬🇷"},{code:"MX",name:"المكسيك",flag:"🇲🇽"},
+    {code:"AR",name:"الأرجنتين",flag:"🇦🇷"},{code:"CL",name:"تشيلي",flag:"🇨🇱"},{code:"CO",name:"كولومبيا",flag:"🇨🇴"},
+  ];
+  function countryByCode(code) { return COUNTRIES.find(c => c.code === code); }
+  function initCountries() {
+    const sel = $("settingCountry");
+    if (!sel) return;
+    sel.innerHTML = '<option value="">اختر الدولة</option>' + COUNTRIES.map(c => `<option value="${c.code}">${c.flag} ${c.name}</option>`).join("");
+  }
+
+  // ===== NOTIFICATIONS helper =====
+  async function notify(uid, type, payload) {
+    if (!uid || uid === user.id) return;
+    try { await db.from("notifications").insert({ user_id: uid, type, payload }); } catch(e) {}
   }
 
   // ===== AUTH =====
-  function authMsg(t, cls = "") { const el = $("authmsg"); el.textContent = t; el.className = "notice " + cls; el.classList.remove("hidden"); }
+  function authMsg(t, cls = "") {
+    const el = $("authmsg"); el.textContent = t;
+    el.className = "notice " + cls; el.classList.remove("hidden");
+  }
   $("signup").onclick = async () => {
     const name = $("name").value.trim(), email = $("email").value.trim(), pw = $("password").value;
     if (!name || !email || pw.length < 6) return authMsg("اكتب الاسم والبريد وكلمة مرور 6 أحرف على الأقل.", "danger");
+    $("signup").disabled = true;
     const r = await db.auth.signUp({ email, password: pw, options: { data: { display_name: name } } });
+    $("signup").disabled = false;
     if (r.error) return authMsg(r.error.message, "danger");
     if (r.data.session) { user = r.data.user; await enter(); }
     else authMsg("تم إرسال طلب التسجيل. راجع إيميلك للتأكيد.", "ok");
   };
   $("login").onclick = async () => {
-    const r = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+    const email = $("email").value.trim(), pw = $("password").value;
+    if (!email || !pw) return authMsg("اكتب البريد وكلمة المرور.", "danger");
+    $("login").disabled = true;
+    const r = await db.auth.signInWithPassword({ email, password: pw });
+    $("login").disabled = false;
     if (r.error) return authMsg(r.error.message, "danger");
     user = r.data.user; await enter();
   };
   $("logout").onclick = async () => { await db.auth.signOut(); location.reload(); };
+  $("email").onkeydown = (e) => { if (e.key === "Enter") $("login").click(); };
+  $("password").onkeydown = (e) => { if (e.key === "Enter") $("login").click(); };
+
   db.auth.onAuthStateChange(async (e, s) => {
     if (e === "SIGNED_IN" && s?.user && !user) { user = s.user; await enter(); }
     if (e === "SIGNED_OUT") location.reload();
   });
 
-  // ===== NOTIFICATIONS helper =====
-  async function notify(uid, type, payload) {
-    try { await db.from("notifications").insert({ user_id: uid, type, payload }); } catch(e) {}
-  }
-
-  // ===== ENTER =====
+  // ===== ENTER (after login) =====
   async function enter() {
     try {
-      const p = await db.from("profiles").select("*").eq("id", user.id).maybeSingle();
+      // profile
+      let p = await db.from("profiles").select("*").eq("id", user.id).maybeSingle();
       if (p.error) throw p.error;
       if (!p.data) {
         const n = user.user_metadata?.display_name || user.email.split("@")[0];
-        const u = await db.from("profiles").insert({ id: user.id, display_name: n }).select().single();
-        if (u.error) throw u.error;
-        profile = u.data;
+        const ins = await db.from("profiles").insert({ id: user.id, display_name: n }).select().single();
+        if (ins.error) throw ins.error;
+        profile = ins.data;
       } else profile = p.data;
-      const rr = await db.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
+
+      // role
+      const rr = await db.from("user_roles").select("role,permissions").eq("user_id", user.id).maybeSingle();
       role = rr.data?.role || "member";
+      permissions = rr.data?.permissions || {};
       const isAdmin = role === "owner" || role === "admin";
       show("adminNav", isAdmin);
       say("sideRole", role === "owner" ? "مالك المنصة" : role === "admin" ? "مشرف" : "عضو");
+
+      // privacy
+      const pr = await db.from("privacy_settings").select("*").eq("user_id", user.id).maybeSingle();
+      if (!pr.data) {
+        await db.from("privacy_settings").insert({ user_id: user.id });
+        privacy = { allow_friend_requests: "everyone", allow_messages: "everyone", show_birth_date: true, show_marital_status: true, show_online: true, show_country: true };
+      } else privacy = pr.data;
+
+      // header
       const n = profile.display_name || user.email;
       say("sideName", n);
       say("homeGreeting", `أهلاً ${n} 👋`);
       avatar($("sideAvatar"), n); avatar($("topAvatar"), n); avatar($("composerAvatar"), n);
       $("settingName").value = profile.display_name || "";
       $("settingBio").value = profile.bio || "";
-      show("auth", false); show("app", true);
+      $("settingCountry").value = profile.country || "";
+      $("settingMarital").value = profile.marital_status || "";
+      $("settingBirthDate").value = profile.birth_date || "";
+      $("privFriendRequests").value = privacy.allow_friend_requests;
+      $("privMessages").value = privacy.allow_messages;
+      $("privShowBirth").checked = privacy.show_birth_date;
+      $("privShowMarital").checked = privacy.show_marital_status;
+      $("privShowOnline").checked = privacy.show_online;
+      $("privShowCountry").checked = privacy.show_country;
+
+      // init
+      initCountries();
+      setTheme(localStorage.getItem("theme") || "light");
+      await loadBanner();
+      await updateLevelCard();
       await loadFeed();
+      await checkDailyBonus();
+      await updateLastSeen();
+
+      show("auth", false); show("app", true);
       navigate("home", false);
       subscribeNotifications();
-    } catch (e) { authMsg("تعذر فتح الحساب: " + e.message, "danger"); }
+      subscribeBadges();
+      loadSidebarCounts();
+
+      // update last seen كل دقيقة
+      setInterval(updateLastSeen, 60000);
+    } catch (e) {
+      authMsg("تعذر فتح الحساب: " + e.message, "danger");
+    }
   }
 
-  // ===== NOTIFICATIONS realtime =====
-  let notifSub = null;
-  function subscribeNotifications() {
-    if (notifSub) db.removeChannel(notifSub);
-    notifSub = db.channel("notif-" + user.id)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` }, (payload) => {
-        const n = payload.new;
-        toast("🔔 إشعار جديد: " + (n.type === "friend_request" ? "طلب صداقة" : n.type === "friend_accept" ? "تم قبول صداقتك" : n.type === "like" ? "إعجاب بمنشورك" : n.type === "comment" ? "تعليق على منشورك" : n.type === "message" ? "رسالة جديدة" : "إشعار"));
-      })
-      .subscribe();
+  async function updateLastSeen() {
+    if (!user) return;
+    try { await db.from("profiles").update({ last_seen: new Date().toISOString() }).eq("id", user.id); } catch(e) {}
+  }
+
+  // ===== LEVEL CARD =====
+  async function updateLevelCard() {
+    if (!profile) return;
+    const lvl = profile.level || 1;
+    const xp = profile.xp || 0;
+    const currMin = xpForLevel(lvl);
+    const nextMin = xpForLevel(lvl + 1);
+    const prog = Math.max(0, Math.min(100, ((xp - currMin) / Math.max(1, nextMin - currMin)) * 100));
+    say("homeLevelBadge", lvl);
+    say("homeLevelTitle", `المستوى ${lvl}`);
+    say("homeLevelSub", `${xp} / ${nextMin} XP للمستوى ${lvl + 1}`);
+    $("homeLevelProgress").style.width = prog + "%";
+  }
+
+  // ===== DAILY BONUS =====
+  async function checkDailyBonus() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (profile.last_daily_bonus === today) return;
+    const r = await db.rpc("add_xp", { uid: user.id, amount: 10 });
+    await db.from("profiles").update({ last_daily_bonus: today }).eq("id", user.id);
+    profile = { ...profile, xp: (profile.xp || 0) + 10, last_daily_bonus: today };
+    await updateLevelCard();
+    toast("🎁 مكافأة تسجيل الدخول اليومي: +10 XP");
   }
 
   // ===== NAVIGATION =====
@@ -652,80 +1319,148 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       target.classList.remove("hidden");
       if (animate) { target.style.animation = "none"; void target.offsetWidth; target.style.animation = ""; }
       document.querySelectorAll("[data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === page));
-      if (page === "rooms") loadRooms();
-      if (page === "notifications") loadNotifications();
-      if (page === "profile") { profileTarget = null; profileTab = "posts"; renderProfile(); }
-      if (page === "admin") loadAdmin();
+      if (page === "home") loadFeed();
       if (page === "friends") loadFriends();
       if (page === "messages") loadConversations();
+      if (page === "rooms") loadRooms();
+      if (page === "notifications") loadNotifications();
+      if (page === "leaderboard") loadLeaderboard();
+      if (page === "profile") { profileTarget = null; profileTab = "posts"; renderProfile(); }
+      if (page === "admin") loadAdmin();
+      if (page === "settings") loadSettings();
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
     if (current && animate) {
       current.classList.add("page-out");
-      setTimeout(() => { current.classList.remove("page-out"); doSwitch(); }, 180);
+      setTimeout(() => { current.classList.remove("page-out"); doSwitch(); }, 200);
     } else doSwitch();
   }
   document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => navigate(b.dataset.page));
 
-  // ===== FEED =====
+  // ===== BANNER =====
+  async function loadBanner() {
+    const r = await db.from("site_banner").select("*").eq("id", 1).maybeSingle();
+    if (r.data && r.data.is_active && r.data.message) {
+      $("siteBannerText").textContent = r.data.message;
+      show("siteBanner", true);
+    } else show("siteBanner", false);
+  }
+  $("siteBannerClose").onclick = () => show("siteBanner", false);
+
+  // ===== COMPOSER (post) =====
+  $("composerEmoji").onclick = (e) => showEmojiPicker(e.target, (em) => { $("postText").value += em; $("postText").focus(); });
+  $("composerImage").onclick = () => {
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = async () => {
+      const file = inp.files[0]; if (!file) return;
+      toast("جاري رفع الصورة...");
+      const path = `${user.id}/${Date.now()}_${file.name}`;
+      const up = await db.storage.from("media").upload(path, file);
+      if (up.error) return toast("خطأ رفع: " + up.error.message);
+      const { data } = db.storage.from("media").getPublicUrl(path);
+      composerImage = data.publicUrl;
+      $("composerPreview").innerHTML = `<div style="position:relative;display:inline-block"><img src="${esc(composerImage)}" style="max-width:200px;border-radius:12px"><button class="ghost" id="rmImg" style="position:absolute;top:4px;left:4px;background:#000a;color:#fff">✕</button></div>`;
+      $("composerPreview").classList.remove("hidden");
+      $("rmImg").onclick = () => { composerImage = null; $("composerPreview").classList.add("hidden"); $("composerPreview").innerHTML = ""; };
+    };
+    inp.click();
+  };
+  $("composerVideo").onclick = () => {
+    const url = prompt("رابط الفيديو (يوتيوب/MP4):");
+    if (!url) return;
+    composerVideo = url;
+    $("composerPreview").innerHTML = `<div style="display:inline-block;padding:8px 12px;background:var(--bg2);border-radius:12px">🎥 ${esc(url)} <button class="ghost" id="rmVid">✕</button></div>`;
+    $("composerPreview").classList.remove("hidden");
+    $("rmVid").onclick = () => { composerVideo = null; $("composerPreview").classList.add("hidden"); $("composerPreview").innerHTML = ""; };
+  };
+
   $("publish").onclick = async () => {
     const c = $("postText").value.trim();
-    if (!c) return;
+    if (!c && !composerImage && !composerVideo) return;
     const b = $("publish"); b.disabled = true;
-    const r = await db.from("posts").insert({ user_id: user.id, content: c });
+    const r = await db.from("posts").insert({ user_id: user.id, content: c || " ", image_url: composerImage || "", video_url: composerVideo || "" });
     b.disabled = false;
     if (r.error) return say("postmsg", "تعذر النشر: " + r.error.message);
-    $("postText").value = ""; say("postmsg", "تم النشر ✅");
+    $("postText").value = ""; composerImage = null; composerVideo = null;
+    $("composerPreview").classList.add("hidden"); $("composerPreview").innerHTML = "";
+    say("postmsg", "تم النشر ✅");
+    await db.rpc("add_xp", { uid: user.id, amount: 5 });
+    profile.xp = (profile.xp || 0) + 5;
+    profile.level = Math.floor(Math.sqrt(profile.xp / 50)) + 1;
+    await updateLevelCard();
     loadFeed(); setTimeout(() => say("postmsg", ""), 2000);
   };
 
+  // ===== FEED =====
   async function loadFeed() {
     const box = $("feed");
     box.innerHTML = '<div class="panel empty"><div class="spinner"></div></div>';
-    const r = await db.from("posts").select("id,user_id,content,created_at").eq("is_deleted", false).order("created_at", { ascending: false }).limit(50);
+    const r = await db.from("posts").select("id,user_id,content,image_url,video_url,is_pinned,created_at")
+      .eq("is_deleted", false).order("created_at", { ascending: false }).limit(50);
     if (r.error) { box.innerHTML = `<div class="panel empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
-    if (!r.data.length) { box.innerHTML = '<div class="panel empty"><div class="icon">📝</div><h3>مفيش منشورات لسه</h3><p>ابدأ أول منشور في لمتنا!</p></div>'; return; }
+    if (!r.data.length) {
+      box.innerHTML = '<div class="panel empty"><div class="icon">📝</div><h3>مفيش منشورات لسه</h3><p>ابدأ أول منشور في لمتنا!</p></div>';
+      return;
+    }
     const ids = [...new Set(r.data.map(x => x.user_id))];
-    const pr = await db.from("profiles").select("id,display_name").in("id", ids);
-    const names = {}; (pr.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
+    const pr = await db.from("profiles").select("id,display_name,serial,level").in("id", ids);
+    const profiles = {}; (pr.data || []).forEach(x => profiles[x.id] = x);
     const roles = await db.from("user_roles").select("user_id,role").in("user_id", ids);
     const rmap = {}; (roles.data || []).forEach(x => rmap[x.user_id] = x.role);
-    const likes = await db.from("post_likes").select("post_id,user_id").in("post_id", r.data.map(x => x.id));
-    const liked = new Set((likes.data || []).filter(x => x.user_id === user.id).map(x => x.post_id));
-    const counts = {}; (likes.data || []).forEach(x => counts[x.post_id] = (counts[x.post_id] || 0) + 1);
+    const rx = await db.from("post_reactions").select("post_id,user_id,reaction").in("post_id", r.data.map(x => x.id));
+    const myReactions = {}; (rx.data || []).forEach(x => { if (x.user_id === user.id) myReactions[x.post_id] = x.reaction; });
+    const reactionCount = {}; (rx.data || []).forEach(x => { reactionCount[x.post_id] = (reactionCount[x.post_id] || 0) + 1; });
+
     box.innerHTML = "";
     for (const p of r.data) {
-      const n = names[p.user_id] || "عضو";
+      const pr = profiles[p.user_id] || { display_name: "عضو", serial: 0, level: 1 };
       const rl = rmap[p.user_id] || "member";
       const canDel = role === "owner" || role === "admin" || p.user_id === user.id;
+      const myR = myReactions[p.id] || "";
       const card = document.createElement("article");
       card.className = "post";
+      card.dataset.postId = p.id;
       card.innerHTML = `
         <div class="posthead">
-          <div class="avatar sm">${esc(n[0])}</div>
-          <div style="flex:1">
-            <div class="postname">${esc(n)} ${badge(rl)}</div>
-            <div class="postmeta">${fmt(p.created_at)}</div>
+          <div class="avatar sm">${esc(pr.display_name[0])}</div>
+          <div style="flex:1;min-width:0">
+            <div class="postname">${esc(pr.display_name)} ${badge(rl)} ${levelBadge(pr.level)} <span class="muted tiny">#${pr.serial}</span></div>
+            <div class="postmeta">${fmt(p.created_at)}${p.is_pinned ? ' · 📌 مثبت' : ''}</div>
           </div>
           ${canDel ? `<button class="ghost" data-delpost="${p.id}">🗑️</button>` : ""}
         </div>
+        ${p.is_pinned ? '' : ''}
         <div class="postbody">${esc(p.content)}</div>
+        ${p.image_url ? `<img class="postimage" src="${esc(p.image_url)}" onclick="window.open('${esc(p.image_url)}','_blank')">` : ''}
+        ${p.video_url ? `<video class="postvideo" controls src="${esc(p.video_url)}"></video>` : ''}
+        <div class="reactions-bar" data-rbar="${p.id}">
+          <span class="r ${myR === 'like' ? 'picked' : ''}" data-rx="like" data-pid="${p.id}">👍</span>
+          <span class="r ${myR === 'love' ? 'picked' : ''}" data-rx="love" data-pid="${p.id}">❤️</span>
+          <span class="r ${myR === 'haha' ? 'picked' : ''}" data-rx="haha" data-pid="${p.id}">😂</span>
+          <span class="r ${myR === 'wow' ? 'picked' : ''}" data-rx="wow" data-pid="${p.id}">😲</span>
+          <span class="r ${myR === 'sad' ? 'picked' : ''}" data-rx="sad" data-pid="${p.id}">😢</span>
+          <span class="r ${myR === 'angry' ? 'picked' : ''}" data-rx="angry" data-pid="${p.id}">😡</span>
+          <span class="muted tiny" style="margin-right:auto;align-self:center">${reactionCount[p.id] || 0}</span>
+        </div>
         <div class="postactions">
-          <button class="${liked.has(p.id) ? "liked" : ""}" data-like="${p.id}">${liked.has(p.id) ? "❤️" : "🤍"} ${counts[p.id] || 0}</button>
           <button data-comment="${p.id}">💬 تعليقات</button>
+          <button data-save="${p.id}">🔖 حفظ</button>
           <button data-openprofile="${p.user_id}">👤 الملف</button>
         </div>
         <div id="comments-${p.id}" class="comment-box hidden"></div>
       `;
       box.append(card);
     }
-    box.querySelectorAll("[data-like]").forEach(b => b.onclick = async () => {
-      const id = b.dataset.like;
-      if (liked.has(id)) await db.from("post_likes").delete().eq("post_id", id).eq("user_id", user.id);
-      else {
-        await db.from("post_likes").insert({ post_id: id, user_id: user.id });
-        const post = r.data.find(x => x.id === id);
-        if (post && post.user_id !== user.id) notify(post.user_id, "like", { post_id: id });
+    // events
+    box.querySelectorAll("[data-rx]").forEach(el => el.onclick = async () => {
+      const pid = el.dataset.pid, r = el.dataset.rx;
+      if (myReactions[pid] === r) {
+        await db.from("post_reactions").delete().eq("post_id", pid).eq("user_id", user.id);
+      } else {
+        await db.from("post_reactions").upsert({ post_id: pid, user_id: user.id, reaction: r });
+        const post = r.data.find(x => x.id === pid);
+        if (post && post.user_id !== user.id) notify(post.user_id, "reaction", { post_id: pid, reaction: r });
       }
       loadFeed();
     });
@@ -735,6 +1470,11 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       loadFeed();
     });
     box.querySelectorAll("[data-comment]").forEach(b => b.onclick = () => openComments(b.dataset.comment));
+    box.querySelectorAll("[data-save]").forEach(b => b.onclick = async () => {
+      const z = await db.from("saved_posts").insert({ user_id: user.id, post_id: b.dataset.save });
+      if (z.error && z.error.code === "23505") { await db.from("saved_posts").delete().eq("user_id", user.id).eq("post_id", b.dataset.save); toast("تم إلغاء الحفظ"); }
+      else if (!z.error) toast("تم الحفظ 🔖");
+    });
     box.querySelectorAll("[data-openprofile]").forEach(b => b.onclick = () => { profileTarget = b.dataset.openprofile; navigate("profile"); });
   }
 
@@ -747,16 +1487,20 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
         <input id="ci-${postId}" placeholder="اكتب تعليق..." style="flex:1;margin:0">
         <button id="cs-${postId}" class="soft">إرسال</button>
       </div>`;
-    const r = await db.from("comments").select("user_id,content,created_at").eq("post_id", postId).eq("is_deleted", false).order("created_at");
+    const r = await db.from("comments").select("id,user_id,parent_id,content,created_at").eq("post_id", postId).eq("is_deleted", false).order("created_at");
     const ids = [...new Set((r.data || []).map(x => x.user_id))];
     const p = ids.length ? await db.from("profiles").select("id,display_name").in("id", ids) : { data: [] };
     const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name);
-    $("cl-" + postId).innerHTML = (r.data || []).map(x => `
-      <div class="comment">
-        <div class="avatar sm">${esc((names[x.user_id] || "ع")[0])}</div>
-        <div class="content"><b>${esc(names[x.user_id] || "عضو")}</b><div>${esc(x.content)}</div></div>
-      </div>
-    `).join("") || '<p class="muted tiny">لا توجد تعليقات.</p>';
+    const topLevel = (r.data || []).filter(c => !c.parent_id);
+    const replies = (r.data || []).filter(c => c.parent_id);
+    let html = "";
+    for (const c of topLevel) {
+      html += `<div class="comment"><div class="avatar sm">${esc((names[c.user_id]||"ع")[0])}</div><div class="content"><b>${esc(names[c.user_id]||"عضو")}</b><div>${esc(c.content)}</div></div></div>`;
+      for (const rep of replies.filter(x => x.parent_id === c.id)) {
+        html += `<div class="comment reply"><div class="avatar sm">${esc((names[rep.user_id]||"ع")[0])}</div><div class="content"><b>${esc(names[rep.user_id]||"عضو")}</b><div>${esc(rep.content)}</div></div></div>`;
+      }
+    }
+    $("cl-" + postId).innerHTML = html || '<p class="muted tiny">لا توجد تعليقات.</p>';
     $("cs-" + postId).onclick = async () => {
       const c = $("ci-" + postId).value.trim();
       if (!c) return;
@@ -764,342 +1508,20 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
       if (z.error) return toast("خطأ: " + z.error.message);
       const post = await db.from("posts").select("user_id").eq("id", postId).maybeSingle();
       if (post.data && post.data.user_id !== user.id) notify(post.data.user_id, "comment", { post_id: postId });
+      await db.rpc("add_xp", { uid: user.id, amount: 2 });
       $("ci-" + postId).value = ""; openComments(postId); openComments(postId);
     };
   }
 
-  // ===== FRIENDS =====
-  document.querySelectorAll("[data-ftab]").forEach(b => b.onclick = () => {
-    friendTab = b.dataset.ftab;
-    document.querySelectorAll("[data-ftab]").forEach(x => x.classList.toggle("active", x === b));
-    loadFriends();
-  });
-
-  async function loadFriends() {
-    const box = $("friendsContent");
-    box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
-    if (friendTab === "friends") {
-      const r = await db.from("friendships").select("*").eq("status", "accepted").or(`requester.eq.${user.id},addressee.eq.${user.id}`);
-      if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
-      if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">👥</div><h3>لا يوجد أصدقاء</h3><p>ابحث عن أعضاء وأضفهم</p></div>'; return; }
-      const ids = r.data.map(f => f.requester === user.id ? f.addressee : f.requester);
-      const p = await db.from("profiles").select("id,display_name").in("id", ids);
-      const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name);
-      box.innerHTML = r.data.map(f => {
-        const other = f.requester === user.id ? f.addressee : f.requester;
-        return `<div class="person">
-          <div class="avatar sm">${esc((names[other] || "ع")[0])}</div>
-          <div class="info"><b>${esc(names[other] || "عضو")}</b></div>
-          <button class="soft" data-msg="${other}">💬 مراسلة</button>
-          <button class="ghost" data-unfriend="${f.id}">حذف</button>
-        </div>`;
-      }).join("");
-      box.querySelectorAll("[data-msg]").forEach(b => b.onclick = () => openConversationWith(b.dataset.msg));
-      box.querySelectorAll("[data-unfriend]").forEach(b => b.onclick = async () => {
-        if (!confirm("حذف الصديق؟")) return;
-        await db.from("friendships").delete().eq("id", b.dataset.unfriend);
-        loadFriends();
-      });
-    } else if (friendTab === "incoming") {
-      const r = await db.from("friendships").select("*").eq("addressee", user.id).eq("status", "pending");
-      if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
-      if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">📨</div><h3>لا توجد طلبات</h3></div>'; return; }
-      const ids = r.data.map(f => f.requester);
-      const p = await db.from("profiles").select("id,display_name").in("id", ids);
-      const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name);
-      box.innerHTML = r.data.map(f => `<div class="person">
-        <div class="avatar sm">${esc((names[f.requester] || "ع")[0])}</div>
-        <div class="info"><b>${esc(names[f.requester] || "عضو")}</b></div>
-        <button class="soft" data-accept="${f.id}">قبول</button>
-        <button class="ghost" data-reject="${f.id}">رفض</button>
-      </div>`).join("");
-      box.querySelectorAll("[data-accept]").forEach(b => b.onclick = async () => {
-        const f = r.data.find(x => x.id === b.dataset.accept);
-        await db.from("friendships").update({ status: "accepted" }).eq("id", b.dataset.accept);
-        notify(f.requester, "friend_accept", { by: user.id });
-        toast("تم القبول"); loadFriends();
-      });
-      box.querySelectorAll("[data-reject]").forEach(b => b.onclick = async () => {
-        await db.from("friendships").update({ status: "rejected" }).eq("id", b.dataset.reject);
-        loadFriends();
-      });
-    } else {
-      const r = await db.from("friendships").select("*").eq("requester", user.id).eq("status", "pending");
-      if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
-      if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">📤</div><h3>لا توجد طلبات مرسلة</h3></div>'; return; }
-      const ids = r.data.map(f => f.addressee);
-      const p = await db.from("profiles").select("id,display_name").in("id", ids);
-      const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name);
-      box.innerHTML = r.data.map(f => `<div class="person">
-        <div class="avatar sm">${esc((names[f.addressee] || "ع")[0])}</div>
-        <div class="info"><b>${esc(names[f.addressee] || "عضو")}</b></div>
-        <button class="ghost" data-cancel="${f.id}">إلغاء</button>
-      </div>`).join("");
-      box.querySelectorAll("[data-cancel]").forEach(b => b.onclick = async () => {
-        await db.from("friendships").delete().eq("id", b.dataset.cancel);
-        loadFriends();
-      });
-    }
-  }
-
-  async function sendFriendRequest(targetId) {
-    const r = await db.from("friendships").insert({ requester: user.id, addressee: targetId });
-    if (r.error) return toast("خطأ: " + r.error.message);
-    notify(targetId, "friend_request", { by: user.id });
-    toast("تم إرسال طلب الصداقة ✅");
-    renderProfile();
-  }
-
-  // ===== MESSAGES =====
-  async function loadConversations() {
-    show("msgChatWrap", false); show("msgEmpty", true);
-    const box = $("convList");
-    box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
-    const r = await db.from("private_conversations").select("*").or(`user1.eq.${user.id},user2.eq.${user.id}`).order("created_at", { ascending: false });
-    if (r.error) { box.innerHTML = `<div class="empty"><p>${esc(r.error.message)}</p></div>`; return; }
-    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">✉️</div><h3>لا توجد محادثات</h3><p>ابحث عن صديق وابدأ محادثة</p></div>'; return; }
-    const ids = r.data.map(c => c.user1 === user.id ? c.user2 : c.user1);
-    const p = await db.from("profiles").select("id,display_name").in("id", ids);
-    const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
-    box.innerHTML = r.data.map(c => {
-      const other = c.user1 === user.id ? c.user2 : c.user1;
-      return `<div class="convitem" data-conv="${c.id}" data-other="${other}">
-        <div class="avatar sm">${esc((names[other] || "ع")[0])}</div>
-        <div style="flex:1;min-width:0">
-          <div class="name">${esc(names[other] || "عضو")}</div>
-          <div class="preview">اضغط للدردشة</div>
-        </div>
-      </div>`;
-    }).join("");
-    box.querySelectorAll("[data-conv]").forEach(el => el.onclick = () => openConversation(el.dataset.conv, el.dataset.other, names[el.dataset.other]));
-  }
-
-  async function openConversationWith(otherId) {
-    const u1 = [user.id, otherId].sort();
-    const existing = await db.from("private_conversations").select("*")
-      .or(`and(user1.eq.${u1[0]},user2.eq.${u1[1]}),and(user1.eq.${u1[1]},user2.eq.${u1[0]})`).maybeSingle();
-    let conv = existing.data;
-    if (!conv) {
-      const ins = await db.from("private_conversations").insert({ user1: user.id, user2: otherId }).select().single();
-      if (ins.error) return toast("خطأ: " + ins.error.message);
-      conv = ins.data;
-    }
-    navigate("messages");
-    setTimeout(() => {
-      document.querySelectorAll(".convitem").forEach(el => { if (el.dataset.conv === conv.id) el.click(); });
-    }, 400);
-    if (!document.querySelector(`.convitem[data-conv="${conv.id}"]`)) {
-      setTimeout(() => openConversation(conv.id, otherId), 500);
-    }
-  }
-
-  async function openConversation(convId, otherId, otherName) {
-    if (convSub) db.removeChannel(convSub);
-    currentConv = convId;
-    document.querySelectorAll(".convitem").forEach(el => el.classList.toggle("active", el.dataset.conv === convId));
-    if (!otherId) {
-      const c = await db.from("private_conversations").select("*").eq("id", convId).maybeSingle();
-      otherId = c.data.user1 === user.id ? c.data.user2 : c.data.user1;
-    }
-    if (!otherName) {
-      const p = await db.from("profiles").select("display_name").eq("id", otherId).maybeSingle();
-      otherName = p.data?.display_name || "عضو";
-    }
-    $("msgHeadName").textContent = otherName;
-    $("msgHeadStatus").textContent = "محادثة خاصة";
-    avatar($("msgHeadAvatar"), otherName);
-    show("msgEmpty", false); show("msgChatWrap", true);
-    await loadPrivateMessages(convId);
-    convSub = db.channel("conv-" + convId)
-      .on("postgres_changes", { event: "*", schema: "public", table: "private_messages", filter: `conversation_id=eq.${convId}` }, () => loadPrivateMessages(convId))
-      .subscribe();
-  }
-
-  async function loadPrivateMessages(convId) {
-    const box = $("msgChat");
-    const r = await db.from("private_messages").select("*").eq("conversation_id", convId).eq("is_deleted", false).order("created_at").limit(200);
-    if (r.error) { box.innerHTML = `<div class="muted">${esc(r.error.message)}</div>`; return; }
-    const ids = [...new Set(r.data.map(x => x.sender_id))];
-    const p = ids.length ? await db.from("profiles").select("id,display_name").in("id", ids) : { data: [] };
-    const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
-    box.innerHTML = r.data.map(m => {
-      const me = m.sender_id === user.id;
-      return `<div class="msg ${me ? "me" : ""}">
-        ${!me ? `<div class="avatar sm">${esc((names[m.sender_id] || "ع")[0])}</div>` : ""}
-        <div>
-          <div class="meta">${esc(names[m.sender_id] || "عضو")} · ${fmt(m.created_at)}</div>
-          <div class="bubble">${esc(m.content)}</div>
-        </div>
-      </div>`;
-    }).join("") || '<div class="empty"><div class="icon">💬</div><h3>ابدأ الدردشة</h3><p>اكتب أول رسالة</p></div>';
-    box.scrollTop = box.scrollHeight;
-  }
-
-  $("msgSend").onclick = async () => {
-    const c = $("msgInput").value.trim();
-    if (!c || !currentConv) return;
-    const conv = await db.from("private_conversations").select("*").eq("id", currentConv).maybeSingle();
-    const r = await db.from("private_messages").insert({ conversation_id: currentConv, sender_id: user.id, content: c });
-    if (r.error) return toast("خطأ: " + r.error.message);
-    if (conv.data) {
-      const other = conv.data.user1 === user.id ? conv.data.user2 : conv.data.user1;
-      notify(other, "message", { conversation_id: currentConv });
-    }
-    $("msgInput").value = "";
+  // ===== GLOBAL SEARCH =====
+  $("globalSearch").onkeydown = async (e) => {
+    if (e.key !== "Enter") return;
+    const q = $("globalSearch").value.trim();
+    if (!q) return;
+    $("peopleSearch").value = q;
+    navigate("discover");
+    setTimeout(() => $("searchPeople").click(), 300);
   };
-  $("msgInput").onkeydown = (e) => { if (e.key === "Enter") $("msgSend").click(); };
-  $("msgClose").onclick = () => { if (convSub) { db.removeChannel(convSub); convSub = null; } currentConv = null; show("msgChatWrap", false); show("msgEmpty", true); };
-  $("msgEmojiBtn").onclick = (e) => showEmojiPicker(e.target, (em) => { $("msgInput").value += em; $("msgInput").focus(); });
-
-  // ===== ROOMS =====
-  async function loadRooms() {
-    show("roomChatWrap", false); show("roomEmpty", true);
-    const isAdmin = role === "owner" || role === "admin";
-    show("newRoomBtn", isAdmin);
-    const box = $("roomsList");
-    box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
-    const r = await db.from("rooms").select("*").order("created_at", { ascending: false });
-    if (r.error) { box.innerHTML = `<div class="muted tiny">${esc(r.error.message)}</div>`; return; }
-    if (!r.data.length) { box.innerHTML = '<div class="empty tiny"><div class="icon">💬</div><h3>لا توجد غرف</h3>' + (isAdmin ? '<p>أنشئ أول غرفة</p>' : '') + '</div>'; return; }
-    box.innerHTML = r.data.map(rm => `
-      <div class="roomitem" data-enter="${rm.id}">
-        <div class="hash">#</div>
-        <div style="flex:1;min-width:0">
-          <div class="name">${esc(rm.name)}</div>
-          <div class="desc">${esc(rm.description || "غرفة دردشة")}</div>
-        </div>
-        ${(isAdmin || rm.created_by === user.id) ? `<button class="ghost" data-delroom="${rm.id}">🗑️</button>` : ""}
-      </div>
-    `).join("");
-    box.querySelectorAll("[data-enter]").forEach(el => el.onclick = () => enterRoom(el.dataset.enter));
-    box.querySelectorAll("[data-delroom]").forEach(b => b.onclick = async (e) => {
-      e.stopPropagation();
-      if (!confirm("حذف الغرفة وكل رسائلها؟")) return;
-      await db.from("rooms").delete().eq("id", b.dataset.delroom);
-      loadRooms();
-    });
-  }
-
-  $("newRoomBtn").onclick = () => $("roomCreateBox").classList.toggle("hidden");
-  $("cancelRoom").onclick = () => $("roomCreateBox").classList.add("hidden");
-  $("createRoom").onclick = async () => {
-    const name = $("roomName").value.trim(), desc = $("roomDesc").value.trim();
-    if (!name) return toast("اكتب اسم الغرفة");
-    const r = await db.from("rooms").insert({ name, description: desc, created_by: user.id }).select().single();
-    if (r.error) return toast("خطأ: " + r.error.message);
-    $("roomName").value = ""; $("roomDesc").value = "";
-    $("roomCreateBox").classList.add("hidden");
-    toast("تم إنشاء الغرفة ✅");
-    await loadRooms();
-    enterRoom(r.data.id);
-  };
-
-  async function enterRoom(roomId) {
-    currentRoom = roomId;
-    const rm = await db.from("rooms").select("*").eq("id", roomId).maybeSingle();
-    if (rm.error || !rm.data) return toast("تعذر فتح الغرفة");
-    $("roomViewName").textContent = rm.data.name;
-    $("roomViewDesc").textContent = rm.data.description || "";
-    show("roomEmpty", false); show("roomChatWrap", true);
-    document.querySelectorAll(".roomitem").forEach(el => el.classList.toggle("active", el.dataset.enter === roomId));
-    await db.from("room_members").upsert({ room_id: roomId, user_id: user.id });
-    const ban = await db.from("room_bans").select("user_id").eq("room_id", roomId).eq("user_id", user.id).maybeSingle();
-    const banned = !!ban.data;
-    show("roomBannedNotice", banned);
-    $("roomInputRow").style.display = banned ? "none" : "flex";
-    await loadRoomStats(roomId);
-    await loadRoomMessages(roomId);
-    if (roomSub) db.removeChannel(roomSub);
-    roomSub = db.channel("room-" + roomId).on("postgres_changes", { event: "*", schema: "public", table: "room_messages", filter: `room_id=eq.${roomId}` }, () => loadRoomMessages(roomId)).subscribe();
-  }
-
-  async function loadRoomStats(roomId) {
-    const m = await db.from("room_members").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
-    const mo = await db.from("room_moderators").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
-    const b = await db.from("room_bans").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
-    say("roomMembersCount", m.count ?? 0);
-    say("roomModsCount", mo.count ?? 0);
-    say("roomBansCount", b.count ?? 0);
-  }
-
-  async function loadRoomMessages(roomId) {
-    const box = $("roomChat");
-    const r = await db.from("room_messages").select("id,user_id,content,created_at").eq("room_id", roomId).eq("is_deleted", false).order("created_at").limit(200);
-    if (r.error) { box.innerHTML = `<div class="muted">${esc(r.error.message)}</div>`; return; }
-    const ids = [...new Set(r.data.map(x => x.user_id))];
-    const p = ids.length ? await db.from("profiles").select("id,display_name").in("id", ids) : { data: [] };
-    const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
-    const rl = await db.from("user_roles").select("user_id,role").in("user_id", ids);
-    const rmap = {}; (rl.data || []).forEach(x => rmap[x.user_id] = x.role);
-    box.innerHTML = r.data.map(m => {
-      const me = m.user_id === user.id;
-      const canDel = me || role === "owner" || role === "admin";
-      return `<div class="msg ${me ? "me" : ""}">
-        ${!me ? `<div class="avatar sm">${esc((names[m.user_id] || "ع")[0])}</div>` : ""}
-        <div>
-          <div class="meta">${esc(names[m.user_id] || "عضو")} ${badge(rmap[m.user_id] || "member")} · ${fmt(m.created_at)}</div>
-          <div class="bubble">${esc(m.content)}</div>
-          ${canDel ? `<div class="actions"><button data-delmsg="${m.id}">حذف</button></div>` : ""}
-        </div>
-      </div>`;
-    }).join("") || '<div class="empty"><div class="icon">💬</div><h3>ابدأ الدردشة</h3><p>اكتب أول رسالة</p></div>';
-    box.scrollTop = box.scrollHeight;
-    box.querySelectorAll("[data-delmsg]").forEach(b => b.onclick = async () => {
-      await db.from("room_messages").update({ is_deleted: true }).eq("id", b.dataset.delmsg);
-      loadRoomMessages(roomId);
-    });
-  }
-
-  $("roomSend").onclick = async () => {
-    const c = $("roomInput").value.trim();
-    if (!c || !currentRoom) return;
-    const r = await db.from("room_messages").insert({ room_id: currentRoom, user_id: user.id, content: c });
-    if (r.error) return toast("خطأ: " + r.error.message);
-    $("roomInput").value = "";
-  };
-  $("roomInput").onkeydown = (e) => { if (e.key === "Enter") $("roomSend").click(); };
-  $("roomEmojiBtn").onclick = (e) => showEmojiPicker(e.target, (em) => { $("roomInput").value += em; $("roomInput").focus(); });
-  $("roomLeave").onclick = () => {
-    if (roomSub) { db.removeChannel(roomSub); roomSub = null; }
-    currentRoom = null;
-    show("roomChatWrap", false); show("roomEmpty", true);
-    document.querySelectorAll(".roomitem").forEach(el => el.classList.remove("active"));
-    loadRooms();
-  };
-
-  // ===== DISCOVER =====
-  $("searchPeople").onclick = async () => {
-    const q = $("peopleSearch").value.trim();
-    const box = $("peopleResults");
-    box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
-    let r = db.from("profiles").select("id,display_name,bio").limit(30);
-    if (q) r = r.ilike("display_name", `%${q}%`);
-    const res = await r;
-    if (res.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(res.error.message)}</p></div>`; return; }
-    if (!res.data.length) { box.innerHTML = '<div class="empty"><div class="icon">🔍</div><h3>لا نتائج</h3><p>جرّب كلمة تانية</p></div>'; return; }
-    const ids = res.data.map(x => x.id);
-    const rl = await db.from("user_roles").select("user_id,role").in("user_id", ids);
-    const rmap = {}; (rl.data || []).forEach(x => rmap[x.user_id] = x.role);
-    box.innerHTML = res.data.map(p => `
-      <div class="person">
-        <div class="avatar sm">${esc((p.display_name || "ع")[0])}</div>
-        <div class="info"><b>${esc(p.display_name)} ${badge(rmap[p.id] || "member")}</b><small>${esc(p.bio || "عضو في لمتنا")}</small></div>
-        <button class="soft" data-view="${p.id}">عرض</button>
-      </div>
-    `).join("");
-    box.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { profileTarget = b.dataset.view; navigate("profile"); });
-  };
-  $("peopleSearch").onkeydown = (e) => { if (e.key === "Enter") $("searchPeople").click(); };
-
-  // ===== NOTIFICATIONS =====
-  async function loadNotifications() {
-    const box = $("notificationsList");
-    const r = await db.from("notifications").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50);
-    if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
-    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">🔔</div><h3>لا توجد إشعارات</h3></div>'; return; }
-    const typeLabels = { friend_request: "طلب صداقة جديد", friend_accept: "تم قبول طلب الصداقة", like: "إعجاب بمنشورك", comment: "تعليق على منشورك", message: "رسالة جديدة", like_post: "إعجاب", comment_post: "تعليق" };
-    box.innerHTML = r.data.map(n => `<div class="notice"><b>${esc(typeLabels[n.type] || n.type)}</b> · <span class="muted tiny">${fmt(n.created_at)}</span></div>`).join("");
-  }
 
   // ===== PROFILE =====
   async function renderProfile() {
@@ -1108,22 +1530,44 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     if (!p) { $("profileContent").innerHTML = '<div class="empty"><h3>لا يوجد مستخدم</h3></div>'; return; }
     const name = p.display_name || "عضو";
     const rl = uid === user.id ? role : ((await db.from("user_roles").select("role").eq("user_id", uid).maybeSingle()).data?.role || "member");
+
+    // cover
+    if (p.cover_url) $("profileCover").style.backgroundImage = `url(${p.cover_url})`;
+    else $("profileCover").style.backgroundImage = "";
+    // avatar
+    avatar($("profileAvatar"), name);
     say("profileTitle", name);
     say("profileMeta", uid === user.id ? "ملفك الشخصي" : "عضو في لمتنا");
     say("profileBioText", p.bio || "لسه مفيش نبذة شخصية.");
-    avatar($("profileAvatar"), name);
-    $("profileBadge").innerHTML = badge(rl);
+    $("profileBadge").innerHTML = badge(rl) + " " + levelBadge(p.level) + ` <span class="muted tiny">#${p.serial}</span>`;
 
-    // Actions
+    // details (country, age, marital)
+    let details = "";
+    const c = countryByCode(p.country);
+    if (c && (uid === user.id || privacy?.show_country !== false)) details += `<span>${c.flag} ${c.name}</span>`;
+    if (p.birth_date && (uid === user.id || privacy?.show_birth_date !== false)) {
+      const age = Math.floor((Date.now() - new Date(p.birth_date).getTime()) / (365.25 * 24 * 3600 * 1000));
+      details += `<span>🎂 ${age} سنة</span>`;
+    }
+    const maritalLabels = { single: "أعزب", married: "متزوج", engaged: "مخطوب", divorced: "مطلق", widowed: "أرمل" };
+    if (p.marital_status && (uid === user.id || privacy?.show_marital_status !== false)) details += `<span>💍 ${maritalLabels[p.marital_status] || p.marital_status}</span>`;
+    details += `<span>📅 انضم ${fmtDate(p.created_at)}</span>`;
+    $("profileDetails").innerHTML = details;
+
+    // actions
     const actions = $("profileActions");
     if (uid !== user.id) {
       const fr = await db.from("friendships").select("*").or(`and(requester.eq.${user.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${user.id})`).maybeSingle();
       const f = fr.data;
-      if (!f) actions.innerHTML = `<button id="addFriendBtn" class="soft">➕ إضافة صديق</button>`;
-      else if (f.status === "pending" && f.requester === user.id) actions.innerHTML = `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
-      else if (f.status === "pending" && f.addressee === user.id) actions.innerHTML = `<button class="soft" id="acceptFriendBtn">✅ قبول الصداقة</button>`;
-      else if (f.status === "accepted") actions.innerHTML = `<button class="soft" id="messageFriendBtn">💬 مراسلة</button>`;
-      else actions.innerHTML = `<button class="soft" id="addFriendBtn">➕ إضافة صديق</button>`;
+      const fo = await db.from("follows").select("*").eq("follower", user.id).eq("following", uid).maybeSingle();
+      const isFollowing = !!fo.data;
+      let html = "";
+      if (!f) html += `<button class="soft" id="addFriendBtn">➕ إضافة صديق</button>`;
+      else if (f.status === "pending" && f.requester === user.id) html += `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
+      else if (f.status === "pending" && f.addressee === user.id) html += `<button class="soft" id="acceptFriendBtn">✅ قبول الصداقة</button>`;
+      else if (f.status === "accepted") html += `<button class="soft" id="messageFriendBtn">💬 مراسلة</button>`;
+      html += `<button class="outline" id="followBtn">${isFollowing ? "إلغاء المتابعة" : "متابعة"}</button>`;
+      actions.innerHTML = html;
       if ($("addFriendBtn")) $("addFriendBtn").onclick = () => sendFriendRequest(uid);
       if ($("acceptFriendBtn")) $("acceptFriendBtn").onclick = async () => {
         await db.from("friendships").update({ status: "accepted" }).eq("id", f.id);
@@ -1131,8 +1575,14 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
         renderProfile();
       };
       if ($("messageFriendBtn")) $("messageFriendBtn").onclick = () => openConversationWith(uid);
+      if ($("followBtn")) $("followBtn").onclick = async () => {
+        if (isFollowing) await db.from("follows").delete().eq("follower", user.id).eq("following", uid);
+        else await db.from("follows").insert({ follower: user.id, following: uid });
+        renderProfile();
+      };
     } else {
-      actions.innerHTML = "";
+      actions.innerHTML = `<button class="soft" id="editProfileBtn">✏️ تعديل الملف</button>`;
+      $("editProfileBtn").onclick = () => navigate("settings");
     }
 
     document.querySelectorAll("[data-ptab]").forEach(b => {
@@ -1142,17 +1592,25 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
 
     const content = $("profileContent");
     if (profileTab === "posts") {
-      const r = await db.from("posts").select("content,created_at").eq("user_id", uid).eq("is_deleted", false).order("created_at", { ascending: false }).limit(30);
-      content.innerHTML = (r.data || []).map(x => `<div class="post"><div class="postbody">${esc(x.content)}</div><div class="postmeta">${fmt(x.created_at)}</div></div>`).join("") || '<div class="panel empty"><div class="icon">📝</div><h3>لا توجد منشورات</h3></div>';
+      const r = await db.from("posts").select("content,image_url,created_at").eq("user_id", uid).eq("is_deleted", false).order("created_at", { ascending: false }).limit(30);
+      content.innerHTML = (r.data || []).map(x => `
+        <div class="post">
+          <div class="postbody">${esc(x.content)}</div>
+          ${x.image_url ? `<img class="postimage" src="${esc(x.image_url)}" style="max-height:300px">` : ''}
+          <div class="postmeta">${fmt(x.created_at)}</div>
+        </div>
+      `).join("") || '<div class="panel empty"><div class="icon">📝</div><h3>لا توجد منشورات</h3></div>';
     } else if (profileTab === "stats") {
       const pc = await db.from("posts").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("is_deleted", false);
       const rc = await db.from("room_members").select("room_id", { count: "exact", head: true }).eq("user_id", uid);
-      const lc = await db.from("post_likes").select("post_id", { count: "exact", head: true }).eq("user_id", uid);
+      const fc = await db.from("friendships").select("id", { count: "exact", head: true }).eq("status", "accepted").or(`requester.eq.${uid},addressee.eq.${uid}`);
+      const foc = await db.from("follows").select("follower", { count: "exact", head: true }).eq("following", uid);
       content.innerHTML = `
         <div class="stats">
           <div class="stat"><div class="icon">📝</div><b>${pc.count ?? 0}</b><span>منشور</span></div>
           <div class="stat"><div class="icon">💬</div><b>${rc.count ?? 0}</b><span>غرفة</span></div>
-          <div class="stat"><div class="icon">❤️</div><b>${lc.count ?? 0}</b><span>إعجاب</span></div>
+          <div class="stat"><div class="icon">👥</div><b>${fc.count ?? 0}</b><span>صديق</span></div>
+          <div class="stat"><div class="icon">👁️</div><b>${foc.count ?? 0}</b><span>متابع</span></div>
         </div>
       `;
     } else {
@@ -1161,10 +1619,34 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
   }
 
   // ===== SETTINGS =====
+  function loadSettings() {
+    if (!profile) return;
+    $("settingName").value = profile.display_name || "";
+    $("settingBio").value = profile.bio || "";
+    $("settingCountry").value = profile.country || "";
+    $("settingMarital").value = profile.marital_status || "";
+    $("settingBirthDate").value = profile.birth_date || "";
+    if (privacy) {
+      $("privFriendRequests").value = privacy.allow_friend_requests;
+      $("privMessages").value = privacy.allow_messages;
+      $("privShowBirth").checked = privacy.show_birth_date;
+      $("privShowMarital").checked = privacy.show_marital_status;
+      $("privShowOnline").checked = privacy.show_online;
+      $("privShowCountry").checked = privacy.show_country;
+    }
+  }
+
   $("saveProfile").onclick = async () => {
-    const dn = $("settingName").value.trim(), bio = $("settingBio").value.trim();
+    const dn = $("settingName").value.trim();
     if (!dn) return say("saveMsg", "اكتب الاسم.");
-    const r = await db.from("profiles").update({ display_name: dn, bio }).eq("id", user.id).select().single();
+    const upd = {
+      display_name: dn,
+      bio: $("settingBio").value.trim(),
+      country: $("settingCountry").value,
+      marital_status: $("settingMarital").value,
+      birth_date: $("settingBirthDate").value || null,
+    };
+    const r = await db.from("profiles").update(upd).eq("id", user.id).select().single();
     if (r.error) return say("saveMsg", "خطأ: " + r.error.message);
     profile = r.data; say("saveMsg", "تم الحفظ ✅");
     say("sideName", dn);
@@ -1172,84 +1654,808 @@ textarea{min-height:100px;resize:vertical;line-height:1.7}
     setTimeout(() => say("saveMsg", ""), 2000);
   };
 
-  // ===== THEME =====
-  const setTheme = (dark) => {
-    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    $("themeBtn").textContent = dark ? "إلغاء الوضع الليلي" : "تفعيل الوضع الليلي";
-    localStorage.setItem("theme", dark ? "dark" : "light");
+  $("savePrivacy").onclick = async () => {
+    const upd = {
+      allow_friend_requests: $("privFriendRequests").value,
+      allow_messages: $("privMessages").value,
+      show_birth_date: $("privShowBirth").checked,
+      show_marital_status: $("privShowMarital").checked,
+      show_online: $("privShowOnline").checked,
+      show_country: $("privShowCountry").checked,
+      updated_at: new Date().toISOString(),
+    };
+    const r = await db.from("privacy_settings").update(upd).eq("user_id", user.id).select().single();
+    if (r.error) return say("privacyMsg", "خطأ: " + r.error.message);
+    privacy = r.data; say("privacyMsg", "تم الحفظ ✅");
+    setTimeout(() => say("privacyMsg", ""), 2000);
   };
-  $("themeBtn").onclick = () => setTheme(document.documentElement.getAttribute("data-theme") !== "dark");
-  setTheme(localStorage.getItem("theme") === "dark");
 
-  // ===== AI =====
-  async function sendAI() {
-    const q = $("aiInput").value.trim();
-    if (!q) return;
-    $("aiInput").value = "";
-    const chat = $("aiChat");
-    chat.innerHTML += `<div class="aimsg user">${esc(q)}</div>`;
-    chat.scrollTop = chat.scrollHeight;
-    try {
-      const { data, error } = await db.functions.invoke("ai-assistant", { body: { message: q } });
-      if (error) throw error;
-      chat.innerHTML += `<div class="aimsg ai">${esc(data?.reply || "لا رد.")}</div>`;
-    } catch (e) {
-      chat.innerHTML += `<div class="aimsg ai">⚠️ المساعد غير مفعّل حاليًا.</div>`;
-    }
-    chat.scrollTop = chat.scrollHeight;
-  }
-  $("aiSend").onclick = sendAI;
-  $("aiInput").onkeydown = (e) => { if (e.key === "Enter") sendAI(); };
-
-  // ===== ADMIN =====
-  async function loadAdmin() {
-    const mc = await db.from("profiles").select("id", { count: "exact", head: true });
-    const pc = await db.from("posts").select("id", { count: "exact", head: true }).eq("is_deleted", false);
-    const rc = await db.from("rooms").select("id", { count: "exact", head: true });
-    const rpc = await db.from("reports").select("id", { count: "exact", head: true }).eq("status", "open");
-    say("memberCount", mc.count ?? "—");
-    say("postCount", pc.count ?? "—");
-    say("roomCount", rc.count ?? "—");
-    say("reportCount", rpc.count ?? "—");
-    const m = await db.from("profiles").select("id,display_name,is_banned").limit(200);
-    const roles = await db.from("user_roles").select("user_id,role");
-    const rmap = {}; (roles.data || []).forEach(r => rmap[r.user_id] = r.role);
-    $("membersList").innerHTML = (m.data || []).map(u => `
-      <div class="person">
-        <div class="avatar sm">${esc((u.display_name || "ع")[0])}</div>
-        <div class="info">
-          <b>${esc(u.display_name)} ${badge(rmap[u.id] || "member")}</b>
-          ${u.is_banned ? '<small style="color:var(--danger)">محظور</small>' : ''}
-        </div>
-        ${role === "owner" ? `<button class="soft" data-role="${u.id}">الدور</button><button class="ghost" data-ban="${u.id}">${u.is_banned ? "فك الحظر" : "حظر"}</button>` : ""}
-      </div>
-    `).join("") || '<div class="empty"><h3>لا يوجد أعضاء</h3></div>';
-    document.querySelectorAll("[data-role]").forEach(b => b.onclick = async () => {
-      openModal(`<h3>تغيير الدور</h3><p class="muted">اختر الدور الجديد</p><div class="col" style="margin-top:14px;display:flex;flex-direction:column;gap:8px"><button data-pick="owner" class="soft">مالك</button><button data-pick="admin" class="soft">مشرف</button><button data-pick="moderator" class="soft">مشرف غرفة</button><button data-pick="member" class="soft">عضو</button><button class="outline" id="mClose">إلغاء</button></div>`);
-      $("mClose").onclick = closeModal;
-      document.querySelectorAll("[data-pick]").forEach(pb => pb.onclick = async () => {
-        const z = await db.from("user_roles").upsert({ user_id: b.dataset.role, role: pb.dataset.pick });
-        closeModal();
-        if (z.error) return toast("خطأ: " + z.error.message);
-        toast("تم التحديث"); loadAdmin();
-      });
+  // ===== THEME =====
+  function setTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    localStorage.setItem("theme", t);
+    document.querySelectorAll(".theme-opt").forEach(b => {
+      b.textContent = b.dataset.theme === t ? "مفعّل ✓" : "تفعيل";
+      b.classList.toggle("soft", b.dataset.theme !== t);
+      b.classList.toggle("outline", b.dataset.theme === t);
     });
-    document.querySelectorAll("[data-ban]").forEach(b => b.onclick = async () => {
-      const target = m.data.find(x => x.id === b.dataset.ban);
-      const z = await db.from("profiles").update({ is_banned: !target.is_banned }).eq("id", b.dataset.ban);
-      if (z.error) return toast("خطأ: " + z.error.message);
-      toast(target.is_banned ? "تم فك الحظر" : "تم الحظر"); loadAdmin();
-    });
-    const reps = await db.from("reports").select("*").order("created_at", { ascending: false }).limit(50);
-    $("reportsList").innerHTML = (reps.data || []).map(rp => `<div class="notice"><b>${esc(rp.target_type)}</b> · ${esc(rp.reason || "")} · <span class="muted tiny">${fmt(rp.created_at)}</span> <span class="tiny">[${esc(rp.status)}]</span></div>`).join("") || '<div class="empty"><h3>لا توجد بلاغات</h3></div>';
   }
+  document.querySelectorAll(".theme-opt").forEach(b => b.onclick = () => setTheme(b.dataset.theme));
+  setTheme(localStorage.getItem("theme") || "light");
 
-  // ===== BOOT =====
-  (async () => {
-    const { data: { session } } = await db.auth.getSession();
-    if (session?.user) { user = session.user; await enter(); }
-  })();
+  // ===== Expose to next parts =====
+  window._LAM = {
+    URL, KEY, db,
+    get user() { return user; }, set user(v) { user = v; },
+    get profile() { return profile; }, set profile(v) { profile = v; },
+    get role() { return role; }, set role(v) { role = v; },
+    get permissions() { return permissions; }, set permissions(v) { permissions = v; },
+    get privacy() { return privacy; }, set privacy(v) { privacy = v; },
+    get profileTarget() { return profileTarget; }, set profileTarget(v) { profileTarget = v; },
+    get profileTab() { return profileTab; }, set profileTab(v) { profileTab = v; },
+    get currentRoom() { return currentRoom; }, set currentRoom(v) { currentRoom = v; },
+    get roomSub() { return roomSub; }, set roomSub(v) { roomSub = v; },
+    get currentConv() { return currentConv; }, set currentConv(v) { currentConv = v; },
+    get convSub() { return convSub; }, set convSub(v) { convSub = v; },
+    get friendTab() { return friendTab; }, set friendTab(v) { friendTab = v; },
+    get notifSub() { return notifSub; }, set notifSub(v) { notifSub = v; },
+    $, show, say, esc, fmt, fmtDate, toast, avatar, badge, levelBadge, xpForLevel,
+    openModal, closeModal, showEmojiPicker, EMOJIS,
+    countryByCode, COUNTRIES, notify,
+    navigate, loadFeed, loadBanner, updateLevelCard, renderProfile, loadSettings, setTheme
+  };
 })();
 </script>
-</body>
-</html>
+
+// ============================================================
+// الجزء 5 — Friends + Messages + Rooms + Notifications + Leaderboard
+// ============================================================
+
+// ===== FRIENDS =====
+document.querySelectorAll("[data-ftab]").forEach(b => b.onclick = () => {
+  friendTab = b.dataset.ftab;
+  document.querySelectorAll("[data-ftab]").forEach(x => x.classList.toggle("active", x === b));
+  loadFriends();
+});
+
+async function loadFriends() {
+  const box = $("friendsContent");
+  box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  const uid = user.id;
+
+  if (friendTab === "friends") {
+    const r = await db.from("friendships").select("*").eq("status", "accepted").or(`requester.eq.${uid},addressee.eq.${uid}`);
+    if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">👥</div><h3>لا يوجد أصدقاء</h3><p>ابحث عن أعضاء وأضفهم</p></div>'; return; }
+    const ids = r.data.map(f => f.requester === uid ? f.addressee : f.requester);
+    const p = await db.from("profiles").select("id,display_name,serial,level,last_seen").in("id", ids);
+    const profiles = {}; (p.data || []).forEach(x => profiles[x.id] = x);
+    box.innerHTML = r.data.map(f => {
+      const other = f.requester === uid ? f.addressee : f.requester;
+      const pp = profiles[other] || { display_name: "عضو", serial: 0, level: 1 };
+      const online = pp.last_seen && (Date.now() - new Date(pp.last_seen).getTime()) < 5 * 60000;
+      return `<div class="person">
+        <div class="avatar sm" style="position:relative">${esc(pp.display_name[0])}<span class="online-dot ${online ? 'online' : ''}" style="position:absolute;bottom:-2px;left:-2px"></span></div>
+        <div class="info"><b>${esc(pp.display_name)} ${levelBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><small>${online ? 'متصل الآن' : 'غير متصل'}</small></div>
+        <button class="soft" data-msg="${other}">💬 مراسلة</button>
+        <button class="ghost" data-unfriend="${f.id}">حذف</button>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-msg]").forEach(b => b.onclick = () => openConversationWith(b.dataset.msg));
+    box.querySelectorAll("[data-unfriend]").forEach(b => b.onclick = async () => {
+      if (!confirm("حذف الصديق؟")) return;
+      await db.from("friendships").delete().eq("id", b.dataset.unfriend);
+      loadFriends();
+    });
+  } else if (friendTab === "incoming") {
+    const r = await db.from("friendships").select("*").eq("addressee", uid).eq("status", "pending");
+    if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">📨</div><h3>لا توجد طلبات</h3></div>'; return; }
+    const ids = r.data.map(f => f.requester);
+    const p = await db.from("profiles").select("id,display_name,serial,level").in("id", ids);
+    const profiles = {}; (p.data || []).forEach(x => profiles[x.id] = x);
+    box.innerHTML = r.data.map(f => {
+      const pp = profiles[f.requester] || { display_name: "عضو", serial: 0, level: 1 };
+      return `<div class="person">
+        <div class="avatar sm">${esc(pp.display_name[0])}</div>
+        <div class="info"><b>${esc(pp.display_name)} ${levelBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div>
+        <button class="soft" data-accept="${f.id}">قبول</button>
+        <button class="ghost" data-reject="${f.id}">رفض</button>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-accept]").forEach(b => b.onclick = async () => {
+      const f = r.data.find(x => x.id === b.dataset.accept);
+      await db.from("friendships").update({ status: "accepted" }).eq("id", b.dataset.accept);
+      notify(f.requester, "friend_accept", { by: uid });
+      toast("تم القبول"); loadFriends(); loadSidebarCounts();
+    });
+    box.querySelectorAll("[data-reject]").forEach(b => b.onclick = async () => {
+      await db.from("friendships").update({ status: "rejected" }).eq("id", b.dataset.reject);
+      loadFriends(); loadSidebarCounts();
+    });
+  } else if (friendTab === "outgoing") {
+    const r = await db.from("friendships").select("*").eq("requester", uid).eq("status", "pending");
+    if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">📤</div><h3>لا توجد طلبات مرسلة</h3></div>'; return; }
+    const ids = r.data.map(f => f.addressee);
+    const p = await db.from("profiles").select("id,display_name,serial,level").in("id", ids);
+    const profiles = {}; (p.data || []).forEach(x => profiles[x.id] = x);
+    box.innerHTML = r.data.map(f => {
+      const pp = profiles[f.addressee] || { display_name: "عضو", serial: 0, level: 1 };
+      return `<div class="person">
+        <div class="avatar sm">${esc(pp.display_name[0])}</div>
+        <div class="info"><b>${esc(pp.display_name)} <span class="muted tiny">#${pp.serial}</span></b></div>
+        <button class="ghost" data-cancel="${f.id}">إلغاء</button>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-cancel]").forEach(b => b.onclick = async () => {
+      await db.from("friendships").delete().eq("id", b.dataset.cancel);
+      loadFriends();
+    });
+  } else if (friendTab === "following") {
+    const r = await db.from("follows").select("following").eq("follower", uid);
+    if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">👁️</div><h3>لا تتابع أحداً</h3></div>'; return; }
+    const ids = r.data.map(f => f.following);
+    const p = await db.from("profiles").select("id,display_name,serial,level").in("id", ids);
+    const profiles = {}; (p.data || []).forEach(x => profiles[x.id] = x);
+    box.innerHTML = r.data.map(f => {
+      const pp = profiles[f.following] || { display_name: "عضو", serial: 0, level: 1 };
+      return `<div class="person">
+        <div class="avatar sm">${esc(pp.display_name[0])}</div>
+        <div class="info"><b>${esc(pp.display_name)} ${levelBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div>
+        <button class="soft" data-view="${f.following}">عرض</button>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { profileTarget = b.dataset.view; navigate("profile"); });
+  } else if (friendTab === "followers") {
+    const r = await db.from("follows").select("follower").eq("following", uid);
+    if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+    if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">👥</div><h3>لا يوجد متابعون</h3></div>'; return; }
+    const ids = r.data.map(f => f.follower);
+    const p = await db.from("profiles").select("id,display_name,serial,level").in("id", ids);
+    const profiles = {}; (p.data || []).forEach(x => profiles[x.id] = x);
+    box.innerHTML = r.data.map(f => {
+      const pp = profiles[f.follower] || { display_name: "عضو", serial: 0, level: 1 };
+      return `<div class="person">
+        <div class="avatar sm">${esc(pp.display_name[0])}</div>
+        <div class="info"><b>${esc(pp.display_name)} ${levelBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div>
+        <button class="soft" data-view="${f.follower}">عرض</button>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { profileTarget = b.dataset.view; navigate("profile"); });
+  }
+}
+
+async function sendFriendRequest(targetId) {
+  if (privacy && privacy.allow_friend_requests === "nobody") return toast("هذا العضو لا يقبل طلبات صداقة");
+  const r = await db.from("friendships").insert({ requester: user.id, addressee: targetId });
+  if (r.error) return toast("خطأ: " + r.error.message);
+  notify(targetId, "friend_request", { by: user.id });
+  toast("تم إرسال طلب الصداقة ✅");
+  renderProfile();
+}
+
+// ===== MESSAGES =====
+async function loadConversations() {
+  show("msgChatWrap", false); show("msgEmpty", true);
+  const box = $("convList");
+  box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  const r = await db.from("private_conversations").select("*").or(`user1.eq.${user.id},user2.eq.${user.id}`).order("created_at", { ascending: false });
+  if (r.error) { box.innerHTML = `<div class="empty"><p>${esc(r.error.message)}</p></div>`; return; }
+  if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">✉️</div><h3>لا توجد محادثات</h3><p>ابحث عن صديق وابدأ محادثة</p></div>'; return; }
+  const ids = r.data.map(c => c.user1 === user.id ? c.user2 : c.user1);
+  const p = await db.from("profiles").select("id,display_name,serial,level,last_seen").in("id", ids);
+  const profiles = {}; (p.data || []).forEach(x => profiles[x.id] = x);
+
+  // آخر رسالة لكل محادثة
+  const msgs = await db.from("private_messages").select("conversation_id,content,created_at").in("conversation_id", r.data.map(c => c.id)).order("created_at", { ascending: false });
+  const lastMsg = {}; (msgs.data || []).forEach(m => { if (!lastMsg[m.conversation_id]) lastMsg[m.conversation_id] = m; });
+
+  // عدد غير المقروء
+  const unread = {};
+  const ur = await db.from("private_messages").select("conversation_id").is("read_at", null).neq("sender_id", user.id).in("conversation_id", r.data.map(c => c.id));
+  (ur.data || []).forEach(m => unread[m.conversation_id] = (unread[m.conversation_id] || 0) + 1);
+
+  box.innerHTML = r.data.map(c => {
+    const other = c.user1 === user.id ? c.user2 : c.user1;
+    const pp = profiles[other] || { display_name: "عضو", level: 1 };
+    const online = pp.last_seen && (Date.now() - new Date(pp.last_seen).getTime()) < 5 * 60000;
+    const last = lastMsg[c.id];
+    const uc = unread[c.id] || 0;
+    return `<div class="convitem" data-conv="${c.id}" data-other="${other}">
+      <div class="avatar sm" style="position:relative">${esc(pp.display_name[0])}<span class="online-dot ${online ? 'online' : ''}" style="position:absolute;bottom:-2px;left:-2px"></span></div>
+      <div style="flex:1;min-width:0">
+        <div class="name">${esc(pp.display_name)} ${levelBadge(pp.level)}</div>
+        <div class="preview">${last ? esc(last.content.slice(0, 40)) : "ابدأ المحادثة"}</div>
+      </div>
+      ${uc ? `<span class="unread">${uc}</span>` : ''}
+    </div>`;
+  }).join("");
+  box.querySelectorAll("[data-conv]").forEach(el => el.onclick = () => openConversation(el.dataset.conv, el.dataset.other));
+}
+
+async function openConversationWith(otherId) {
+  const u1 = [user.id, otherId].sort();
+  const existing = await db.from("private_conversations").select("*")
+    .or(`and(user1.eq.${u1[0]},user2.eq.${u1[1]}),and(user1.eq.${u1[1]},user2.eq.${u1[0]})`).maybeSingle();
+  let conv = existing.data;
+  if (!conv) {
+    const ins = await db.from("private_conversations").insert({ user1: user.id, user2: otherId }).select().single();
+    if (ins.error) return toast("خطأ: " + ins.error.message);
+    conv = ins.data;
+  }
+  navigate("messages");
+  setTimeout(() => openConversation(conv.id, otherId), 400);
+}
+
+async function openConversation(convId, otherId) {
+  if (convSub) db.removeChannel(convSub);
+  currentConv = convId;
+  document.querySelectorAll(".convitem").forEach(el => el.classList.toggle("active", el.dataset.conv === convId));
+  if (!otherId) {
+    const c = await db.from("private_conversations").select("*").eq("id", convId).maybeSingle();
+    otherId = c.data.user1 === user.id ? c.data.user2 : c.data.user1;
+  }
+  const p = await db.from("profiles").select("display_name,last_seen,serial,level").eq("id", otherId).maybeSingle();
+  const pp = p.data || { display_name: "عضو" };
+  const online = pp.last_seen && (Date.now() - new Date(pp.last_seen).getTime()) < 5 * 60000;
+  $("msgHeadName").innerHTML = `${esc(pp.display_name)} ${levelBadge(pp.level)} <span class="muted tiny">#${pp.serial || ""}</span>`;
+  $("msgHeadStatus").textContent = online ? "متصل الآن" : "غير متصل";
+  $("msgHeadStatus").className = "status" + (online ? " online" : "");
+  avatar($("msgHeadAvatar"), pp.display_name);
+  show("msgEmpty", false); show("msgChatWrap", true);
+  await loadPrivateMessages(convId);
+  // mark as read
+  await db.from("private_messages").update({ read_at: new Date().toISOString() }).eq("conversation_id", convId).neq("sender_id", user.id).is("read_at", null);
+
+  if (convSub) db.removeChannel(convSub);
+  convSub = db.channel("conv-" + convId)
+    .on("postgres_changes", { event: "*", schema: "public", table: "private_messages", filter: `conversation_id=eq.${convId}` }, () => loadPrivateMessages(convId))
+    .subscribe();
+}
+
+async function loadPrivateMessages(convId) {
+  const box = $("msgChat");
+  const r = await db.from("private_messages").select("*").eq("conversation_id", convId).eq("is_deleted", false).order("created_at").limit(200);
+  if (r.error) { box.innerHTML = `<div class="muted">${esc(r.error.message)}</div>`; return; }
+  const ids = [...new Set(r.data.map(x => x.sender_id))];
+  const p = ids.length ? await db.from("profiles").select("id,display_name").in("id", ids) : { data: [] };
+  const names = {}; (p.data || []).forEach(x => names[x.id] = x.display_name || "عضو");
+  box.innerHTML = r.data.map(m => {
+    const me = m.sender_id === user.id;
+    const tick = me ? (m.read_at ? "✓✓" : "✓") : "";
+    return `<div class="msg ${me ? "me" : ""}">
+      ${!me ? `<div class="avatar sm">${esc((names[m.sender_id] || "ع")[0])}</div>` : ""}
+      <div>
+        <div class="meta">${esc(names[m.sender_id] || "عضو")} · ${fmt(m.created_at)} ${tick}</div>
+        <div class="bubble">${esc(m.content)}</div>
+      </div>
+    </div>`;
+  }).join("") || '<div class="empty"><div class="icon">💬</div><h3>ابدأ الدردشة</h3><p>اكتب أول رسالة</p></div>';
+  box.scrollTop = box.scrollHeight;
+}
+
+$("msgSend").onclick = async () => {
+  const c = $("msgInput").value.trim();
+  if (!c || !currentConv) return;
+  const conv = await db.from("private_conversations").select("*").eq("id", currentConv).maybeSingle();
+  const r = await db.from("private_messages").insert({ conversation_id: currentConv, sender_id: user.id, content: c });
+  if (r.error) return toast("خطأ: " + r.error.message);
+  if (conv.data) {
+    const other = conv.data.user1 === user.id ? conv.data.user2 : conv.data.user1;
+    notify(other, "message", { conversation_id: currentConv });
+    await db.rpc("add_xp", { uid: user.id, amount: 1 });
+  }
+  $("msgInput").value = "";
+};
+$("msgInput").onkeydown = (e) => { if (e.key === "Enter") $("msgSend").click(); };
+$("msgClose").onclick = () => { if (convSub) { db.removeChannel(convSub); convSub = null; } currentConv = null; show("msgChatWrap", false); show("msgEmpty", true); };
+$("msgEmojiBtn").onclick = (e) => showEmojiPicker(e.target, (em) => { $("msgInput").value += em; $("msgInput").focus(); });
+
+// ===== ROOMS =====
+async function loadRooms() {
+  show("roomChatWrap", false); show("roomEmpty", true);
+  const isAdmin = role === "owner" || role === "admin";
+  show("newRoomBtn", isAdmin);
+  const box = $("roomsList");
+  box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  const r = await db.from("rooms").select("*").order("created_at", { ascending: false });
+  if (r.error) { box.innerHTML = `<div class="muted tiny">${esc(r.error.message)}</div>`; return; }
+  say("roomsCount", `(${r.data.length})`);
+  if (!r.data.length) { box.innerHTML = '<div class="empty tiny"><div class="icon">💬</div><h3>لا توجد غرف</h3>' + (isAdmin ? '<p>أنشئ أول غرفة</p>' : '') + '</div>'; return; }
+  box.innerHTML = r.data.map(rm => `
+    <div class="roomitem" data-enter="${rm.id}">
+      <div class="hash">#</div>
+      <div style="flex:1;min-width:0">
+        <div class="name">${esc(rm.name)} ${rm.is_locked ? '🔒' : ''} ${rm.is_readonly ? '👁️' : ''} ${rm.is_private ? '🔐' : ''}</div>
+        <div class="desc">${esc(rm.description || "غرفة دردشة")}</div>
+      </div>
+      ${(isAdmin || rm.created_by === user.id) ? `<button class="ghost" data-delroom="${rm.id}">🗑️</button>` : ""}
+    </div>
+  `).join("");
+  box.querySelectorAll("[data-enter]").forEach(el => el.onclick = () => enterRoom(el.dataset.enter));
+  box.querySelectorAll("[data-delroom]").forEach(b => b.onclick = async (e) => {
+    e.stopPropagation();
+    if (!confirm("حذف الغرفة وكل رسائلها؟")) return;
+    await db.from("rooms").delete().eq("id", b.dataset.delroom);
+    loadRooms();
+  });
+}
+
+$("newRoomBtn").onclick = () => $("roomCreateBox").classList.toggle("hidden");
+$("cancelRoom").onclick = () => $("roomCreateBox").classList.add("hidden");
+$("createRoom").onclick = async () => {
+  const name = $("roomName").value.trim(), desc = $("roomDesc").value.trim();
+  if (!name) return toast("اكتب اسم الغرفة");
+  const r = await db.from("rooms").insert({ name, description: desc, created_by: user.id }).select().single();
+  if (r.error) return toast("خطأ: " + r.error.message);
+  $("roomName").value = ""; $("roomDesc").value = "";
+  $("roomCreateBox").classList.add("hidden");
+  toast("تم إنشاء الغرفة ✅");
+  await loadRooms();
+  enterRoom(r.data.id);
+};
+
+async function enterRoom(roomId) {
+  currentRoom = roomId;
+  const rm = await db.from("rooms").select("*").eq("id", roomId).maybeSingle();
+  if (rm.error || !rm.data) return toast("تعذر فتح الغرفة");
+  const room = rm.data;
+  // check level
+  if ((profile.level || 1) < (room.min_level || 1)) {
+    return toast(`تحتاج مستوى ${room.min_level} للدخول لهذه الغرفة`);
+  }
+  $("roomViewName").innerHTML = `${esc(room.name)} ${room.is_locked ? '🔒' : ''} ${room.is_readonly ? '👁️' : ''} ${room.is_private ? '🔐' : ''}`;
+  $("roomViewDesc").textContent = room.description || "";
+  show("roomEmpty", false); show("roomChatWrap", true);
+  show("roomLockBadge", room.is_locked);
+  show("roomReadonlyBadge", room.is_readonly);
+  document.querySelectorAll(".roomitem").forEach(el => el.classList.toggle("active", el.dataset.enter === roomId));
+  await db.from("room_members").upsert({ room_id: roomId, user_id: user.id });
+
+  const ban = await db.from("room_bans").select("*").eq("room_id", roomId).eq("user_id", user.id).maybeSingle();
+  const banned = ban.data && (!ban.data.until || new Date(ban.data.until) > new Date());
+  const mute = await db.from("room_mutes").select("*").eq("room_id", roomId).eq("user_id", user.id).maybeSingle();
+  const muted = mute.data && (!mute.data.until || new Date(mute.data.until) > new Date());
+  show("roomBannedNotice", banned);
+  if (banned) $("roomBannedNotice").textContent = "أنت محظور من هذه الغرفة" + (ban.data.until ? " حتى " + fmtDate(ban.data.until) : "");
+  $("roomInputRow").style.display = banned ? "none" : "flex";
+
+  await loadRoomStats(roomId);
+  await loadRoomMessages(roomId);
+
+  if (roomSub) db.removeChannel(roomSub);
+  roomSub = db.channel("room-" + roomId)
+    .on("postgres_changes", { event: "*", schema: "public", table: "room_messages", filter: `room_id=eq.${roomId}` }, () => loadRoomMessages(roomId))
+    .subscribe();
+}
+
+async function loadRoomStats(roomId) {
+  const m = await db.from("room_members").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
+  const mo = await db.from("room_moderators").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
+  const b = await db.from("room_bans").select("room_id", { count: "exact", head: true }).eq("room_id", roomId);
+  say("roomMembersCount", m.count ?? 0);
+  say("roomModsCount", mo.count ?? 0);
+  say("roomBansCount", b.count ?? 0);
+}
+
+async function loadRoomMessages(roomId) {
+  const box = $("roomChat");
+  const r = await db.from("room_messages").select("id,user_id,content,is_pinned,created_at").eq("room_id", roomId).eq("is_deleted", false).order("created_at").limit(200);
+  if (r.error) { box.innerHTML = `<div class="muted">${esc(r.error.message)}</div>`; return; }
+  const ids = [...new Set(r.data.map(x => x.user_id))];
+  const p = ids.length ? await db.from("profiles").select("id,display_name,serial,level").in("id", ids) : { data: [] };
+  const profiles = {}; (p.data || []).forEach(x => profiles[x.id] = x);
+  const rl = await db.from("user_roles").select("user_id,role").in("user_id", ids);
+  const rmap = {}; (rl.data || []).forEach(x => rmap[x.user_id] = x.role);
+  box.innerHTML = r.data.map(m => {
+    const me = m.user_id === user.id;
+    const pp = profiles[m.user_id] || { display_name: "عضو", level: 1, serial: 0 };
+    const canDel = me || role === "owner" || role === "admin";
+    return `<div class="msg ${me ? "me" : ""}">
+      ${!me ? `<div class="avatar sm">${esc(pp.display_name[0])}</div>` : ""}
+      <div>
+        <div class="meta">${esc(pp.display_name)} ${badge(rmap[m.user_id] || "member")} ${levelBadge(pp.level)} · ${fmt(m.created_at)} ${m.is_pinned ? '📌' : ''}</div>
+        <div class="bubble">${esc(m.content)}</div>
+        ${canDel ? `<div class="actions"><button data-delmsg="${m.id}">حذف</button></div>` : ""}
+      </div>
+    </div>`;
+  }).join("") || '<div class="empty"><div class="icon">💬</div><h3>ابدأ الدردشة</h3><p>اكتب أول رسالة</p></div>';
+  box.scrollTop = box.scrollHeight;
+  box.querySelectorAll("[data-delmsg]").forEach(b => b.onclick = async () => {
+    await db.from("room_messages").update({ is_deleted: true }).eq("id", b.dataset.delmsg);
+    loadRoomMessages(roomId);
+  });
+}
+
+$("roomSend").onclick = async () => {
+  const c = $("roomInput").value.trim();
+  if (!c || !currentRoom) return;
+  const r = await db.from("room_messages").insert({ room_id: currentRoom, user_id: user.id, content: c });
+  if (r.error) return toast("خطأ: " + r.error.message);
+  $("roomInput").value = "";
+  await db.rpc("add_xp", { uid: user.id, amount: 2 });
+};
+$("roomInput").onkeydown = (e) => { if (e.key === "Enter") $("roomSend").click(); };
+$("roomEmojiBtn").onclick = (e) => showEmojiPicker(e.target, (em) => { $("roomInput").value += em; $("roomInput").focus(); });
+$("roomLeave").onclick = () => {
+  if (roomSub) { db.removeChannel(roomSub); roomSub = null; }
+  currentRoom = null;
+  show("roomChatWrap", false); show("roomEmpty", true);
+  document.querySelectorAll(".roomitem").forEach(el => el.classList.remove("active"));
+  loadRooms();
+};
+$("roomInfoBtn").onclick = async () => {
+  if (!currentRoom) return;
+  const [m, mo, b] = await Promise.all([
+    db.from("room_members").select("user_id").eq("room_id", currentRoom),
+    db.from("room_moderators").select("user_id").eq("room_id", currentRoom),
+    db.from("room_bans").select("user_id,reason,until").eq("room_id", currentRoom)
+  ]);
+  const ids = [...new Set([...(m.data||[]).map(x=>x.user_id), ...(mo.data||[]).map(x=>x.user_id)])];
+  const p = ids.length ? await db.from("profiles").select("id,display_name,serial").in("id", ids) : { data: [] };
+  const names = {}; (p.data||[]).forEach(x => names[x.id] = x);
+  openModal(`
+    <h3>معلومات الغرفة</h3>
+    <p><b>الأعضاء (${m.data.length}):</b></p>
+    <div style="max-height:150px;overflow:auto;margin-bottom:10px">${(m.data||[]).map(x => `<span class="badge member" style="margin:2px">${esc(names[x.user_id]?.display_name || "عضو")} #${names[x.user_id]?.serial || ""}</span>`).join("") || '<span class="muted">لا يوجد</span>'}</div>
+    <p><b>المشرفون (${mo.data.length}):</b></p>
+    <div style="max-height:100px;overflow:auto;margin-bottom:10px">${(mo.data||[]).map(x => `<span class="badge mod" style="margin:2px">${esc(names[x.user_id]?.display_name || "مشرف")}</span>`).join("") || '<span class="muted">لا يوجد</span>'}</div>
+    <p><b>المحظورون (${b.data.length}):</b></p>
+    <div style="max-height:100px;overflow:auto">${(b.data||[]).map(x => `<span class="badge locked" style="margin:2px">${esc(names[x.user_id]?.display_name || "مجهول")} ${x.until ? "حتى " + fmtDate(x.until) : "دائم"}</span>`).join("") || '<span class="muted">لا يوجد</span>'}</div>
+    <button class="outline" style="width:100%;margin-top:14px" onclick="document.getElementById('modalBackdrop').classList.remove('open')">إغلاق</button>
+  `);
+};
+
+// ===== DISCOVER =====
+$("searchPeople").onclick = async () => {
+  const q = $("peopleSearch").value.trim();
+  const box = $("peopleResults");
+  box.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  let r = db.from("profiles").select("id,display_name,serial,bio,level,country").limit(30);
+  if (q) {
+    if (q.startsWith("#") && /^\d+$/.test(q.slice(1))) {
+      r = r.eq("serial", parseInt(q.slice(1)));
+    } else if (/^\d+$/.test(q)) {
+      r = r.eq("serial", parseInt(q));
+    } else {
+      r = r.ilike("display_name", `%${q}%`);
+    }
+  }
+  const res = await r;
+  if (res.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(res.error.message)}</p></div>`; return; }
+  if (!res.data.length) { box.innerHTML = '<div class="empty"><div class="icon">🔍</div><h3>لا نتائج</h3><p>جرّب كلمة أو #ID تاني</p></div>'; return; }
+  const ids = res.data.map(x => x.id);
+  const rl = await db.from("user_roles").select("user_id,role").in("user_id", ids);
+  const rmap = {}; (rl.data || []).forEach(x => rmap[x.user_id] = x.role);
+  box.innerHTML = res.data.map(p => {
+    const c = countryByCode(p.country);
+    return `<div class="person">
+      <div class="avatar sm">${esc((p.display_name || "ع")[0])}</div>
+      <div class="info">
+        <b>${esc(p.display_name)} ${badge(rmap[p.id] || "member")} ${levelBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b>
+        <small>${c ? c.flag + " " + c.name : ""} ${esc(p.bio || "عضو في لمتنا")}</small>
+      </div>
+      <button class="soft" data-view="${p.id}">عرض</button>
+    </div>`;
+  }).join("");
+  box.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { profileTarget = b.dataset.view; navigate("profile"); });
+};
+$("peopleSearch").onkeydown = (e) => { if (e.key === "Enter") $("searchPeople").click(); };
+
+// ===== LEADERBOARD =====
+async function loadLeaderboard() {
+  const tl = $("topLevels");
+  tl.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  const lr = await db.from("profiles").select("id,display_name,serial,level,xp").order("level", { ascending: false }).order("xp", { ascending: false }).limit(20);
+  if (!lr.error) {
+    tl.innerHTML = (lr.data || []).map((p, i) => `
+      <div class="person">
+        <div style="font-weight:900;font-size:18px;width:30px;text-align:center;color:${i === 0 ? 'var(--warn)' : i === 1 ? '#999' : i === 2 ? '#c97b3c' : 'var(--muted)'}">${i + 1}</div>
+        <div class="avatar sm">${esc(p.display_name[0])}</div>
+        <div class="info"><b>${esc(p.display_name)} ${levelBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><small>${p.xp} XP</small></div>
+        <button class="soft" data-view="${p.id}">عرض</button>
+      </div>
+    `).join("") || '<div class="empty">لا توجد بيانات</div>';
+    tl.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { profileTarget = b.dataset.view; navigate("profile"); });
+  }
+
+  const ta = $("topActive");
+  ta.innerHTML = '<div class="empty"><div class="spinner"></div></div>';
+  const pr = await db.from("posts").select("user_id").eq("is_deleted", false).limit(500);
+  const counts = {}; (pr.data || []).forEach(p => counts[p.user_id] = (counts[p.user_id] || 0) + 1);
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]);
+  if (top.length) {
+    const p = await db.from("profiles").select("id,display_name,serial,level").in("id", top);
+    const pmap = {}; (p.data || []).forEach(x => pmap[x.id] = x);
+    ta.innerHTML = top.map((id, i) => {
+      const pp = pmap[id]; if (!pp) return "";
+      return `<div class="person">
+        <div style="font-weight:900;font-size:18px;width:30px;text-align:center;color:${i === 0 ? 'var(--warn)' : 'var(--muted)'}">${i + 1}</div>
+        <div class="avatar sm">${esc(pp.display_name[0])}</div>
+        <div class="info"><b>${esc(pp.display_name)} ${levelBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><small>${counts[id]} منشور</small></div>
+        <button class="soft" data-view="${id}">عرض</button>
+      </div>`;
+    }).join("");
+    ta.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { profileTarget = b.dataset.view; navigate("profile"); });
+  } else ta.innerHTML = '<div class="empty">لا توجد بيانات</div>';
+}
+
+// ===== NOTIFICATIONS =====
+async function loadNotifications() {
+  const box = $("notificationsList");
+  const r = await db.from("notifications").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50);
+  if (r.error) { box.innerHTML = `<div class="empty"><h3>خطأ</h3><p>${esc(r.error.message)}</p></div>`; return; }
+  if (!r.data.length) { box.innerHTML = '<div class="empty"><div class="icon">🔔</div><h3>لا توجد إشعارات</h3></div>'; return; }
+  const labels = {
+    friend_request: "👥 طلب صداقة جديد",
+    friend_accept: "✅ تم قبول طلب الصداقة",
+    reaction: "❤️ تفاعل على منشورك",
+    comment: "💬 تعليق على منشورك",
+    message: "✉️ رسالة جديدة",
+    level_up: "🎉 ترقية مستوى",
+    mention: "📣 تم ذكرك",
+  };
+  box.innerHTML = r.data.map(n => `
+    <div class="notice" style="${n.is_read ? 'opacity:.6' : ''}">
+      <b>${esc(labels[n.type] || n.type)}</b>
+      ${n.type === 'level_up' && n.payload?.level ? ` — المستوى ${n.payload.level}` : ''}
+      <span class="muted tiny"> · ${fmt(n.created_at)}</span>
+    </div>
+  `).join("");
+}
+
+$("markAllRead").onclick = async () => {
+  await db.from("notifications").update({ is_read: true }).eq("user_id", user.id).eq("is_read", false);
+  loadNotifications();
+  loadSidebarCounts();
+};
+
+function subscribeNotifications() {
+  if (notifSub) db.removeChannel(notifSub);
+  notifSub = db.channel("notif-" + user.id)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` }, (payload) => {
+      const n = payload.new;
+      const labels = { friend_request: "طلب صداقة جديد", friend_accept: "تم قبول صداقتك", reaction: "تفاعل على منشورك", comment: "تعليق على منشورك", message: "رسالة جديدة", level_up: "ترقية مستوى!", mention: "تم ذكرك" };
+      toast("🔔 " + (labels[n.type] || "إشعار"));
+      loadSidebarCounts();
+    })
+    .subscribe();
+}
+
+async function loadSidebarCounts() {
+  if (!user) return;
+  // friend requests
+  const fr = await db.from("friendships").select("id", { count: "exact", head: true }).eq("addressee", user.id).eq("status", "pending");
+  if (fr.count) { $("friendBadge").textContent = fr.count; show("friendBadge", true); } else show("friendBadge", false);
+  // unread notifications
+  const nr = await db.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("is_read", false);
+  if (nr.count) { $("notifBadge").textContent = nr.count; show("notifBadge", true); } else show("notifBadge", false);
+  // unread messages
+  const ur = await db.from("private_messages").select("id", { count: "exact", head: true }).is("read_at", null).neq("sender_id", user.id);
+  if (ur.count) { $("msgBadge").textContent = ur.count; show("msgBadge", true); } else show("msgBadge", false);
+}
+
+function subscribeBadges() {
+  // polls counts every 30s
+  setInterval(loadSidebarCounts, 30000);
+}
+
+// expose
+window._LAM.loadFriends = loadFriends;
+window._LAM.loadConversations = loadConversations;
+window._LAM.loadRooms = loadRooms;
+window._LAM.loadNotifications = loadNotifications;
+window._LAM.loadLeaderboard = loadLeaderboard;
+window._LAM.loadSidebarCounts = loadSidebarCounts;
+window._LAM.sendFriendRequest = sendFriendRequest;
+ 
+// ============================================================
+// الجزء 6 — Admin + AI + Boot (آخر جزء)
+// ============================================================
+
+// ===== ADMIN =====
+async function loadAdmin() {
+  // stats
+  const mc = await db.from("profiles").select("id", { count: "exact", head: true });
+  const pc = await db.from("posts").select("id", { count: "exact", head: true }).eq("is_deleted", false);
+  const rc = await db.from("rooms").select("id", { count: "exact", head: true });
+  const rpc = await db.from("reports").select("id", { count: "exact", head: true }).eq("status", "open");
+  const msgc = await db.from("private_messages").select("id", { count: "exact", head: true });
+  const fiveMinAgo = new Date(Date.now() - 5 * 60000).toISOString();
+  const oc = await db.from("profiles").select("id", { count: "exact", head: true }).gte("last_seen", fiveMinAgo);
+  say("memberCount", mc.count ?? "—");
+  say("postCount", pc.count ?? "—");
+  say("roomCount", rc.count ?? "—");
+  say("reportCount", rpc.count ?? "—");
+  say("msgCount", msgc.count ?? "—");
+  say("onlineCount", oc.count ?? "—");
+
+  // banner
+  const bn = await db.from("site_banner").select("*").eq("id", 1).maybeSingle();
+  if (bn.data) $("bannerMessage").value = bn.data.message || "";
+
+  // members
+  const m = await db.from("profiles").select("id,display_name,serial,level,is_banned,ban_reason,ban_until,last_seen").order("serial", { ascending: true }).limit(200);
+  const roles = await db.from("user_roles").select("user_id,role");
+  const rmap = {}; (roles.data || []).forEach(r => rmap[r.user_id] = r.role);
+  const q = ($("adminMemberSearch")?.value || "").trim().toLowerCase();
+  let filtered = m.data || [];
+  if (q) filtered = filtered.filter(u => (u.display_name || "").toLowerCase().includes(q) || String(u.serial).includes(q.replace("#", "")));
+  $("membersList").innerHTML = filtered.map(u => {
+    const online = u.last_seen && (Date.now() - new Date(u.last_seen).getTime()) < 5 * 60000;
+    const banned = u.is_banned && (!u.ban_until || new Date(u.ban_until) > new Date());
+    return `<div class="person">
+      <div class="avatar sm" style="position:relative">${esc((u.display_name || "ع")[0])}<span class="online-dot ${online ? 'online' : ''}" style="position:absolute;bottom:-2px;left:-2px"></span></div>
+      <div class="info">
+        <b>${esc(u.display_name)} ${badge(rmap[u.id] || "member")} ${levelBadge(u.level)} <span class="muted tiny">#${u.serial}</span></b>
+        ${banned ? `<small style="color:var(--danger)">🚫 محظور${u.ban_until ? " حتى " + fmtDate(u.ban_until) : " (دائم)"}</small>` : (online ? '<small style="color:var(--ok)">متصل الآن</small>' : '')}
+      </div>
+      ${role === "owner" ? `
+        <button class="soft" data-role="${u.id}" data-current="${rmap[u.id] || 'member'}">الدور</button>
+        <button class="ghost" data-ban="${u.id}" data-banned="${banned ? '1' : '0'}">${banned ? "فك الحظر" : "حظر"}</button>
+      ` : ""}
+    </div>`;
+  }).join("") || '<div class="empty"><h3>لا يوجد أعضاء</h3></div>';
+
+  document.querySelectorAll("[data-role]").forEach(b => b.onclick = () => {
+    const uid = b.dataset.role, cur = b.dataset.current;
+    openModal(`
+      <h3>تغيير الدور</h3>
+      <p class="muted">الدور الحالي: <b>${esc(cur)}</b></p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        <button data-pick="owner" class="soft">👑 مالك</button>
+        <button data-pick="admin" class="soft">🛡️ مشرف عام</button>
+        <button data-pick="moderator" class="soft">💬 مشرف غرفة</button>
+        <button data-pick="member" class="soft">👤 عضو</button>
+        <button class="outline" id="mClose">إلغاء</button>
+      </div>
+    `);
+    $("mClose").onclick = closeModal;
+    document.querySelectorAll("[data-pick]").forEach(pb => pb.onclick = async () => {
+      const z = await db.from("user_roles").upsert({ user_id: uid, role: pb.dataset.pick });
+      closeModal();
+      if (z.error) return toast("خطأ: " + z.error.message);
+      await logAction("role_change", uid, { new_role: pb.dataset.pick });
+      toast("تم التحديث"); loadAdmin();
+    });
+  });
+
+  document.querySelectorAll("[data-ban]").forEach(b => b.onclick = async () => {
+    const uid = b.dataset.ban, isBanned = b.dataset.banned === "1";
+    if (isBanned) {
+      await db.from("profiles").update({ is_banned: false, ban_reason: "", ban_until: null }).eq("id", uid);
+      await logAction("unban", uid, {});
+      toast("تم فك الحظر"); loadAdmin();
+    } else {
+      openModal(`
+        <h3>حظر العضو</h3>
+        <label class="fieldlabel">المدة</label>
+        <select id="banDuration">
+          <option value="1">ساعة واحدة</option>
+          <option value="5">5 ساعات</option>
+          <option value="24">يوم</option>
+          <option value="168">أسبوع</option>
+          <option value="720">شهر</option>
+          <option value="0">دائم</option>
+        </select>
+        <label class="fieldlabel">السبب</label>
+        <input id="banReason" placeholder="سبب الحظر...">
+        <div class="row" style="margin-top:14px;gap:8px">
+          <button class="danger" id="confirmBan" style="flex:1">حظر</button>
+          <button class="outline" id="cancelBan" style="flex:1">إلغاء</button>
+        </div>
+      `);
+      $("cancelBan").onclick = closeModal;
+      $("confirmBan").onclick = async () => {
+        const h = parseInt($("banDuration").value);
+        const reason = $("banReason").value.trim();
+        const until = h === 0 ? null : new Date(Date.now() + h * 3600 * 1000).toISOString();
+        await db.from("profiles").update({ is_banned: true, ban_reason: reason, ban_until: until }).eq("id", uid);
+        await logAction("ban", uid, { until, reason });
+        closeModal(); toast("تم الحظر"); loadAdmin();
+      };
+    }
+  });
+
+  // rooms
+  const rm = await db.from("rooms").select("*").order("created_at", { ascending: false }).limit(50);
+  $("adminRoomsList").innerHTML = (rm.data || []).map(r => `
+    <div class="person">
+      <div class="avatar sm" style="background:var(--soft);color:var(--brand)">#</div>
+      <div class="info">
+        <b>${esc(r.name)} ${r.is_locked ? '🔒' : ''} ${r.is_readonly ? '👁️' : ''} ${r.is_private ? '🔐' : ''}</b>
+        <small>${esc(r.description || "—")}</small>
+      </div>
+      <button class="soft" data-rtoggle="${r.id}" data-locked="${r.is_locked ? '1' : '0'}">${r.is_locked ? "فتح" : "قفل"}</button>
+      <button class="soft" data-ro="${r.id}" data-readonly="${r.is_readonly ? '1' : '0'}">${r.is_readonly ? "تفعيل" : "قراءة فقط"}</button>
+      <button class="ghost" data-rdel="${r.id}">🗑️</button>
+    </div>
+  `).join("") || '<div class="empty"><h3>لا توجد غرف</h3></div>';
+
+  document.querySelectorAll("[data-rtoggle]").forEach(b => b.onclick = async () => {
+    await db.from("rooms").update({ is_locked: b.dataset.locked !== "1" }).eq("id", b.dataset.rtoggle);
+    await logAction("room_lock", b.dataset.rtoggle, {});
+    loadAdmin();
+  });
+  document.querySelectorAll("[data-ro]").forEach(b => b.onclick = async () => {
+    await db.from("rooms").update({ is_readonly: b.dataset.readonly !== "1" }).eq("id", b.dataset.ro);
+    await logAction("room_readonly", b.dataset.ro, {});
+    loadAdmin();
+  });
+  document.querySelectorAll("[data-rdel]").forEach(b => b.onclick = async () => {
+    if (!confirm("حذف الغرفة وكل رسائلها؟")) return;
+    await db.from("rooms").delete().eq("id", b.dataset.rdel);
+    await logAction("room_delete", b.dataset.rdel, {});
+    loadAdmin();
+  });
+
+  // reports
+  const reps = await db.from("reports").select("*").order("created_at", { ascending: false }).limit(50);
+  $("reportsList").innerHTML = (reps.data || []).map(rp => `
+    <div class="notice">
+      <b>${esc(rp.target_type)}</b> · ${esc(rp.reason || "")} · <span class="muted tiny">${fmt(rp.created_at)}</span>
+      <span class="badge ${rp.status === 'open' ? 'locked' : 'member'}" style="margin-right:6px">${rp.status}</span>
+    </div>
+  `).join("") || '<div class="empty"><h3>لا توجد بلاغات</h3></div>';
+
+  // audit
+  const aud = await db.from("audit_log").select("*").order("created_at", { ascending: false }).limit(30);
+  $("auditList").innerHTML = (aud.data || []).map(a => `
+    <div class="notice">
+      <b>${esc(a.action)}</b> · ${esc(a.target || "")} · <span class="muted tiny">${fmt(a.created_at)}</span>
+    </div>
+  `).join("") || '<div class="empty"><h3>لا يوجد نشاط</h3></div>';
+}
+
+async function logAction(action, target, meta) {
+  try { await db.from("audit_log").insert({ actor: user.id, action, target: String(target || ""), meta: meta || {} }); } catch(e) {}
+}
+
+// admin search
+$("adminMemberSearch").onkeydown = (e) => { if (e.key === "Enter") loadAdmin(); };
+$("adminMemberSearch").oninput = () => { clearTimeout(window._adminSearchT); window._adminSearchT = setTimeout(loadAdmin, 400); };
+
+// banner save
+$("saveBanner").onclick = async () => {
+  const msg = $("bannerMessage").value.trim();
+  const r = await db.from("site_banner").upsert({ id: 1, message: msg, is_active: !!msg, updated_by: user.id, updated_at: new Date().toISOString() });
+  if (r.error) return toast("خطأ: " + r.error.message);
+  toast("تم الحفظ ✅"); loadBanner();
+};
+$("disableBanner").onclick = async () => {
+  await db.from("site_banner").upsert({ id: 1, message: "", is_active: false, updated_by: user.id, updated_at: new Date().toISOString() });
+  $("bannerMessage").value = "";
+  toast("تم التعطيل"); loadBanner();
+};
+
+// ===== AI =====
+async function sendAI() {
+  const q = $("aiInput").value.trim();
+  if (!q) return;
+  $("aiInput").value = "";
+  const chat = $("aiChat");
+  chat.innerHTML += `<div class="aimsg user">${esc(q)}</div>`;
+  chat.scrollTop = chat.scrollHeight;
+  try {
+    const { data, error } = await db.functions.invoke("ai-assistant", { body: { message: q } });
+    if (error) throw error;
+    chat.innerHTML += `<div class="aimsg ai">${esc(data?.reply || "لا رد.")}</div>`;
+  } catch (e) {
+    chat.innerHTML += `<div class="aimsg ai">⚠️ المساعد غير مفعّل حاليًا. لازم تنشر Edge Function باسم <code>ai-assistant</code>.</div>`;
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+$("aiSend").onclick = sendAI;
+$("aiInput").onkeydown = (e) => { if (e.key === "Enter") sendAI(); };
+
+// ===== BOOT =====
+(async () => {
+  const { data: { session } } = await db.auth.getSession();
+  if (session?.user) { user = session.user; await enter(); }
+})();
+
+// expose admin
+window._LAM.loadAdmin = loadAdmin;
+window._LAM.logAction = logAction;   
