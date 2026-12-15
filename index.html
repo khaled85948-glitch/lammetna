@@ -566,9 +566,11 @@ textarea{min-height:80px;resize:vertical}
     $("homeProg").style.width=pct+"%";
   }
 
+  // ✅ nav — مش بتصفّر pTarget لما الصفحة تكون profile
   function nav(page,anim=true){
     const cur=document.querySelector(".page:not(.hidden)");
     const tgt=$("p-"+page);if(!tgt)return;
+    if(page!=="profile") pTarget=null;
     const sw=()=>{
       document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
       tgt.classList.remove("hidden");
@@ -586,8 +588,10 @@ textarea{min-height:80px;resize:vertical}
     };
     if(cur&&anim){cur.style.opacity="0";setTimeout(()=>{cur.style.opacity="";sw()},120)}else sw();
   }
+
+  // ✅ زرار "ملفي الشخصي" بس هو اللي بصفّر pTarget
   document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
-    if(b.dataset.nav==="profile")pTarget=null;
+    if(b.dataset.nav==="profile") pTarget=null;
     nav(b.dataset.nav);
   });
 
@@ -743,7 +747,10 @@ textarea{min-height:80px;resize:vertical}
         <button class="soft" data-view="${p.id}">عرض</button>
       </div>`;
     }).join("");
-    box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile")});
+    box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{
+      pTarget=b.dataset.view;
+      nav("profile");
+    });
   };
   $("peopleSearch").onkeydown=e=>{if(e.key==="Enter")$("searchPeopleBtn").click()};
 
