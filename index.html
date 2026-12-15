@@ -3,83 +3,272 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#142d48">
 <title>لمتنا | LAMMETNA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#172b43}
-header{background:#142d48;color:white;padding:18px;text-align:center}
-.logo{font-size:30px;font-weight:bold}
+header{background:#142d48;color:white;padding:20px;text-align:center}
+.logo{font-size:32px;font-weight:bold}
 .tagline{font-size:13px;color:#d5e4f3;margin-top:5px}
 nav{display:flex;justify-content:space-around;background:white;padding:14px;position:sticky;top:0;box-shadow:0 2px 8px #0001}
 nav button{border:0;background:none;font-size:14px;color:#345;cursor:pointer}
 main{max-width:650px;margin:20px auto;padding:12px}
 .card{background:white;padding:17px;border-radius:16px;margin-bottom:15px;box-shadow:0 2px 10px #00000009}
-h3{margin-top:0}
 .welcome{text-align:center;padding:25px}
-.welcome h2{color:#142d48}
+h2{color:#142d48}
 input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font:inherit}
 textarea{resize:vertical;min-height:85px}
-.action{background:#142d48;color:white;border:0;padding:12px 20px;border-radius:10px;cursor:pointer}
-.post{border-top:1px solid #eee;padding-top:15px;margin-top:15px}
+.action{background:#142d48;color:white;border:0;padding:12px 20px;border-radius:10px;cursor:pointer;margin:4px}
+.secondary{background:#e8eef5;color:#142d48}
 .muted{color:#8290a0;font-size:12px}
+.post{margin-top:15px}
+.hidden{display:none}
+.status{padding:10px;color:#345;font-size:13px}
+footer{text-align:center;padding:25px;color:#8290a0;font-size:12px}
 .dark{background:#101c2b;color:white}
 .dark .card,.dark nav{background:#1d2c40;color:white}
 .dark nav button{color:white}
-footer{text-align:center;padding:25px;color:#8290a0;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">لـمّـتـنـا</div>
 <div class="tagline">كلنا هنا.. وكلنا لبعض ❤️</div>
 </header>
+
 <nav>
 <button onclick="home()">الرئيسية</button>
-<button onclick="writePost()">منشور</button>
+<button onclick="showComposer()">منشور</button>
 <button onclick="toggleDark()">الوضع الليلي</button>
 </nav>
-<main id="app">
+
+<main>
 <div class="card welcome">
-<h2>أهلاً بيك في لمتنا</h2>
+<h2>أهلاً بيك في لمتنا ❤️</h2>
 <p>مكان يجمعنا كلنا في مجتمع واحد.</p>
-<p class="muted">من هنا تبدأ حكايتنا ❤️</p>
+<p class="muted">من هنا تبدأ حكايتنا</p>
 </div>
-<div class="card" id="composer">
+
+<div class="card" id="authBox">
+<h3>حسابك في لمتنا</h3>
+<input id="name" placeholder="اسمك" class="hidden">
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button class="action" onclick="signup()">إنشاء حساب جديد</button>
+<button class="action secondary" onclick="login()">تسجيل الدخول</button>
+<div id="authMessage" class="status"></div>
+</div>
+
+<div class="card hidden" id="userBox">
+<h3 id="userName">أهلاً بيك</h3>
+<p class="muted">أنت الآن عضو في لمتنا ❤️</p>
+<button class="action secondary" onclick="logout()">تسجيل الخروج</button>
+</div>
+
+<div class="card hidden" id="composer">
 <h3>إيه اللي في بالك؟</h3>
 <textarea id="postText" placeholder="اكتب منشورك هنا..."></textarea>
 <button class="action" onclick="publish()">نشر المنشور</button>
+<div id="postMessage" class="status"></div>
 </div>
-<div id="posts"></div>
+
+<h3>منشورات الأعضاء</h3>
+<div id="posts" class="status">جاري تحميل المنشورات...</div>
 </main>
+
 <footer>لمتنا LAMMETNA © 2026</footer>
+
 <script>
-function publish(){
+const SUPABASE_URL = 'https://wqbkpgcvracaoreskafo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_aBsxEFjtIZi9AfByiHIgMQ_xP-TKyzg';
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser = null;
+
+function message(id,text){
+document.getElementById(id).textContent=text;
+}
+
+async function signup(){
+const name=document.getElementById('name').value.trim();
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+
+if(!name || !email || password.length<6){
+message('authMessage','اكتب اسمك وبريدك وكلمة مرور من 6 أحرف على الأقل.');
+return;
+}
+
+message('authMessage','جاري إنشاء الحساب...');
+
+const {data,error}=await db.auth.signUp({
+email,password,
+options:{data:{display_name:name}}
+});
+
+if(error){
+message('authMessage',error.message);
+return;
+}
+
+if(data.session){
+await saveProfile(name);
+await refresh();
+message('authMessage','تم إنشاء حسابك بنجاح ❤️');
+}else{
+message('authMessage','تم إنشاء الحساب. افتح بريدك الإلكتروني وأكد الحساب، ثم سجّل الدخول.');
+}
+}
+
+async function login(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+
+if(!email || !password){
+message('authMessage','اكتب البريد الإلكتروني وكلمة المرور.');
+return;
+}
+
+message('authMessage','جاري تسجيل الدخول...');
+
+const {data,error}=await db.auth.signInWithPassword({email,password});
+
+if(error){
+message('authMessage',error.message);
+return;
+}
+
+await refresh();
+message('authMessage','تم تسجيل الدخول بنجاح ❤️');
+}
+
+async function saveProfile(name){
+if(!currentUser)return;
+const {error}=await db.from('profiles').upsert({
+id:currentUser.id,
+display_name:name
+});
+if(error)console.log(error.message);
+}
+
+async function logout(){
+await db.auth.signOut();
+await refresh();
+}
+
+async function refresh(){
+const {data}=await db.auth.getUser();
+currentUser=data.user || null;
+
+document.getElementById('authBox').classList.toggle('hidden',!!currentUser);
+document.getElementById('userBox').classList.toggle('hidden',!currentUser);
+document.getElementById('composer').classList.toggle('hidden',!currentUser);
+
+if(currentUser){
+const name=currentUser.user_metadata?.display_name || currentUser.email;
+document.getElementById('userName').textContent='أهلاً يا '+name;
+}
+
+await loadPosts();
+}
+
+async function publish(){
+if(!currentUser){
+message('postMessage','سجّل الدخول أولاً.');
+return;
+}
+
 const field=document.getElementById('postText');
-const value=field.value.trim();
-if(!value)return alert('اكتب حاجة الأول');
-const post=document.createElement('div');
-post.className='card post';
+const content=field.value.trim();
+
+if(!content)return message('postMessage','اكتب منشورك الأول.');
+
+message('postMessage','جاري نشر المنشور...');
+
+const {error}=await db.from('posts').insert({
+user_id:currentUser.id,
+content:content
+});
+
+if(error){
+message('postMessage','حصل خطأ: '+error.message);
+return;
+}
+
+field.value='';
+message('postMessage','تم نشر منشورك ❤️');
+await loadPosts();
+}
+
+async function loadPosts(){
+const box=document.getElementById('posts');
+box.textContent='جاري تحميل المنشورات...';
+
+const {data,error}=await db
+.from('posts')
+.select('id,user_id,content,created_at')
+.order('created_at',{ascending:false});
+
+if(error){
+box.textContent='تعذر تحميل المنشورات: '+error.message;
+return;
+}
+
+box.innerHTML='';
+
+if(!data.length){
+box.textContent='لسه مفيش منشورات. كن أول من ينشر ❤️';
+return;
+}
+
+data.forEach(post=>{
+const card=document.createElement('div');
+card.className='card post';
+
 const name=document.createElement('strong');
 name.textContent='عضو في لمتنا';
+
 const content=document.createElement('p');
-content.textContent=value;
+content.textContent=post.content;
+
 const date=document.createElement('div');
 date.className='muted';
-date.textContent=new Date().toLocaleString('ar-EG');
-const like=document.createElement('button');
-like.className='action';
-like.textContent='❤️ إعجاب';
-let count=0;
-like.onclick=()=>{count++;like.textContent='❤️ '+count+' إعجاب';};
-post.append(name,date,content,like);
-document.getElementById('posts').prepend(post);
-field.value='';
+date.textContent=new Date(post.created_at).toLocaleString('ar-EG');
+
+card.append(name,date,content);
+box.appendChild(card);
+});
 }
-function toggleDark(){document.body.classList.toggle('dark');}
-function home(){window.scrollTo({top:0,behavior:'smooth'});}
-function writePost(){document.getElementById('postText').focus();}
+
+function toggleDark(){
+document.body.classList.toggle('dark');
+}
+
+function home(){
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showComposer(){
+const c=document.getElementById('composer');
+if(c.classList.contains('hidden')){
+alert('سجّل الدخول أولاً عشان تقدر تنشر.');
+return;
+}
+c.scrollIntoView({behavior:'smooth'});
+document.getElementById('postText').focus();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==='SIGNED_IN' || event==='SIGNED_OUT'){
+setTimeout(refresh,0);
+}
+});
+
+refresh();
 </script>
 </body>
 </html>
