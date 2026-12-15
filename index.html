@@ -92,13 +92,14 @@ textarea{min-height:80px;resize:vertical}
 .commentbox{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
 .citem{display:flex;gap:8px;padding:6px 0;font-size:13px}
 .citem.reply{padding-right:34px}
-.roomsgrid{display:grid;grid-template-columns:250px 1fr;gap:14px}
+.roomsgrid{display:grid;grid-template-columns:280px 1fr;gap:14px}
 @media(max-width:860px){.roomsgrid{grid-template-columns:1fr}}
 .rlist{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--sh);max-height:70vh;overflow:auto}
 .ritem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;cursor:pointer;margin-bottom:4px;transition:.15s}
 .ritem:hover{background:var(--card2)}
 .ritem.active{background:var(--soft);color:var(--brand)}
-.ritem .h{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:900;flex:none}
+.ritem .h{width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:900;font-size:18px;flex:none;overflow:hidden}
+.ritem .h.flag{font-size:22px}
 .rchat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;height:70vh;box-shadow:var(--sh);overflow:hidden}
 .rhead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .rstats{display:flex;gap:12px;padding:8px 16px;background:var(--card2);font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -142,6 +143,15 @@ textarea{min-height:80px;resize:vertical}
 .chip.clickable{cursor:pointer}
 .hashtag{color:var(--brand);cursor:pointer;font-weight:700}
 .mention{color:var(--brand2);cursor:pointer;font-weight:700}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:800;background:var(--soft);color:var(--brand);margin:2px}
+.tag.owner{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff}
+.tag.mod{background:#00b894;color:#fff}
+.tag.banned{background:var(--danger);color:#fff}
+.tag.muted{background:var(--warn);color:#fff}
+.roomtype{display:inline-block;padding:1px 6px;border-radius:6px;font-size:9.5px;font-weight:800;background:var(--card2);color:var(--muted);margin-right:4px}
+.roomtype.public{background:#d8f5ec;color:#007a5e}
+.roomtype.private{background:#ffe7e5;color:#c0392b}
+.roomtype.locked{background:#fff3cd;color:#8a6d00}
 </style>
 </head>
 <body>
@@ -176,7 +186,7 @@ textarea{min-height:80px;resize:vertical}
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="item active" data-nav="home">🏠 <span>الرئيسية</span></div>
-      <div class="item" data-nav="rooms">💬 <span>غرف الدردشة</span></div>
+      <div class="item" data-nav="rooms">💬 <span>الرومات</span></div>
       <div class="item" data-nav="messages">✉️ <span>الرسائل</span><span class="n hidden" id="nMsg">0</span></div>
       <div class="item" data-nav="friends">👥 <span>الأصدقاء</span><span class="n hidden" id="nFr">0</span></div>
       <div class="item" data-nav="discover">🔍 <span>اكتشف الأعضاء</span></div>
@@ -220,13 +230,14 @@ textarea{min-height:80px;resize:vertical}
 
       <section id="p-rooms" class="page hidden">
         <div class="row between" style="margin-bottom:12px">
-          <h2 style="font-size:20px;font-weight:800">غرف الدردشة</h2>
-          <button class="soft hidden" id="newRoomBtn">+ غرفة</button>
+          <h2 style="font-size:20px;font-weight:800">الرومات</h2>
+          <button class="soft hidden" id="newRoomBtn">+ روم</button>
         </div>
         <div id="roomCreateBox" class="panel hidden">
           <div class="row wrap">
-            <input id="roomName" placeholder="اسم الغرفة" style="flex:1;min-width:140px">
+            <input id="roomName" placeholder="اسم الروم" style="flex:1;min-width:140px">
             <input id="roomDesc" placeholder="وصف" style="flex:2;min-width:140px">
+            <input id="roomIcon" placeholder="أيقونة (مثلاً 🇪🇬)" style="flex:0 0 100px" maxlength="2">
             <button id="createRoomBtn">إنشاء</button>
             <button class="outline" id="cancelRoomBtn">إلغاء</button>
           </div>
@@ -235,18 +246,22 @@ textarea{min-height:80px;resize:vertical}
           <div class="rlist" id="roomsList"><div class="empty"><div class="spinner"></div></div></div>
           <div id="roomView" class="rchat hidden">
             <div class="rhead">
+              <div style="font-size:28px" id="roomIconView">#</div>
               <div class="grow"><div style="font-weight:800" id="roomTitle"></div><div class="tiny muted" id="roomDescT"></div></div>
-              <button class="ghost" id="roomInfoBtn">ℹ️</button>
+              <button class="ghost" id="roomManageBtn" title="الإدارة">⚙️</button>
+              <button class="ghost" id="roomInfoBtn" title="المعلومات">ℹ️</button>
               <button class="ghost" id="roomCloseBtn">✕</button>
             </div>
             <div class="rstats">
               <span>👥 <b id="rMem">0</b></span>
               <span>🛡️ <b id="rMod">0</b></span>
               <span>🚫 <b id="rBan">0</b></span>
+              <span id="rOwner" class="tiny"></span>
               <span id="rLock" class="hidden">🔒 مغلق</span>
               <span id="rRO" class="hidden">👁️ للقراءة فقط</span>
             </div>
-            <div id="roomBanNotice" class="notice danger hidden" style="margin:8px 14px">أنت محظور من هذه الغرفة</div>
+            <div id="roomBanNotice" class="notice danger hidden" style="margin:8px 14px">أنت محظور من هذا الروم</div>
+            <div id="roomMuteNotice" class="notice hidden" style="margin:8px 14px;background:#fff3cd;color:#8a6d00">أنت مكتوم في هذا الروم</div>
             <div class="cbox" id="roomChat"></div>
             <div class="cinput" id="roomInputRow">
               <button class="ghost" id="roomEmoji">😀</button>
@@ -256,10 +271,18 @@ textarea{min-height:80px;resize:vertical}
           </div>
           <div id="roomEmpty" class="panel empty">
             <div class="ic">💬</div>
-            <h3>اختر غرفة</h3>
-            <p>اختار غرفة من القائمة عشان تبدأ الدردشة.</p>
+            <h3>اختر روم</h3>
+            <p>اختار روم من القائمة عشان تبدأ الدردشة.</p>
           </div>
         </div>
+      </section>
+
+      <section id="p-room-manage" class="page hidden">
+        <div class="row between" style="margin-bottom:12px">
+          <h2 style="font-size:20px;font-weight:800" id="rmTitle">إدارة الروم</h2>
+          <button class="outline" id="rmBack">رجوع</button>
+        </div>
+        <div id="rmContent"></div>
       </section>
 
       <section id="p-messages" class="page hidden">
@@ -418,7 +441,7 @@ textarea{min-height:80px;resize:vertical}
         <div class="stats">
           <div class="stat"><div class="ic">👥</div><b id="aMem">—</b><span>الأعضاء</span></div>
           <div class="stat"><div class="ic">📝</div><b id="aPost">—</b><span>المنشورات</span></div>
-          <div class="stat"><div class="ic">💬</div><b id="aRoom">—</b><span>الغرف</span></div>
+          <div class="stat"><div class="ic">💬</div><b id="aRoom">—</b><span>الرومات</span></div>
           <div class="stat"><div class="ic">🚩</div><b id="aRep">—</b><span>البلاغات</span></div>
         </div>
         <div class="panel">
@@ -430,12 +453,19 @@ textarea{min-height:80px;resize:vertical}
           </div>
         </div>
         <div class="panel">
+          <h3>إشعار جماعي</h3>
+          <div class="row wrap">
+            <input id="broadcastMsg" placeholder="نص الإشعار لكل الأعضاء..." style="flex:1;min-width:140px">
+            <button id="sendBroadcast">إرسال للكل</button>
+          </div>
+        </div>
+        <div class="panel">
           <h3>الأعضاء</h3>
           <input id="adminSearch" placeholder="بحث بالاسم أو #ID...">
           <div id="membersList"><div class="empty"><div class="spinner"></div></div></div>
         </div>
         <div class="panel">
-          <h3>الغرف</h3>
+          <h3>الرومات</h3>
           <div id="adminRooms"><div class="empty"><div class="spinner"></div></div></div>
         </div>
         <div class="panel">
@@ -448,7 +478,7 @@ textarea{min-height:80px;resize:vertical}
 
   <nav class="mobnav" id="mobnav">
     <button class="active" data-nav="home"><span class="ic">🏠</span>الرئيسية</button>
-    <button data-nav="rooms"><span class="ic">💬</span>الغرف</button>
+    <button data-nav="rooms"><span class="ic">💬</span>الرومات</button>
     <button data-nav="messages"><span class="ic">✉️</span>الرسائل</button>
     <button data-nav="friends"><span class="ic">👥</span>الأصدقاء</button>
     <button data-nav="profile"><span class="ic">👤</span>أنا</button>
@@ -457,7 +487,6 @@ textarea{min-height:80px;resize:vertical}
 
 <div id="toast"></div>
 <div class="mbg" id="modalBg"><div class="modal" id="modalBox"></div></div>
-
 <script>
 (function(){
   const URL="https://wqbkpgcvracaoreskafo.supabase.co";
@@ -478,7 +507,7 @@ textarea{min-height:80px;resize:vertical}
   const fmt=d=>{const n=new Date(),t=new Date(d),df=(n-t)/1000;if(df<60)return"الآن";if(df<3600)return"منذ "+Math.floor(df/60)+" د";if(df<86400)return"منذ "+Math.floor(df/3600)+" س";if(df<604800)return"منذ "+Math.floor(df/86400)+" ي";return t.toLocaleDateString("ar-EG")};
   const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove("show"),2400)};
   const setAv=(el,name)=>{if(el)el.textContent=(name||"ل").trim().slice(0,1)};
-  const rBadge=r=>r==="owner"?'<span class="badge owner">مالك</span>':r==="admin"?'<span class="badge admin">مشرف</span>':r==="moderator"?'<span class="badge mod">مشرف غرفة</span>':"";
+  const rBadge=r=>r==="owner"?'<span class="badge owner">مالك</span>':r==="admin"?'<span class="badge admin">مشرف</span>':r==="moderator"?'<span class="badge mod">مشرف روم</span>':"";
   const lBadge=l=>`<span class="badge level">Lv.${l||1}</span>`;
   const xpReq=l=>Math.ceil(Math.pow(l-1,2)*50);
 
@@ -505,6 +534,14 @@ textarea{min-height:80px;resize:vertical}
       o.start();o.stop(ctx.currentTime+0.15);
     }catch(e){}
   }
+
+  const OFFICIAL_ROOMS=[
+    ["🇪🇬","روم مصر","مصر"],["🇸🇦","روم السعودية","السعودية"],["🇹🇳","روم تونس","تونس"],["🇩🇿","روم الجزائر","الجزائر"],
+    ["🇲🇦","روم المغرب","المغرب"],["🇮🇶","روم العراق","العراق"],["🇱🇾","روم ليبيا","ليبيا"],["🇦🇪","روم الإمارات","الإمارات"],
+    ["🇰🇼","روم الكويت","الكويت"],["🇶🇦","روم قطر","قطر"],["🇧🇭","روم البحرين","البحرين"],["🇴🇲","روم عمان","عمان"],
+    ["🇯🇴","روم الأردن","الأردن"],["🇸🇾","روم سوريا","سوريا"],["🇱🇧","روم لبنان","لبنان"],["🇵🇸","روم فلسطين","فلسطين"],
+    ["🇾🇪","روم اليمن","اليمن"],["🇸🇩","روم السودان","السودان"]
+  ];
 
   const COUNTRIES=[["SA","🇸🇦","السعودية"],["EG","🇪🇬","مصر"],["AE","🇦🇪","الإمارات"],["KW","🇰🇼","الكويت"],["QA","🇶🇦","قطر"],["BH","🇧🇭","البحرين"],["OM","🇴🇲","عمان"],["JO","🇯🇴","الأردن"],["LB","🇱🇧","لبنان"],["SY","🇸🇾","سوريا"],["IQ","🇮🇶","العراق"],["YE","🇾🇪","اليمن"],["PS","🇵🇸","فلسطين"],["MA","🇲🇦","المغرب"],["DZ","🇩🇿","الجزائر"],["TN","🇹🇳","تونس"],["LY","🇱🇾","ليبيا"],["SD","🇸🇩","السودان"],["SO","🇸🇴","الصومال"],["TR","🇹🇷","تركيا"],["US","🇺🇸","أمريكا"],["GB","🇬🇧","بريطانيا"],["FR","🇫🇷","فرنسا"],["DE","🇩🇪","ألمانيا"],["IT","🇮🇹","إيطاليا"],["ES","🇪🇸","إسبانيا"],["CA","🇨🇦","كندا"],["AU","🇦🇺","أستراليا"],["BR","🇧🇷","البرازيل"],["RU","🇷🇺","روسيا"],["CN","🇨🇳","الصين"],["JP","🇯🇵","اليابان"],["KR","🇰🇷","كوريا"],["IN","🇮🇳","الهند"],["PK","🇵🇰","باكستان"],["ID","🇮🇩","إندونيسيا"],["MY","🇲🇾","ماليزيا"],["NL","🇳🇱","هولندا"],["BE","🇧🇪","بلجيكا"],["SE","🇸🇪","السويد"],["NO","🇳🇴","النرويج"],["DK","🇩🇰","الدنمارك"],["FI","🇫🇮","فنلندا"],["CH","🇨🇭","سويسرا"],["AT","🇦🇹","النمسا"],["PL","🇵🇱","بولندا"],["GR","🇬🇷","اليونان"],["PT","🇵🇹","البرتغال"],["MX","🇲🇽","المكسيك"],["AR","🇦🇷","الأرجنتين"],["CL","🇨🇱","تشيلي"]];
   const cByCode=c=>COUNTRIES.find(x=>x[0]===c);
@@ -553,6 +590,22 @@ textarea{min-height:80px;resize:vertical}
   $("logoutBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
   db.auth.onAuthStateChange(async(ev,s)=>{if(ev==="SIGNED_IN"&&s?.user&&!me){me=s.user;await enter()}if(ev==="SIGNED_OUT")location.reload()});
 
+  async function ensureOfficialRooms(){
+    // شغل مرة واحدة - يتأكد إن الرومات الرسمية موجودة
+    const flag=localStorage.getItem("officialRoomsCreated");
+    if(flag==="1")return;
+    try{
+      const existing=await db.from("rooms").select("country_code").not("country_code","is",null);
+      const codes=new Set((existing.data||[]).map(r=>r.country_code));
+      const toCreate=OFFICIAL_ROOMS.filter(r=>!codes.has(r[2]));
+      if(!toCreate.length){localStorage.setItem("officialRoomsCreated","1");return}
+      for(const [icon,name,country] of toCreate){
+        await db.from("rooms").insert({name,description:`روم رسمي — ${country}`,created_by:me.id,owner_id:me.id,icon,country_code:country,is_pinned:true});
+      }
+      localStorage.setItem("officialRoomsCreated","1");
+    }catch(e){console.warn("official rooms:",e)}
+  }
+
   async function enter(){
     try{
       let p=await db.from("profiles").select("*").eq("id",me.id).maybeSingle();
@@ -575,6 +628,8 @@ textarea{min-height:80px;resize:vertical}
       $("sCountry").innerHTML='<option value="">اختر</option>'+COUNTRIES.map(c=>`<option value="${c[0]}">${c[1]} ${c[2]}</option>`).join("");
       setTheme(localStorage.getItem("theme")||"light");
       show("auth",false);show("app",true);
+      // إنشاء الرومات الرسمية (مرة واحدة فقط)
+      if(role==="owner"||role==="admin") await ensureOfficialRooms();
       restoreFromHash();
       if(!location.hash||location.hash==="#/") nav("home",null,false);
       updateLevelCard();
@@ -582,7 +637,6 @@ textarea{min-height:80px;resize:vertical}
       subscribeNotifs();
       dailyBonus();
       setInterval(()=>db.from("profiles").update({last_seen:new Date().toISOString()}).eq("id",me.id),60000);
-      // sound toggle
       const st=$("soundToggle");
       if(st){st.checked=localStorage.getItem("sound")!=="off";st.onchange=()=>localStorage.setItem("sound",st.checked?"on":"off")}
     }catch(e){authMsg("تعذر فتح الحساب: "+e.message,"danger")}
@@ -634,6 +688,7 @@ textarea{min-height:80px;resize:vertical}
       if(page==="profile"){pTab="posts";renderProfile()}
       if(page==="admin")loadAdmin();
       if(page==="settings")loadSettings();
+      if(page==="room-manage"){/* loaded separately via openRoomManage */ }
     };
     if(cur&&anim){cur.style.opacity="0";setTimeout(()=>{cur.style.opacity="";sw()},120)}else sw();
   }
@@ -666,6 +721,7 @@ textarea{min-height:80px;resize:vertical}
   }
   document.querySelectorAll(".themeBtn").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
 
+  // ============ COMPOSER ============
   $("composerEmoji").onclick=e=>emojiPicker(e.target,em=>{$("postText").value+=em});
   $("composerImg").onclick=()=>{
     const i=document.createElement("input");i.type="file";i.accept="image/*";
@@ -806,6 +862,7 @@ textarea{min-height:80px;resize:vertical}
     };
   }
 
+  // ============ SEARCH ============
   $("gsearch").onkeydown=e=>{if(e.key==="Enter"){$("peopleSearch").value=$("gsearch").value;nav("discover");setTimeout(()=>$("searchPeopleBtn").click(),200)}};
   $("searchPeopleBtn").onclick=async()=>{
     const q=$("peopleSearch").value.trim();const box=$("peopleResults");
@@ -852,6 +909,7 @@ textarea{min-height:80px;resize:vertical}
   };
   $("peopleSearch").onkeydown=e=>{if(e.key==="Enter")$("searchPeopleBtn").click()};
 
+  // ============ PROFILE ============
   async function renderProfile(){
     const uid=pTarget||me.id;
     const p=uid===me.id?prof:(await db.from("profiles").select("*").eq("id",uid).maybeSingle()).data;
@@ -875,9 +933,8 @@ textarea{min-height:80px;resize:vertical}
       const fo=await db.from("follows").select("*").eq("follower",me.id).eq("following",uid).maybeSingle();
       const bl=await db.from("user_blocks").select("*").eq("blocker",me.id).eq("blocked",uid).maybeSingle();
       let html="";
-      if(bl.data){
-        html += `<button class="outline" id="unblockBtn">🔓 فك الحظر</button>`;
-      } else {
+      if(bl.data){html += `<button class="outline" id="unblockBtn">🔓 فك الحظر</button>`}
+      else {
         if(!f) html += `<button class="soft" id="addFrBtn">➕ إضافة صديق</button>`;
         else if(f.status==="pending"&&f.requester===me.id) html += `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
         else if(f.status==="pending"&&f.addressee===me.id) html += `<button class="soft" id="accFrBtn">✅ قبول الصداقة</button>`;
@@ -890,23 +947,15 @@ textarea{min-height:80px;resize:vertical}
       if($("accFrBtn"))$("accFrBtn").onclick=async()=>{await db.from("friendships").update({status:"accepted"}).eq("id",f.id);notify(uid,"friend_accept",{});renderProfile()};
       if($("msgFrBtn"))$("msgFrBtn").onclick=()=>openConvWith(uid);
       if($("followBtn"))$("followBtn").onclick=async()=>{if(fo.data)await db.from("follows").delete().eq("follower",me.id).eq("following",uid);else await db.from("follows").insert({follower:me.id,following:uid});renderProfile()};
-      if($("blockBtn"))$("blockBtn").onclick=async()=>{
-        if(!confirm("حظر هذا المستخدم؟")) return;
-        const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});
-        if(r.error) return toast("خطأ: "+r.error.message);
-        toast("تم الحظر 🚫"); renderProfile();
-      };
-      if($("unblockBtn"))$("unblockBtn").onclick=async()=>{
-        await db.from("user_blocks").delete().eq("blocker",me.id).eq("blocked",uid);
-        toast("تم فك الحظر"); renderProfile();
-      };
+      if($("blockBtn"))$("blockBtn").onclick=async()=>{if(!confirm("حظر هذا المستخدم؟")) return;const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});if(r.error) return toast("خطأ: "+r.error.message);toast("تم الحظر 🚫"); renderProfile()};
+      if($("unblockBtn"))$("unblockBtn").onclick=async()=>{await db.from("user_blocks").delete().eq("blocker",me.id).eq("blocked",uid);toast("تم فك الحظر"); renderProfile()};
     }else{
       act.innerHTML='<button class="soft" onclick="document.querySelector(\'[data-nav=settings]\').click()">✏️ تعديل</button>';
     }
     document.querySelectorAll("[data-pt]").forEach(b=>{b.classList.toggle("active",b.dataset.pt===pTab);b.onclick=()=>{pTab=b.dataset.pt;renderProfile()}});
     const cc=$("profileContent");
     if(pTab==="posts"){
-      const r=await db.from("posts").select("content,image_url,created_at,hashtags").eq("user_id",uid).eq("is_deleted",false).order("created_at",{ascending:false}).limit(30);
+      const r=await db.from("posts").select("content,image_url,created_at").eq("user_id",uid).eq("is_deleted",false).order("created_at",{ascending:false}).limit(30);
       cc.innerHTML=(r.data||[]).map(x=>`<div class="post"><div class="postbody">${renderText(x.content)}</div>${x.image_url?`<img class="postimg" src="${esc(x.image_url)}" style="max-height:260px">`:""}<div class="postmeta">${fmt(x.created_at)}</div></div>`).join("")||'<div class="panel empty"><div class="ic">📝</div><h3>لا توجد منشورات</h3></div>';
       cc.querySelectorAll(".hashtag").forEach(h=>h.onclick=()=>{ $("peopleSearch").value="#"+h.dataset.tag; nav("discover"); setTimeout(()=>$("searchPeopleBtn").click(),200); });
     }else if(pTab==="stats"){
@@ -919,6 +968,7 @@ textarea{min-height:80px;resize:vertical}
     }
   }
 
+  // ============ SAVED ============
   async function loadSaved(){
     const box=$("savedList");box.innerHTML='<div class="empty"><div class="spinner"></div></div>';
     const sv=await db.from("saved_posts").select("post_id,created_at").eq("user_id",me.id).order("created_at",{ascending:false});
@@ -939,6 +989,7 @@ textarea{min-height:80px;resize:vertical}
     });
   }
 
+  // ============ FRIENDS ============
   document.querySelectorAll(".ftab").forEach(b=>b.onclick=()=>{
     ftab=b.dataset.ft;
     document.querySelectorAll(".ftab").forEach(x=>{x.classList.toggle("soft",x===b);x.classList.toggle("outline",x!==b)});
@@ -996,6 +1047,7 @@ textarea{min-height:80px;resize:vertical}
     notify(uid,"friend_request",{});toast("تم إرسال الطلب ✅");renderProfile();
   }
 
+  // ============ PRIVATE MESSAGES ============
   async function loadConvs(){
     show("pchatWrap",false);show("pEmpty",true);
     const box=$("convList");box.innerHTML='<div class="empty"><div class="spinner"></div></div>';
@@ -1054,47 +1106,59 @@ textarea{min-height:80px;resize:vertical}
   $("pClose").onclick=()=>{if(convSub){db.removeChannel(convSub);convSub=null}curConv=null;history.pushState(null,"","#/messages");show("pchatWrap",false);show("pEmpty",true)};
   $("pEmoji").onclick=e=>emojiPicker(e.target,em=>{$("pInput").value+=em});
 
+  // ============ ROOMS ============
   async function loadRooms(){
     show("roomView",false);show("roomEmpty",true);
     const isAdmin=role==="owner"||role==="admin";
     show("newRoomBtn",isAdmin);
     const box=$("roomsList");box.innerHTML='<div class="empty"><div class="spinner"></div></div>';
-    const r=await db.from("rooms").select("*").order("created_at",{ascending:false});
-    if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">💬</div><h3>لا توجد غرف</h3></div>';return}
-    box.innerHTML=r.data.map(rm=>`<div class="ritem" data-en="${rm.id}"><div class="h">#</div><div class="grow"><b>${esc(rm.name)}</b>${rm.is_locked?" 🔒":""}${rm.is_readonly?" 👁️":""}<div class="tiny muted">${esc(rm.description||"غرفة")}</div></div>${(isAdmin||rm.created_by===me.id)?`<button class="ghost" data-del="${rm.id}">🗑️</button>`:""}</div>`).join("");
+    const r=await db.from("rooms").select("*").order("is_pinned",{ascending:false}).order("created_at",{ascending:false});
+    if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">💬</div><h3>لا توجد رومات</h3></div>';return}
+    box.innerHTML=r.data.map(rm=>`<div class="ritem" data-en="${rm.id}"><div class="h ${rm.icon&&rm.icon.length<=4?'flag':''}">${esc(rm.icon||"#")}</div><div class="grow"><b>${esc(rm.name)}</b> ${rm.is_pinned?"📌":""}${rm.is_locked?" 🔒":""}${rm.is_readonly?" 👁️":""}<div class="tiny muted">${esc(rm.description||"روم")}</div></div>${(isAdmin||rm.owner_id===me.id||rm.created_by===me.id)?`<button class="ghost" data-del="${rm.id}">🗑️</button>`:""}</div>`).join("");
     box.querySelectorAll("[data-en]").forEach(el=>el.onclick=()=>enterRoom(el.dataset.en));
-    box.querySelectorAll("[data-del]").forEach(b=>b.onclick=async e=>{e.stopPropagation();if(!confirm("حذف الغرفة؟"))return;await db.from("rooms").delete().eq("id",b.dataset.del);loadRooms()});
+    box.querySelectorAll("[data-del]").forEach(b=>b.onclick=async e=>{e.stopPropagation();if(!confirm("حذف الروم؟"))return;await db.from("rooms").delete().eq("id",b.dataset.del);loadRooms()});
   }
   $("newRoomBtn").onclick=()=>$("roomCreateBox").classList.toggle("hidden");
   $("cancelRoomBtn").onclick=()=>$("roomCreateBox").classList.add("hidden");
   $("createRoomBtn").onclick=async()=>{
-    const n=$("roomName").value.trim(),d=$("roomDesc").value.trim();
-    if(!n)return toast("اكتب اسم الغرفة");
+    const n=$("roomName").value.trim(),d=$("roomDesc").value.trim(),i=$("roomIcon").value.trim()||"💬";
+    if(!n)return toast("اكتب اسم الروم");
     $("createRoomBtn").disabled=true;
-    const r=await db.from("rooms").insert({name:n,description:d,created_by:me.id}).select().single();
+    const r=await db.from("rooms").insert({name:n,description:d,icon:i,created_by:me.id,owner_id:me.id}).select().single();
     $("createRoomBtn").disabled=false;
     if(r.error)return toast("خطأ: "+r.error.message);
-    $("roomName").value="";$("roomDesc").value="";
+    $("roomName").value="";$("roomDesc").value="";$("roomIcon").value="";
     $("roomCreateBox").classList.add("hidden");
     await loadRooms();
     enterRoom(r.data.id);
-    toast("🎉 تم إنشاء الغرفة — أنت بداخلها");
+    toast("🎉 تم إنشاء الروم — أنت بداخله");
   };
   async function enterRoom(rid){
     curRoom=rid;
     history.pushState(null,"","#/room/"+rid);
     const rm=await db.from("rooms").select("*").eq("id",rid).maybeSingle();
-    if(!rm.data)return toast("تعذر فتح الغرفة");
+    if(!rm.data)return toast("تعذر فتح الروم");
     const room=rm.data;
-    $("roomTitle").innerHTML=`<span class="clickable" style="cursor:pointer">${esc(room.name)}</span>`;
+    $("roomTitle").textContent=room.name;
     $("roomDescT").textContent=room.description||"";
+    $("roomIconView").textContent=room.icon||"#";
     show("roomEmpty",false);show("roomView",true);
     show("rLock",room.is_locked);show("rRO",room.is_readonly);
+    const ownerP=room.owner_id||room.created_by;
+    if(ownerP){
+      const op=await db.from("profiles").select("display_name").eq("id",ownerP).maybeSingle();
+      $("rOwner").innerHTML=`👑 <b class="clickable" data-prof="${ownerP}" style="cursor:pointer">${esc(op.data?.display_name||"مالك")}</b>`;
+      $("rOwner").querySelector("[data-prof]")?.addEventListener("click",()=>{pTarget=ownerP;nav("profile",ownerP)});
+    }
     document.querySelectorAll(".ritem").forEach(el=>el.classList.toggle("active",el.dataset.en===rid));
     await db.from("room_members").upsert({room_id:rid,user_id:me.id});
     const ban=await db.from("room_bans").select("*").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
     const banned=ban.data&&(!ban.data.until||new Date(ban.data.until)>new Date());
     show("roomBanNotice",banned);
+    if(banned)$("roomBanNotice").textContent="أنت محظور من هذا الروم"+(ban.data.until?" حتى "+new Date(ban.data.until).toLocaleString("ar-EG"):" (دائم)");
+    const mute=await db.from("room_mutes").select("*").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
+    const muted=mute.data&&(!mute.data.until||new Date(mute.data.until)>new Date());
+    show("roomMuteNotice",muted&&!banned);
     $("roomInputRow").style.display=banned?"none":"flex";
     loadRoomStats(rid);loadRoomMsgs(rid);
     if(roomSub)db.removeChannel(roomSub);
@@ -1112,7 +1176,9 @@ textarea{min-height:80px;resize:vertical}
     const ids=[...new Set(r.data.map(x=>x.user_id))];
     const p=ids.length?await db.from("profiles").select("id,display_name,level").in("id",ids):{data:[]};
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin";return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
+    const rmods=await db.from("room_moderators").select("user_id").eq("room_id",rid);
+    const modSet=new Set((rmods.data||[]).map(x=>x.user_id));
+    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':""} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.scrollTop=box.scrollHeight;
     box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);loadRoomMsgs(rid)});
     box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
@@ -1129,17 +1195,130 @@ textarea{min-height:80px;resize:vertical}
   $("roomCloseBtn").onclick=()=>{if(roomSub){db.removeChannel(roomSub);roomSub=null}curRoom=null;history.pushState(null,"","#/rooms");show("roomView",false);show("roomEmpty",true);document.querySelectorAll(".ritem").forEach(el=>el.classList.remove("active"));loadRooms()};
   $("roomInfoBtn").onclick=async()=>{
     if(!curRoom)return;
+    const rm=await db.from("rooms").select("*").eq("id",curRoom).maybeSingle();
+    const room=rm.data;
     const [m,mo,b]=await Promise.all([
       db.from("room_members").select("user_id").eq("room_id",curRoom),
       db.from("room_moderators").select("user_id").eq("room_id",curRoom),
       db.from("room_bans").select("user_id,until").eq("room_id",curRoom)
     ]);
-    const ids=[...new Set([...(m.data||[]).map(x=>x.user_id),...(mo.data||[]).map(x=>x.user_id)])];
+    const ids=[...new Set([...(m.data||[]).map(x=>x.user_id),...(mo.data||[]).map(x=>x.user_id),room.owner_id].filter(Boolean))];
     const p=ids.length?await db.from("profiles").select("id,display_name,serial").in("id",ids):{data:[]};
     const names={};(p.data||[]).forEach(x=>names[x.id]=x);
-    openModal(`<h3>معلومات الغرفة</h3><p><b>الأعضاء (${m.data.length}):</b></p><div style="max-height:120px;overflow:auto;margin-bottom:8px">${(m.data||[]).map(x=>`<span class="badge level" style="margin:2px">${esc(names[x.user_id]?.display_name||"عضو")} #${names[x.user_id]?.serial||""}</span>`).join("")||"<span class='muted'>لا يوجد</span>"}</div><p><b>المشرفون (${mo.data.length}):</b></p><div style="max-height:80px;overflow:auto">${(mo.data||[]).map(x=>`<span class="badge mod" style="margin:2px">${esc(names[x.user_id]?.display_name||"مشرف")}</span>`).join("")||"<span class='muted'>لا يوجد</span>"}</div><button class="outline" style="width:100%;margin-top:12px" onclick="document.getElementById('modalBg').classList.remove('open')">إغلاق</button>`);
+    const ownerName=names[room.owner_id||room.created_by]?.display_name||"غير معروف";
+    openModal(`<h3>معلومات الروم</h3>
+      <p><b>المالك:</b> ${esc(ownerName)}</p>
+      <p><b>الأعضاء (${m.data.length}):</b></p>
+      <div style="max-height:120px;overflow:auto;margin-bottom:8px">${(m.data||[]).map(x=>`<span class="tag">${esc(names[x.user_id]?.display_name||"عضو")} #${names[x.user_id]?.serial||""}</span>`).join("")||"<span class='muted'>لا يوجد</span>"}</div>
+      <p><b>المشرفون (${mo.data.length}):</b></p>
+      <div style="max-height:80px;overflow:auto;margin-bottom:8px">${(mo.data||[]).map(x=>`<span class="tag mod">${esc(names[x.user_id]?.display_name||"مشرف")}</span>`).join("")||"<span class='muted'>لا يوجد</span>"}</div>
+      <p><b>المحظورون (${b.data.length}):</b></p>
+      <div style="max-height:80px;overflow:auto">${(b.data||[]).map(x=>`<span class="tag banned">${esc(names[x.user_id]?.display_name||"مجهول")} ${x.until?"حتى "+new Date(x.until).toLocaleDateString("ar-EG"):"دائم"}</span>`).join("")||"<span class='muted'>لا يوجد</span>"}</div>
+      <button class="outline" style="width:100%;margin-top:12px" onclick="document.getElementById('modalBg').classList.remove('open')">إغلاق</button>`);
   };
 
+  // ============ ROOM MANAGEMENT ============
+  async function openRoomManage(){
+    if(!curRoom)return;
+    const rm=await db.from("rooms").select("*").eq("id",curRoom).maybeSingle();
+    if(!rm.data)return toast("خطأ");
+    const room=rm.data;
+    const isAdmin=role==="owner"||role==="admin";
+    const isOwner=room.owner_id===me.id||room.created_by===me.id;
+    const isMod=(await db.from("room_moderators").select("user_id").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle()).data;
+    if(!isAdmin&&!isOwner&&!isMod)return toast("ليس لديك صلاحية إدارة هذا الروم");
+    nav("room-manage");
+    $("rmTitle").textContent="إدارة: "+room.name;
+    const mods=await db.from("room_moderators").select("user_id").eq("room_id",curRoom);
+    const bans=await db.from("room_bans").select("*").eq("room_id",curRoom);
+    const mem=await db.from("room_members").select("user_id").eq("room_id",curRoom);
+    const mids=[...new Set([...(mods.data||[]).map(x=>x.user_id),...(bans.data||[]).map(x=>x.user_id),...mem.data.map(x=>x.user_id)])];
+    const pr=mids.length?await db.from("profiles").select("id,display_name,serial").in("id",mids):{data:[]};
+    const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
+    let html="";
+    html+=`<div class="panel"><h3>إعدادات الروم</h3>
+      <div class="row wrap"><button class="soft" id="rmToggleLock">${room.is_locked?"🔓 فتح الروم":"🔒 قفل الروم"}</button>
+      <button class="soft" id="rmToggleRO">${room.is_readonly?"✏️ السماح بالكتابة":"👁️ قراءة فقط"}</button>
+      <button class="soft" id="rmTogglePin">${room.is_pinned?"📌 إلغاء التثبيت":"📌 تثبيت"}</button>
+      ${(isAdmin||isOwner)?`<button class="danger" id="rmDelete">🗑️ حذف الروم</button>`:""}</div>
+    </div>`;
+    if(isAdmin||isOwner){
+      html+=`<div class="panel"><h3>المشرفون (${(mods.data||[]).length})</h3>
+        <div id="rmModsList">${(mods.data||[]).map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b> <span class="tag mod">مشرف</span></div><button class="ghost" data-unmod="${x.user_id}">إزالة</button></div>`).join("")||"<div class='muted tiny'>لا يوجد مشرفون</div>"}</div>
+        <div class="row" style="margin-top:10px"><input id="rmModSearch" placeholder="ابحث عن عضو لتعيينه مشرف..." style="flex:1;margin:0"><button class="soft" id="rmModAdd">+ تعيين</button></div>
+        <div id="rmModResults"></div>
+      </div>`;
+    }
+    if(isAdmin||isOwner||isMod){
+      html+=`<div class="panel"><h3>المحظورون (${bans.data.length})</h3>
+        <div id="rmBansList">${bans.data.map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b> <span class="tag banned">${x.until?"حتى "+new Date(x.until).toLocaleDateString("ar-EG"):"دائم"}</span></div><button class="ghost" data-unban="${x.user_id}">فك</button></div>`).join("")||"<div class='muted tiny'>لا يوجد محظورون</div>"}</div>
+        <div class="row" style="margin-top:10px"><input id="rmBanSearch" placeholder="ابحث عن عضو لحظره..." style="flex:1;margin:0"><select id="rmBanDuration" style="max-width:140px;margin:0"><option value="1">ساعة</option><option value="24">يوم</option><option value="168">أسبوع</option><option value="720">شهر</option><option value="0">دائم</option></select><button class="danger" id="rmBanAdd">🚫 حظر</button></div>
+        <div id="rmBanResults"></div>
+      </div>`;
+    }
+    html+=`<div class="panel"><h3>الأعضاء (${mem.data.length})</h3>
+      <div style="max-height:200px;overflow:auto">${mem.data.map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b></div>${(isAdmin||isOwner||isMod)?`<button class="ghost" data-kick="${x.user_id}">طرد</button>${(isAdmin||isOwner)?`<button class="ghost" data-mute="${x.user_id}">كتم</button>`:""}`:""}</div>`).join("")||"<div class='muted tiny'>لا يوجد أعضاء</div>"}</div>
+    </div>`;
+    if(isAdmin||isOwner){
+      html+=`<div class="panel"><h3>نقل الملكية</h3>
+        <div class="row"><input id="rmTransferSearch" placeholder="اسم العضو الجديد..." style="flex:1;margin:0"><button class="soft" id="rmTransferBtn">👑 نقل</button></div>
+        <div id="rmTransferResults"></div>
+      </div>`;
+    }
+    $("rmContent").innerHTML=html;
+    // handlers
+    $("rmToggleLock").onclick=async()=>{await db.from("rooms").update({is_locked:!room.is_locked}).eq("id",curRoom);openRoomManage();loadRooms()};
+    $("rmToggleRO").onclick=async()=>{await db.from("rooms").update({is_readonly:!room.is_readonly}).eq("id",curRoom);openRoomManage();loadRooms()};
+    $("rmTogglePin").onclick=async()=>{await db.from("rooms").update({is_pinned:!room.is_pinned}).eq("id",curRoom);openRoomManage();loadRooms()};
+    if($("rmDelete"))$("rmDelete").onclick=async()=>{if(!confirm("حذف الروم وكل رسائله؟"))return;await db.from("rooms").delete().eq("id",curRoom);curRoom=null;nav("rooms");loadRooms()};
+    document.querySelectorAll("[data-unmod]").forEach(b=>b.onclick=async()=>{await db.from("room_moderators").delete().eq("room_id",curRoom).eq("user_id",b.dataset.unmod);openRoomManage()});
+    document.querySelectorAll("[data-unban]").forEach(b=>b.onclick=async()=>{await db.from("room_bans").delete().eq("room_id",curRoom).eq("user_id",b.dataset.unban);openRoomManage()});
+    document.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{if(!confirm("طرد العضو من الروم؟"))return;await db.from("room_members").delete().eq("room_id",curRoom).eq("user_id",b.dataset.kick);openRoomManage()});
+    document.querySelectorAll("[data-mute]").forEach(b=>b.onclick=async()=>{
+      const uid=b.dataset.mute;
+      const m=prompt("مدة الكتم (ساعة/5ساعات/يوم/أسبوع/شهر/دائم):","1");
+      if(!m)return;
+      const days=parseInt(m);
+      const until=days===0?null:new Date(Date.now()+days*3600000).toISOString();
+      await db.from("room_mutes").upsert({room_id:curRoom,user_id:uid,muted_by:me.id,until});
+      toast("تم الكتم");
+    });
+    if($("rmModAdd"))$("rmModAdd").onclick=async()=>{
+      const q=$("rmModSearch").value.trim();if(!q)return;
+      const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
+      $("rmModResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="soft">تعيين</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
+      $("rmModResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
+        await db.from("room_moderators").upsert({room_id:curRoom,user_id:b.dataset.pick,assigned_by:me.id});
+        toast("تم التعيين");openRoomManage();
+      });
+    };
+    if($("rmBanAdd"))$("rmBanAdd").onclick=async()=>{
+      const q=$("rmBanSearch").value.trim();if(!q)return;
+      const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
+      $("rmBanResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="danger">حظر</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
+      $("rmBanResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
+        const dur=parseInt($("rmBanDuration").value);
+        const until=dur===0?null:new Date(Date.now()+dur*3600000).toISOString();
+        await db.from("room_bans").upsert({room_id:curRoom,user_id:b.dataset.pick,banned_by:me.id,until});
+        await db.from("room_members").delete().eq("room_id",curRoom).eq("user_id",b.dataset.pick);
+        toast("تم الحظر");openRoomManage();
+      });
+    };
+    if($("rmTransferBtn"))$("rmTransferBtn").onclick=async()=>{
+      const q=$("rmTransferSearch").value.trim();if(!q)return;
+      const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
+      $("rmTransferResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="soft">نقل</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
+      $("rmTransferResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
+        if(!confirm("نقل ملكية الروم لهذا العضو؟"))return;
+        await db.from("rooms").update({owner_id:b.dataset.pick}).eq("id",curRoom);
+        toast("تم نقل الملكية");openRoomManage();
+      });
+    };
+  }
+  $("roomManageBtn").onclick=openRoomManage;
+  $("rmBack").onclick=()=>{if(curRoom)enterRoom(curRoom);else nav("rooms")};
+
+  // ============ LEADERBOARD ============
   async function loadLeaderboard(){
     const tl=$("topLevels");tl.innerHTML='<div class="empty"><div class="spinner"></div></div>';
     const lr=await db.from("profiles").select("id,display_name,serial,level,xp").order("level",{ascending:false}).order("xp",{ascending:false}).limit(15);
@@ -1157,12 +1336,13 @@ textarea{min-height:80px;resize:vertical}
     ta.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
   }
 
+  // ============ NOTIFICATIONS ============
   async function loadNotifs(){
     const box=$("notificationsList");box.innerHTML='<div class="empty"><div class="spinner"></div></div>';
     const r=await db.from("notifications").select("*").eq("user_id",me.id).order("created_at",{ascending:false}).limit(50);
     if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">🔔</div><h3>لا توجد إشعارات</h3></div>';return}
-    const L={friend_request:"👥 طلب صداقة",friend_accept:"✅ تم قبول صداقتك",reaction:"❤️ تفاعل على منشورك",comment:"💬 تعليق على منشورك",message:"✉️ رسالة جديدة",level_up:"🎉 ترقية مستوى",mention:"📣 تم ذكرك",share:"🔄 تمت مشاركة منشورك"};
-    box.innerHTML=r.data.map(n=>`<div class="notice" style="${n.is_read?'opacity:.6':''}"><b>${esc(L[n.type]||n.type)}</b><span class="muted tiny"> · ${fmt(n.created_at)}</span></div>`).join("");
+    const L={friend_request:"👥 طلب صداقة",friend_accept:"✅ تم قبول صداقتك",reaction:"❤️ تفاعل على منشورك",comment:"💬 تعليق على منشورك",message:"✉️ رسالة جديدة",level_up:"🎉 ترقية مستوى",mention:"📣 تم ذكرك",share:"🔄 تمت مشاركة منشورك",broadcast:"📢 إعلان رسمي"};
+    box.innerHTML=r.data.map(n=>`<div class="notice" style="${n.is_read?'opacity:.6':''}"><b>${esc(L[n.type]||n.type)}</b>${n.payload?.text?`<div>${esc(n.payload.text)}</div>`:""}<span class="muted tiny"> · ${fmt(n.created_at)}</span></div>`).join("");
     await db.from("notifications").update({is_read:true}).eq("user_id",me.id).eq("is_read",false);
     loadCounts();
   }
@@ -1182,6 +1362,7 @@ textarea{min-height:80px;resize:vertical}
     if(ur.count){$("nMsg").textContent=ur.count;show("nMsg",true)}else show("nMsg",false);
   }
 
+  // ============ SETTINGS ============
   function loadSettings(){
     if(!prof)return;
     $("sName").value=prof.display_name||"";
@@ -1206,6 +1387,7 @@ textarea{min-height:80px;resize:vertical}
     setTimeout(()=>$("privMsgOut").textContent="",2000);
   };
 
+  // ============ AI ============
   async function sendAI(){
     const q=$("aiInput").value.trim();if(!q)return;$("aiInput").value="";
     const box=$("aiChat");
@@ -1223,6 +1405,7 @@ textarea{min-height:80px;resize:vertical}
   $("aiSend").onclick=sendAI;
   $("aiInput").onkeydown=e=>{if(e.key==="Enter")sendAI()};
 
+  // ============ ADMIN ============
   async function loadAdmin(){
     const mc=await db.from("profiles").select("id",{count:"exact",head:true});
     const pc=await db.from("posts").select("id",{count:"exact",head:true}).eq("is_deleted",false);
@@ -1241,7 +1424,7 @@ textarea{min-height:80px;resize:vertical}
     document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{
       const uid=b.dataset.role,cur=b.dataset.cur;
-      openModal(`<h3>تغيير الدور</h3><p class="muted">الحالي: ${esc(cur)}</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><button data-pk="owner" class="soft">👑 مالك</button><button data-pk="admin" class="soft">🛡️ مشرف</button><button data-pk="moderator" class="soft">💬 مشرف غرفة</button><button data-pk="member" class="soft">👤 عضو</button><button class="outline" id="mc">إلغاء</button></div>`);
+      openModal(`<h3>تغيير الدور</h3><p class="muted">الحالي: ${esc(cur)}</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><button data-pk="owner" class="soft">👑 مالك</button><button data-pk="admin" class="soft">🛡️ مشرف</button><button data-pk="moderator" class="soft">💬 مشرف روم</button><button data-pk="member" class="soft">👤 عضو</button><button class="outline" id="mc">إلغاء</button></div>`);
       $("mc").onclick=closeModal;
       document.querySelectorAll("[data-pk]").forEach(pb=>pb.onclick=async()=>{await db.from("user_roles").upsert({user_id:uid,role:pb.dataset.pk});closeModal();toast("تم");loadAdmin()});
     });
@@ -1255,8 +1438,8 @@ textarea{min-height:80px;resize:vertical}
       }
       loadAdmin();
     });
-    const rm2=await db.from("rooms").select("*").order("created_at",{ascending:false}).limit(50);
-    $("adminRooms").innerHTML=(rm2.data||[]).map(r=>`<div class="chip"><div class="avatar sm" style="background:var(--soft);color:var(--brand)">#</div><div class="grow"><b>${esc(r.name)} ${r.is_locked?"🔒":""} ${r.is_readonly?"👁️":""}</b></div><button class="soft" data-rt="${r.id}" data-l="${r.is_locked?'1':'0'}">${r.is_locked?"فتح":"قفل"}</button><button class="ghost" data-rd="${r.id}">🗑️</button></div>`).join("")||'<div class="empty">لا توجد غرف</div>';
+    const rm2=await db.from("rooms").select("*").order("is_pinned",{ascending:false}).order("created_at",{ascending:false}).limit(50);
+    $("adminRooms").innerHTML=(rm2.data||[]).map(r=>`<div class="chip"><div class="avatar sm" style="background:var(--soft);color:var(--brand);font-size:18px">${esc(r.icon||"#")}</div><div class="grow"><b>${esc(r.name)} ${r.is_locked?"🔒":""} ${r.is_readonly?"👁️":""} ${r.is_pinned?"📌":""}</b></div><button class="soft" data-rt="${r.id}" data-l="${r.is_locked?'1':'0'}">${r.is_locked?"فتح":"قفل"}</button><button class="ghost" data-rd="${r.id}">🗑️</button></div>`).join("")||'<div class="empty">لا توجد رومات</div>';
     document.querySelectorAll("[data-rt]").forEach(b=>b.onclick=async()=>{await db.from("rooms").update({is_locked:b.dataset.l!=="1"}).eq("id",b.dataset.rt);loadAdmin()});
     document.querySelectorAll("[data-rd]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف؟"))return;await db.from("rooms").delete().eq("id",b.dataset.rd);loadAdmin()});
     const reps=await db.from("reports").select("*").order("created_at",{ascending:false}).limit(50);
@@ -1265,7 +1448,19 @@ textarea{min-height:80px;resize:vertical}
   $("adminSearch").oninput=()=>{clearTimeout(window._as);window._as=setTimeout(loadAdmin,400)};
   $("saveBanner").onclick=async()=>{const m=$("bannerMsg").value.trim();await db.from("site_banner").upsert({id:1,message:m,is_active:!!m,updated_by:me.id,updated_at:new Date().toISOString()});toast("تم")};
   $("disBanner").onclick=async()=>{await db.from("site_banner").upsert({id:1,message:"",is_active:false,updated_by:me.id,updated_at:new Date().toISOString()});$("bannerMsg").value="";toast("تم التعطيل")};
+  $("sendBroadcast").onclick=async()=>{
+    const text=$("broadcastMsg").value.trim();
+    if(!text)return toast("اكتب نص الإشعار");
+    if(!confirm("إرسال إشعار جماعي لكل الأعضاء؟"))return;
+    const all=await db.from("profiles").select("id");
+    for(const u of (all.data||[])){
+      await notify(u.id,"broadcast",{text});
+    }
+    $("broadcastMsg").value="";
+    toast("تم إرسال الإشعار للجميع ✅");
+  };
 
+  // ============ BOOT ============
   (async()=>{
     const {data:{session}}=await db.auth.getSession();
     if(session?.user){me=session.user;await enter()}
