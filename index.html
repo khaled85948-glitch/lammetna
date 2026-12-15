@@ -139,6 +139,7 @@ textarea{min-height:80px;resize:vertical}
 .modal{background:var(--card);border-radius:18px;padding:20px;max-width:400px;width:90%;box-shadow:var(--sh);max-height:85vh;overflow:auto}
 .chip{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;transition:.15s}
 .chip:hover{background:var(--card2)}
+.chip.clickable{cursor:pointer}
 </style>
 </head>
 <body>
@@ -455,6 +456,7 @@ textarea{min-height:80px;resize:vertical}
   let ftab="friends";
   let notifSub=null;
   let cImg=null,cVid=null;
+  let currentRoute={page:"home",id:null};
 
   const $=id=>document.getElementById(id);
   const show=(id,v=true)=>{const e=$(id);if(e)e.classList.toggle("hidden",!v)};
@@ -535,8 +537,9 @@ textarea{min-height:80px;resize:vertical}
       $("sCountry").innerHTML='<option value="">اختر</option>'+COUNTRIES.map(c=>`<option value="${c[0]}">${c[1]} ${c[2]}</option>`).join("");
       setTheme(localStorage.getItem("theme")||"light");
       show("auth",false);show("app",true);
-      nav("home",false);
-      loadFeed();
+      // ✅ استرجاع الصفحة من URL
+      restoreFromHash();
+      if(!location.hash||location.hash==="#/") nav("home",null,false);
       updateLevelCard();
       loadCounts();
       subscribeNotifs();
@@ -566,11 +569,17 @@ textarea{min-height:80px;resize:vertical}
     $("homeProg").style.width=pct+"%";
   }
 
-  // ✅ nav — مش بتصفّر pTarget لما الصفحة تكون profile
-  function nav(page,anim=true){
+  // ✅ ROUTER
+  function nav(page,id=null,anim=true){
     const cur=document.querySelector(".page:not(.hidden)");
     const tgt=$("p-"+page);if(!tgt)return;
-    if(page!=="profile") pTarget=null;
+    let hash="#/"+page;
+    if(id) hash+="/"+id;
+    if(location.hash!==hash) history.pushState(null,"",hash);
+    currentRoute={page,id};
+    if(page==="profile"&&id) pTarget=id;
+    else if(page!=="profile") pTarget=null;
+    if(page==="profile"&&!id) pTarget=null;
     const sw=()=>{
       document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
       tgt.classList.remove("hidden");
@@ -589,10 +598,22 @@ textarea{min-height:80px;resize:vertical}
     if(cur&&anim){cur.style.opacity="0";setTimeout(()=>{cur.style.opacity="";sw()},120)}else sw();
   }
 
-  // ✅ زرار "ملفي الشخصي" بس هو اللي بصفّر pTarget
+  function restoreFromHash(){
+    const h=location.hash.replace("#/","");
+    const parts=h.split("/");
+    const page=parts[0]||"home";
+    const id=parts[1]||null;
+    if(page==="profile"&&id) pTarget=id;
+    nav(page,id,false);
+    if(page==="room"&&id) setTimeout(()=>enterRoom(id),200);
+    if(page==="chat"&&id) setTimeout(()=>openConv(id,null),200);
+  }
+  window.addEventListener("hashchange",restoreFromHash);
+  window.addEventListener("popstate",restoreFromHash);
+
   document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
     if(b.dataset.nav==="profile") pTarget=null;
-    nav(b.dataset.nav);
+    nav(b.dataset.nav, b.dataset.nav==="profile"?null:null);
   });
 
   function setTheme(t){
@@ -663,9 +684,9 @@ textarea{min-height:80px;resize:vertical}
       const card=document.createElement("article");card.className="post";
       card.innerHTML=`
         <div class="posthead">
-          <div class="avatar sm">${esc(pp.display_name[0])}</div>
+          <div class="avatar sm clickable" data-prof="${p.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>
           <div class="grow">
-            <div class="postname">${esc(pp.display_name)} ${rBadge(rn)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div>
+            <div class="postname clickable" data-prof="${p.user_id}" style="cursor:pointer">${esc(pp.display_name)} ${rBadge(rn)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div>
             <div class="postmeta">${fmt(p.created_at)}${p.is_pinned?' · 📌':''}</div>
           </div>
           ${canDel?`<button class="ghost" data-del="${p.id}">🗑️</button>`:""}
@@ -701,7 +722,10 @@ textarea{min-height:80px;resize:vertical}
       const z=await db.from("saved_posts").insert({user_id:me.id,post_id:b.dataset.save});
       if(!z.error)toast("تم الحفظ 🔖");
     });
-    box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile")});
+    box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{
+      pTarget=b.dataset.prof;
+      nav("profile",b.dataset.prof);
+    });
   }
 
   async function openComments(pid){
@@ -741,15 +765,15 @@ textarea{min-height:80px;resize:vertical}
     const rmap={};(rl.data||[]).forEach(x=>rmap[x.user_id]=x.role);
     box.innerHTML=res.data.map(p=>{
       const c=cByCode(p.country);
-      return `<div class="chip">
+      return `<div class="chip clickable" data-view="${p.id}">
         <div class="avatar sm">${esc(p.display_name[0])}</div>
         <div class="grow"><b>${esc(p.display_name)} ${rBadge(rmap[p.id]||"member")} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${c?c[1]+" "+c[2]:""}</div></div>
-        <button class="soft" data-view="${p.id}">عرض</button>
+        <button class="soft">عرض</button>
       </div>`;
     }).join("");
     box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{
       pTarget=b.dataset.view;
-      nav("profile");
+      nav("profile",b.dataset.view);
     });
   };
   $("peopleSearch").onkeydown=e=>{if(e.key==="Enter")$("searchPeopleBtn").click()};
@@ -836,27 +860,30 @@ textarea{min-height:80px;resize:vertical}
       box.innerHTML=r.data.map(f=>{
         const o=f.requester===me.id?f.addressee:f.requester;
         const pp=pm[o]||{display_name:"عضو",serial:0,level:1};
-        return `<div class="chip"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
+        return `<div class="chip"><div class="avatar sm clickable" data-view="${o}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${o}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
       }).join("");
       box.querySelectorAll("[data-msg]").forEach(b=>b.onclick=()=>openConvWith(b.dataset.msg));
       box.querySelectorAll("[data-uf]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف الصديق؟"))return;await db.from("friendships").delete().eq("id",b.dataset.uf);loadFriends()});
+      box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     }else if(ftab==="incoming"){
       const r=await db.from("friendships").select("*").eq("addressee",me.id).eq("status","pending");
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">📨</div><h3>لا توجد طلبات</h3></div>';return}
       const ids=r.data.map(f=>f.requester);
       const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-      box.innerHTML=r.data.map(f=>{const pp=pm[f.requester]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-acc="${f.id}">قبول</button><button class="ghost" data-rej="${f.id}">رفض</button></div>`}).join("");
+      box.innerHTML=r.data.map(f=>{const pp=pm[f.requester]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-view="${f.requester}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f.requester}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-acc="${f.id}">قبول</button><button class="ghost" data-rej="${f.id}">رفض</button></div>`}).join("");
       box.querySelectorAll("[data-acc]").forEach(b=>b.onclick=async()=>{await db.from("friendships").update({status:"accepted"}).eq("id",b.dataset.acc);toast("تم القبول");loadFriends();loadCounts()});
       box.querySelectorAll("[data-rej]").forEach(b=>b.onclick=async()=>{await db.from("friendships").delete().eq("id",b.dataset.rej);loadFriends();loadCounts()});
+      box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     }else if(ftab==="outgoing"){
       const r=await db.from("friendships").select("*").eq("requester",me.id).eq("status","pending");
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">📤</div><h3>لا توجد طلبات مرسلة</h3></div>';return}
       const ids=r.data.map(f=>f.addressee);
       const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-      box.innerHTML=r.data.map(f=>{const pp=pm[f.addressee]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="ghost" data-can="${f.id}">إلغاء</button></div>`}).join("");
+      box.innerHTML=r.data.map(f=>{const pp=pm[f.addressee]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-view="${f.addressee}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f.addressee}" style="cursor:pointer"><b>${esc(pp.display_name)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="ghost" data-can="${f.id}">إلغاء</button></div>`}).join("");
       box.querySelectorAll("[data-can]").forEach(b=>b.onclick=async()=>{await db.from("friendships").delete().eq("id",b.dataset.can);loadFriends()});
+      box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     }else if(ftab==="following"||ftab==="followers"){
       const key=ftab==="following"?"follower":"following",key2=ftab==="following"?"following":"follower";
       const r=await db.from("follows").select("*").eq(key,me.id);
@@ -864,8 +891,8 @@ textarea{min-height:80px;resize:vertical}
       const ids=r.data.map(f=>f[key2]);
       const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-      box.innerHTML=r.data.map(f=>{const pp=pm[f[key2]]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-view="${f[key2]}">عرض</button></div>`}).join("");
-      box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile")});
+      box.innerHTML=r.data.map(f=>{const pp=pm[f[key2]]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-view="${f[key2]}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f[key2]}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-view="${f[key2]}">عرض</button></div>`}).join("");
+      box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     }
   }
   async function sendFriendReq(uid){
@@ -890,15 +917,18 @@ textarea{min-height:80px;resize:vertical}
     const ex=await db.from("private_conversations").select("*").or(`and(user1.eq.${a[0]},user2.eq.${a[1]}),and(user1.eq.${a[1]},user2.eq.${a[0]})`).maybeSingle();
     let c=ex.data;
     if(!c){const ins=await db.from("private_conversations").insert({user1:me.id,user2:oth}).select().single();if(ins.error)return toast("خطأ: "+ins.error.message);c=ins.data}
-    nav("messages");setTimeout(()=>openConv(c.id,oth),300);
+    nav("messages",null);
+    setTimeout(()=>openConv(c.id,oth),300);
   }
   async function openConv(cid,oth){
     if(convSub)db.removeChannel(convSub);
     curConv=cid;
+    history.pushState(null,"","#/chat/"+cid);
     if(!oth){const c=await db.from("private_conversations").select("*").eq("id",cid).maybeSingle();oth=c.data.user1===me.id?c.data.user2:c.data.user1}
     const p=await db.from("profiles").select("display_name,serial,level").eq("id",oth).maybeSingle();
     const pp=p.data||{display_name:"عضو"};
-    $("pHeadName").innerHTML=esc(pp.display_name)+" "+lBadge(pp.level);
+    $("pHeadName").innerHTML=`<span class="clickable" data-prof="${oth}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)}`;
+    $("pHeadName").querySelector("[data-prof]").onclick=()=>{pTarget=oth;nav("profile",oth)};
     $("pHeadStatus").textContent="محادثة خاصة";
     setAv($("pHeadAv"),pp.display_name);
     show("pEmpty",false);show("pchatWrap",true);
@@ -925,7 +955,7 @@ textarea{min-height:80px;resize:vertical}
     $("pInput").value="";
   };
   $("pInput").onkeydown=e=>{if(e.key==="Enter")$("pSend").click()};
-  $("pClose").onclick=()=>{if(convSub){db.removeChannel(convSub);convSub=null}curConv=null;show("pchatWrap",false);show("pEmpty",true)};
+  $("pClose").onclick=()=>{if(convSub){db.removeChannel(convSub);convSub=null}curConv=null;history.pushState(null,"","#/messages");show("pchatWrap",false);show("pEmpty",true)};
   $("pEmoji").onclick=e=>emojiPicker(e.target,em=>{$("pInput").value+=em});
 
   async function loadRooms(){
@@ -944,17 +974,23 @@ textarea{min-height:80px;resize:vertical}
   $("createRoomBtn").onclick=async()=>{
     const n=$("roomName").value.trim(),d=$("roomDesc").value.trim();
     if(!n)return toast("اكتب اسم الغرفة");
+    $("createRoomBtn").disabled=true;
     const r=await db.from("rooms").insert({name:n,description:d,created_by:me.id}).select().single();
+    $("createRoomBtn").disabled=false;
     if(r.error)return toast("خطأ: "+r.error.message);
-    $("roomName").value="";$("roomDesc").value="";$("roomCreateBox").classList.add("hidden");
-    await loadRooms();enterRoom(r.data.id);
+    $("roomName").value="";$("roomDesc").value="";
+    $("roomCreateBox").classList.add("hidden");
+    await loadRooms();
+    enterRoom(r.data.id);
+    toast("🎉 تم إنشاء الغرفة — أنت بداخلها");
   };
   async function enterRoom(rid){
     curRoom=rid;
+    history.pushState(null,"","#/room/"+rid);
     const rm=await db.from("rooms").select("*").eq("id",rid).maybeSingle();
     if(!rm.data)return toast("تعذر فتح الغرفة");
     const room=rm.data;
-    $("roomTitle").textContent=room.name;
+    $("roomTitle").innerHTML=`<span class="clickable" data-room-name style="cursor:pointer">${esc(room.name)}</span>`;
     $("roomDescT").textContent=room.description||"";
     show("roomEmpty",false);show("roomView",true);
     show("rLock",room.is_locked);show("rRO",room.is_readonly);
@@ -980,9 +1016,10 @@ textarea{min-height:80px;resize:vertical}
     const ids=[...new Set(r.data.map(x=>x.user_id))];
     const p=ids.length?await db.from("profiles").select("id,display_name,level").in("id",ids):{data:[]};
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin";return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta">${esc(pp.display_name)} ${lBadge(pp.level)} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
+    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin";return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.scrollTop=box.scrollHeight;
     box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);loadRoomMsgs(rid)});
+    box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
   }
   $("roomSend").onclick=async()=>{
     const c=$("roomInput").value.trim();if(!c||!curRoom)return;
@@ -993,7 +1030,7 @@ textarea{min-height:80px;resize:vertical}
   };
   $("roomInput").onkeydown=e=>{if(e.key==="Enter")$("roomSend").click()};
   $("roomEmoji").onclick=e=>emojiPicker(e.target,em=>{$("roomInput").value+=em});
-  $("roomCloseBtn").onclick=()=>{if(roomSub){db.removeChannel(roomSub);roomSub=null}curRoom=null;show("roomView",false);show("roomEmpty",true);document.querySelectorAll(".ritem").forEach(el=>el.classList.remove("active"));loadRooms()};
+  $("roomCloseBtn").onclick=()=>{if(roomSub){db.removeChannel(roomSub);roomSub=null}curRoom=null;history.pushState(null,"","#/rooms");show("roomView",false);show("roomEmpty",true);document.querySelectorAll(".ritem").forEach(el=>el.classList.remove("active"));loadRooms()};
   $("roomInfoBtn").onclick=async()=>{
     if(!curRoom)return;
     const [m,mo,b]=await Promise.all([
@@ -1010,8 +1047,8 @@ textarea{min-height:80px;resize:vertical}
   async function loadLeaderboard(){
     const tl=$("topLevels");tl.innerHTML='<div class="empty"><div class="spinner"></div></div>';
     const lr=await db.from("profiles").select("id,display_name,serial,level,xp").order("level",{ascending:false}).order("xp",{ascending:false}).limit(15);
-    tl.innerHTML=(lr.data||[]).map((p,i)=>`<div class="chip"><div style="font-weight:900;width:24px;text-align:center;color:${i===0?'var(--warn)':'var(--muted)'}">${i+1}</div><div class="avatar sm">${esc(p.display_name[0])}</div><div class="grow"><b>${esc(p.display_name)} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${p.xp} XP</div></div><button class="soft" data-view="${p.id}">عرض</button></div>`).join("")||'<div class="empty">لا توجد بيانات</div>';
-    tl.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile")});
+    tl.innerHTML=(lr.data||[]).map((p,i)=>`<div class="chip clickable" data-view="${p.id}"><div style="font-weight:900;width:24px;text-align:center;color:${i===0?'var(--warn)':'var(--muted)'}">${i+1}</div><div class="avatar sm">${esc(p.display_name[0])}</div><div class="grow"><b>${esc(p.display_name)} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${p.xp} XP</div></div><button class="soft">عرض</button></div>`).join("")||'<div class="empty">لا توجد بيانات</div>';
+    tl.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
 
     const ta=$("topActive");ta.innerHTML='<div class="empty"><div class="spinner"></div></div>';
     const pr=await db.from("posts").select("user_id").eq("is_deleted",false).limit(500);
@@ -1020,8 +1057,8 @@ textarea{min-height:80px;resize:vertical}
     if(!top.length){ta.innerHTML='<div class="empty">لا توجد بيانات</div>';return}
     const p=await db.from("profiles").select("id,display_name,serial,level").in("id",top);
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-    ta.innerHTML=top.map((id,i)=>{const pp=pm[id];if(!pp)return "";return `<div class="chip"><div style="font-weight:900;width:24px;text-align:center;color:var(--muted)">${i+1}</div><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny muted">${cnt[id]} منشور</div></div><button class="soft" data-view="${id}">عرض</button></div>`}).join("");
-    ta.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile")});
+    ta.innerHTML=top.map((id,i)=>{const pp=pm[id];if(!pp)return "";return `<div class="chip clickable" data-view="${id}"><div style="font-weight:900;width:24px;text-align:center;color:var(--muted)">${i+1}</div><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny muted">${cnt[id]} منشور</div></div><button class="soft">عرض</button></div>`}).join("");
+    ta.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
   }
 
   async function loadNotifs(){
@@ -1104,7 +1141,8 @@ textarea{min-height:80px;resize:vertical}
     const q=$("adminSearch").value.trim().toLowerCase();
     let list=m.data||[];
     if(q)list=list.filter(u=>(u.display_name||"").toLowerCase().includes(q)||String(u.serial).includes(q.replace("#","")));
-    $("membersList").innerHTML=list.map(u=>`<div class="chip"><div class="avatar sm">${esc((u.display_name||"ع")[0])}</div><div class="grow"><b>${esc(u.display_name)} ${rBadge(rm[u.id]||"member")} ${lBadge(u.level)} <span class="muted tiny">#${u.serial}</span></b>${u.is_banned?'<div class="tiny" style="color:var(--danger)">محظور</div>':""}</div>${role==="owner"?`<button class="soft" data-role="${u.id}" data-cur="${rm[u.id]||'member'}">الدور</button><button class="ghost" data-ban="${u.id}" data-b="${u.is_banned?'1':'0'}">${u.is_banned?"فك":"حظر"}</button>`:""}</div>`).join("")||'<div class="empty">لا يوجد أعضاء</div>';
+    $("membersList").innerHTML=list.map(u=>`<div class="chip clickable" data-view="${u.id}"><div class="avatar sm">${esc((u.display_name||"ع")[0])}</div><div class="grow"><b>${esc(u.display_name)} ${rBadge(rm[u.id]||"member")} ${lBadge(u.level)} <span class="muted tiny">#${u.serial}</span></b>${u.is_banned?'<div class="tiny" style="color:var(--danger)">محظور</div>':""}</div>${role==="owner"?`<button class="soft" data-role="${u.id}" data-cur="${rm[u.id]||'member'}">الدور</button><button class="ghost" data-ban="${u.id}" data-b="${u.is_banned?'1':'0'}">${u.is_banned?"فك":"حظر"}</button>`:""}</div>`).join("")||'<div class="empty">لا يوجد أعضاء</div>';
+    document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{
       const uid=b.dataset.role,cur=b.dataset.cur;
       openModal(`<h3>تغيير الدور</h3><p class="muted">الحالي: ${esc(cur)}</p><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><button data-pk="owner" class="soft">👑 مالك</button><button data-pk="admin" class="soft">🛡️ مشرف</button><button data-pk="moderator" class="soft">💬 مشرف غرفة</button><button data-pk="member" class="soft">👤 عضو</button><button class="outline" id="mc">إلغاء</button></div>`);
