@@ -25,12 +25,13 @@ textarea{resize:vertical;min-height:85px}
 .secondary{background:#e8eef5;color:#142d48}
 .muted{color:#8290a0;font-size:12px}
 .post{margin-top:15px}
-.hidden{display:none}
-.status{padding:10px;color:#345;font-size:13px}
+.hidden{display:none!important}
+.status{padding:10px;color:#345;font-size:13px;overflow-wrap:anywhere}
 footer{text-align:center;padding:25px;color:#8290a0;font-size:12px}
 .dark{background:#101c2b;color:white}
 .dark .card,.dark nav{background:#1d2c40;color:white}
 .dark nav button{color:white}
+button:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
 <body>
@@ -55,12 +56,12 @@ footer{text-align:center;padding:25px;color:#8290a0;font-size:12px}
 
 <div class="card" id="authBox">
 <h3>حسابك في لمتنا</h3>
-<input id="name" placeholder="اسمك" class="hidden">
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button class="action" onclick="signup()">إنشاء حساب جديد</button>
-<button class="action secondary" onclick="login()">تسجيل الدخول</button>
-<div id="authMessage" class="status"></div>
+<input id="name" placeholder="اكتب اسمك" autocomplete="name">
+<input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+<input id="password" type="password" placeholder="كلمة المرور" autocomplete="new-password">
+<button class="action" id="signupBtn" onclick="signup()">إنشاء حساب جديد</button>
+<button class="action secondary" id="loginBtn" onclick="login()">تسجيل الدخول</button>
+<div id="authMessage" class="status">أنشئ حسابك أو سجّل دخولك.</div>
 </div>
 
 <div class="card hidden" id="userBox">
@@ -94,37 +95,48 @@ document.getElementById(id).textContent=text;
 }
 
 async function signup(){
+const button=document.getElementById('signupBtn');
 const name=document.getElementById('name').value.trim();
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
 
 if(!name || !email || password.length<6){
-message('authMessage','اكتب اسمك وبريدك وكلمة مرور من 6 أحرف على الأقل.');
+message('authMessage','اكتب اسمك وبريدك وكلمة مرور لا تقل عن 6 أحرف.');
 return;
 }
 
-message('authMessage','جاري إنشاء الحساب...');
+button.disabled=true;
+message('authMessage','جاري إنشاء حسابك...');
 
+try{
 const {data,error}=await db.auth.signUp({
-email,password,
+email:email,
+password:password,
 options:{data:{display_name:name}}
 });
 
 if(error){
-message('authMessage',error.message);
+message('authMessage','تعذر إنشاء الحساب: '+error.message);
 return;
 }
 
 if(data.session){
+currentUser=data.user;
 await saveProfile(name);
 await refresh();
 message('authMessage','تم إنشاء حسابك بنجاح ❤️');
 }else{
-message('authMessage','تم إنشاء الحساب. افتح بريدك الإلكتروني وأكد الحساب، ثم سجّل الدخول.');
+message('authMessage','تم إرسال طلب إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.');
+}
+}catch(e){
+message('authMessage','حدث خطأ في الاتصال. حاول مرة أخرى.');
+}finally{
+button.disabled=false;
 }
 }
 
 async function login(){
+const button=document.getElementById('loginBtn');
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
 
@@ -133,31 +145,47 @@ message('authMessage','اكتب البريد الإلكتروني وكلمة ا�
 return;
 }
 
+button.disabled=true;
 message('authMessage','جاري تسجيل الدخول...');
 
+try{
 const {data,error}=await db.auth.signInWithPassword({email,password});
 
 if(error){
-message('authMessage',error.message);
+message('authMessage','تعذر تسجيل الدخول: '+error.message);
 return;
 }
 
+currentUser=data.user;
 await refresh();
 message('authMessage','تم تسجيل الدخول بنجاح ❤️');
+}catch(e){
+message('authMessage','حدث خطأ في الاتصال. حاول مرة أخرى.');
+}finally{
+button.disabled=false;
+}
 }
 
 async function saveProfile(name){
 if(!currentUser)return;
+
 const {error}=await db.from('profiles').upsert({
 id:currentUser.id,
 display_name:name
 });
-if(error)console.log(error.message);
+
+if(error)console.log('Profile error:',error.message);
 }
 
 async function logout(){
-await db.auth.signOut();
+const {error}=await db.auth.signOut();
+if(error){
+message('authMessage',error.message);
+return;
+}
+currentUser=null;
 await refresh();
+message('authMessage','تم تسجيل الخروج.');
 }
 
 async function refresh(){
@@ -185,7 +213,10 @@ return;
 const field=document.getElementById('postText');
 const content=field.value.trim();
 
-if(!content)return message('postMessage','اكتب منشورك الأول.');
+if(!content){
+message('postMessage','اكتب منشورك الأول.');
+return;
+}
 
 message('postMessage','جاري نشر المنشور...');
 
@@ -195,12 +226,12 @@ content:content
 });
 
 if(error){
-message('postMessage','حصل خطأ: '+error.message);
+message('postMessage','تعذر النشر: '+error.message);
 return;
 }
 
 field.value='';
-message('postMessage','تم نشر منشورك ❤️');
+message('postMessage','تم نشر منشورك بنجاح ❤️');
 await loadPosts();
 }
 
@@ -208,8 +239,7 @@ async function loadPosts(){
 const box=document.getElementById('posts');
 box.textContent='جاري تحميل المنشورات...';
 
-const {data,error}=await db
-.from('posts')
+const {data,error}=await db.from('posts')
 .select('id,user_id,content,created_at')
 .order('created_at',{ascending:false});
 
@@ -255,7 +285,8 @@ window.scrollTo({top:0,behavior:'smooth'});
 function showComposer(){
 const c=document.getElementById('composer');
 if(c.classList.contains('hidden')){
-alert('سجّل الدخول أولاً عشان تقدر تنشر.');
+message('authMessage','سجّل الدخول أولاً عشان تقدر تنشر.');
+document.getElementById('authBox').scrollIntoView({behavior:'smooth'});
 return;
 }
 c.scrollIntoView({behavior:'smooth'});
