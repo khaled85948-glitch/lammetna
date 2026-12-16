@@ -2,7 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="لمتنا">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>لمتنا | LAMMETNA</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -184,8 +192,37 @@ textarea{min-height:80px;resize:vertical}
 .panel,.composer,.post,.room-card,.room-page{transition:box-shadow .2s,border-color .2s}
 .panel:hover,.composer:hover,.post:hover{border-color:color-mix(in srgb,var(--brand) 24%,var(--line))}
 button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:2px}
+@media(max-width:860px){.topnav{padding-top:max(8px,env(safe-area-inset-top))}.mobnav{padding-bottom:max(4px,env(safe-area-inset-bottom))}body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.panel{padding:14px}.post{padding:13px}.topnav{gap:7px;padding:8px}.topnav .logo{font-size:19px}.media-preview{height:96px}}
 
+
+/* LAMMETNA APP FEEL / ICON SYSTEM */
+:root{--motion-fast:140ms;--motion:220ms;--ease:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:contain;touch-action:pan-y; -webkit-font-smoothing:antialiased}
+button,.sidebar .item,.convitem,.chip.clickable,.room-card{transition:background var(--motion-fast) var(--ease),color var(--motion-fast) var(--ease),transform var(--motion-fast) var(--ease),box-shadow var(--motion) var(--ease)}
+button:active,.sidebar .item:active,.mobnav button:active,.room-card:active{transform:scale(.975)}
+.sidebar .item{min-height:44px}
+.sidebar .item .nav-ico,.mobnav .nav-ico,.topnav .nav-ico{width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:currentColor}
+.nav-ico svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mobnav .nav-ico svg{width:22px;height:22px}
+.mobnav{padding:5px 4px calc(5px + env(safe-area-inset-bottom));min-height:64px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media(max-width:860px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}.topnav{padding-top:calc(8px + env(safe-area-inset-top))}}
+#app{min-height:100dvh}
+.layout{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.page{animation:pageIn .22s var(--ease)}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#installAppBtn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-radius:12px;padding:8px 11px;font-size:12px}
+#installAppBtn .nav-ico svg{width:17px;height:17px}
+.app-install-hint{position:fixed;z-index:120;bottom:calc(78px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:460px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 12px 36px rgba(0,0,0,.18);display:flex;align-items:center;gap:10px}
+.app-install-hint button{padding:8px 12px}
+@media(display-mode:standalone){.topnav{padding-top:calc(8px + env(safe-area-inset-top))}.mobnav{padding-bottom:calc(5px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.app-update-toast{position:fixed;z-index:1000;bottom:82px;left:12px;right:12px;max-width:460px;margin:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
+@media(min-width:861px){.app-update-toast{bottom:18px}}
 </style>
 </head>
 <body>
@@ -213,7 +250,9 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     <div class="logo">لمتنا</div>
     <input id="gsearch" class="search" placeholder="ابحث: اسم، #ID، #هاشتاج، أو كلمة...">
     <div class="grow"></div>
+    <button class="soft hidden" id="appUpdateBtn" title="تحديث لمتنا" style="white-space:nowrap;padding:7px 10px;font-size:12px">تحديث متاح</button>
     <button class="ghost bell" id="bellBtn" title="الإشعارات">🔔<span id="bellDot" class="dot hidden">0</span></button>
+    <button class="soft" id="installAppBtn" type="button" title="تثبيت لمتنا"><span class="nav-ico" data-icon="download"></span><span>تثبيت التطبيق</span></button>
     <button class="ghost" id="logoutBtn" title="خروج">🚪</button>
   </div>
 
@@ -564,7 +603,8 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt=d=>{const n=new Date(),t=new Date(d),df=(n-t)/1000;if(df<60)return"الآن";if(df<3600)return"منذ "+Math.floor(df/60)+" د";if(df<86400)return"منذ "+Math.floor(df/3600)+" س";if(df<604800)return"منذ "+Math.floor(df/86400)+" ي";return t.toLocaleDateString("ar-EG")};
   const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove("show"),2400)};
-  const setAv=(el,name)=>{if(el)el.textContent=(name||"ل").trim().slice(0,1)};
+  const avatarHTML=(name,url,cls="avatar sm")=>url?`<div class="${cls}"><img loading="lazy" decoding="async" src="${esc(url)}" alt="${esc(name||"صورة العضو")}"></div>`:`<div class="${cls}">${esc((name||"ل").trim().slice(0,1))}</div>`;
+  const setAv=(el,name,url=null)=>{if(!el)return;el.innerHTML=url?`<img loading="lazy" decoding="async" src="${esc(url)}" alt="${esc(name||"صورة العضو")}">`:esc((name||"ل").trim().slice(0,1))};
   const rBadge=r=>r==="owner"?'<span class="badge owner">مالك</span>':r==="admin"?'<span class="badge admin">مشرف</span>':r==="moderator"?'<span class="badge mod">مشرف روم</span>':"";
   const lBadge=l=>`<span class="badge level">Lv.${l||1}</span>`;
   const xpReq=l=>Math.ceil(Math.pow(l-1,2)*50);
@@ -680,7 +720,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       if(!pr.data){await db.from("privacy_settings").insert({user_id:me.id});priv={allow_friend_requests:"everyone",allow_messages:"everyone"}}
       else priv=pr.data;
       const n=prof.display_name||me.email;
-      setAv($("composerAv"),n);
+      setAv($("composerAv"),n,prof.avatar_url);
       $("sCountry").innerHTML='<option value="">اختر</option>'+COUNTRIES.map(c=>`<option value="${c[0]}">${c[1]} ${c[2]}</option>`).join("");
       setTheme(localStorage.getItem("theme")||"light");
       show("auth",false);show("app",true);
@@ -828,7 +868,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     if(r.error){box.innerHTML='<div class="panel empty"><h3>خطأ</h3><p>'+esc(r.error.message)+'</p></div>';return}
     if(!r.data.length){box.innerHTML='<div class="panel empty"><div class="ic">📝</div><h3>مفيش منشورات لسه</h3><p>ابدأ أول منشور!</p></div>';return}
     const ids=[...new Set(r.data.map(x=>x.user_id))];
-    const pr=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
+    const pr=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",ids);
     const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
     const rl=await db.from("user_roles").select("user_id,role").in("user_id",ids);
     const rm={};(rl.data||[]).forEach(x=>rm[x.user_id]=x.role);
@@ -844,7 +884,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       const card=document.createElement("article");card.className="post";
       card.innerHTML=`
         <div class="posthead">
-          <div class="avatar sm clickable" data-prof="${p.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>
+          <div class="avatar sm clickable" data-avatar-user="${p.user_id}" data-prof="${p.user_id}" style="cursor:pointer">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div>
           <div class="grow">
             <div class="postname clickable" data-prof="${p.user_id}" style="cursor:pointer">${esc(pp.display_name)} ${rBadge(rn)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div>
             <div class="postmeta">${fmt(p.created_at)}${p.is_pinned?' · 📌':''}${p.is_shared?' · 🔄 مشاركة':''}</div>
@@ -902,7 +942,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     box.innerHTML='<div id="cl-'+pid+'"><div class="spinner"></div></div><div class="row" style="margin-top:8px"><input id="ci-'+pid+'" placeholder="تعليق..." style="flex:1;margin:0"><button class="soft" id="cs-'+pid+'">إرسال</button></div>';
     const r=await db.from("comments").select("id,user_id,parent_id,content,created_at").eq("post_id",pid).eq("is_deleted",false).order("created_at");
     const ids=[...new Set((r.data||[]).map(x=>x.user_id))];
-    const pr=ids.length?await db.from("profiles").select("id,display_name").in("id",ids):{data:[]};
+    const pr=ids.length?await db.from("profiles").select("id,display_name,avatar_url").in("id",ids):{data:[]};
     const names={};(pr.data||[]).forEach(x=>names[x.id]=x.display_name);
     $("cl-"+pid).innerHTML=(r.data||[]).map(c=>`<div class="citem ${c.parent_id?'reply':''}"><div class="avatar sm">${esc((names[c.user_id]||"ع")[0])}</div><div class="grow"><b>${esc(names[c.user_id]||"عضو")}</b><div>${esc(c.content)}</div></div></div>`).join("")||'<p class="tiny muted">لا توجد تعليقات.</p>';
     $("cs-"+pid).onclick=async()=>{
@@ -930,14 +970,14 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       const r=await db.from("posts").select("id,user_id,content,image_url,created_at").contains("hashtags",[tag]).eq("is_deleted",false).order("created_at",{ascending:false}).limit(30);
       if(r.data.length){
         const uids=[...new Set(r.data.map(x=>x.user_id))];
-        const pr=await db.from("profiles").select("id,display_name,serial,level").in("id",uids);
+        const pr=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",uids);
         const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
         html+=`<h3 style="margin-bottom:10px">#${esc(tag)}</h3>`;
-        html+=r.data.map(p=>{const pp=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><div class="postname">${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
+        html+=r.data.map(p=>{const pp=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow"><div class="postname">${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
       } else html='<div class="empty"><div class="ic">🔍</div><h3>لا نتائج لهذا الهاشتاج</h3></div>';
       box.innerHTML=html;return;
     }
-    let r=db.from("profiles").select("id,display_name,serial,bio,level,country").limit(30);
+    let r=db.from("profiles").select("id,display_name,serial,bio,level,country,avatar_url").limit(30);
     if(isId) r=r.eq("serial",parseInt(q.replace("#","")));
     else r=r.ilike("display_name","%"+q+"%");
     const res=await r;
@@ -946,15 +986,15 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       const rl=await db.from("user_roles").select("user_id,role").in("user_id",ids);
       const rmap={};(rl.data||[]).forEach(x=>rmap[x.user_id]=x.role);
       html+='<h3 style="margin-bottom:10px">👥 أعضاء</h3>';
-      html+=res.data.map(p=>{const c=cByCode(p.country);return `<div class="chip clickable" data-view="${p.id}"><div class="avatar sm">${esc(p.display_name[0])}</div><div class="grow"><b>${esc(p.display_name)} ${rBadge(rmap[p.id]||"member")} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${c?c[1]+" "+c[2]:""}</div></div><button class="soft">عرض</button></div>`}).join("");
+      html+=res.data.map(p=>{const c=cByCode(p.country);return `<div class="chip clickable" data-view="${p.id}"><div class="avatar sm">${p.avatar_url?`<img loading="lazy" decoding="async" src="${esc(p.avatar_url)}" alt="${esc(p.display_name)}">`:esc(p.display_name[0])}</div><div class="grow"><b>${esc(p.display_name)} ${rBadge(rmap[p.id]||"member")} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${c?c[1]+" "+c[2]:""}</div></div><button class="soft">عرض</button></div>`}).join("");
     }
     const pr=await db.from("posts").select("id,user_id,content,image_url,created_at").ilike("content","%"+q+"%").eq("is_deleted",false).order("created_at",{ascending:false}).limit(15);
     if(pr.data.length){
       const uids=[...new Set(pr.data.map(x=>x.user_id))];
-      const pp=await db.from("profiles").select("id,display_name,serial,level").in("id",uids);
+      const pp=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",uids);
       const pm={};(pp.data||[]).forEach(x=>pm[x.id]=x);
       html+='<h3 style="margin:16px 0 10px">📝 منشورات</h3>';
-      html+=pr.data.map(p=>{const p2=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${esc(p2.display_name[0])}</div><div class="grow"><div class="postname">${esc(p2.display_name)} <span class="muted tiny">#${p2.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
+      html+=pr.data.map(p=>{const p2=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${p2.avatar_url?`<img loading="lazy" decoding="async" src="${esc(p2.avatar_url)}" alt="${esc(p2.display_name)}">`:esc(p2.display_name[0])}</div><div class="grow"><div class="postname">${esc(p2.display_name)} <span class="muted tiny">#${p2.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
     }
     if(!html) html='<div class="empty"><div class="ic">🔍</div><h3>لا نتائج</h3></div>';
     box.innerHTML=html;
@@ -970,7 +1010,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     if(!p){$("profileContent").innerHTML='<div class="empty"><h3>لا يوجد مستخدم</h3></div>';return}
     const name=p.display_name||"عضو";
     const rl=uid===me.id?role:((await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member");
-    setAv($("profileAv"),name);
+    setAv($("profileAv"),name,p.avatar_url);
     if(p.avatar_url)$("profileAv").innerHTML=`<img src="${esc(p.avatar_url)}" alt="${esc(name)}">`;
     const profileCover=document.querySelector("#p-profile .pcover");
     if(profileCover)profileCover.style.backgroundImage=p.cover_url?`url("${String(p.cover_url).replace(/["\\]/g,"")}")`:"";
@@ -1034,11 +1074,11 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const r=await db.from("posts").select("id,user_id,content,image_url,created_at").in("id",ids).eq("is_deleted",false);
     if(!r.data.length){box.innerHTML='<div class="empty"><h3>المنشورات المحفوظة محذوفة</h3></div>';return}
     const uids=[...new Set(r.data.map(x=>x.user_id))];
-    const pr=await db.from("profiles").select("id,display_name,serial,level").in("id",uids);
+    const pr=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",uids);
     const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
     box.innerHTML=r.data.map(p=>{
       const pp=pm[p.user_id]||{display_name:"عضو",serial:0,level:1};
-      return `<div class="post"><div class="posthead"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><div class="postname">${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div><button class="ghost" data-unsave="${p.id}">✕</button></div><div class="postbody">${renderText(p.content)}</div>${p.image_url?`<img class="postimg" src="${esc(p.image_url)}">`:""}</div>`;
+      return `<div class="post"><div class="posthead"><div class="avatar sm">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow"><div class="postname">${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div><button class="ghost" data-unsave="${p.id}">✕</button></div><div class="postbody">${renderText(p.content)}</div>${p.image_url?`<img class="postimg" src="${esc(p.image_url)}">`:""}</div>`;
     }).join("");
     box.querySelectorAll("[data-unsave]").forEach(b=>b.onclick=async()=>{
       await db.from("saved_posts").delete().eq("user_id",me.id).eq("post_id",b.dataset.unsave);
@@ -1058,12 +1098,12 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       const r=await db.from("friendships").select("*").eq("status","accepted").or(`requester.eq.${me.id},addressee.eq.${me.id}`);
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">👥</div><h3>لا يوجد أصدقاء</h3></div>';return}
       const ids=r.data.map(f=>f.requester===me.id?f.addressee:f.requester);
-      const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
+      const p=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
       box.innerHTML=r.data.map(f=>{
         const o=f.requester===me.id?f.addressee:f.requester;
         const pp=pm[o]||{display_name:"عضو",serial:0,level:1};
-        return `<div class="chip"><div class="avatar sm clickable" data-view="${o}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${o}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
+        return `<div class="chip"><div class="avatar sm clickable" data-avatar-user="${o}" data-view="${o}" style="cursor:pointer">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${o}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
       }).join("");
       box.querySelectorAll("[data-msg]").forEach(b=>b.onclick=()=>openConvWith(b.dataset.msg));
       box.querySelectorAll("[data-uf]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف الصديق؟"))return;await db.from("friendships").delete().eq("id",b.dataset.uf);loadFriends()});
@@ -1072,9 +1112,9 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       const r=await db.from("friendships").select("*").eq("addressee",me.id).eq("status","pending");
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">📨</div><h3>لا توجد طلبات</h3></div>';return}
       const ids=r.data.map(f=>f.requester);
-      const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
+      const p=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-      box.innerHTML=r.data.map(f=>{const pp=pm[f.requester]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-view="${f.requester}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f.requester}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-acc="${f.id}">قبول</button><button class="ghost" data-rej="${f.id}">رفض</button></div>`}).join("");
+      box.innerHTML=r.data.map(f=>{const pp=pm[f.requester]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-avatar-user="${f.requester}" data-view="${f.requester}" style="cursor:pointer">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f.requester}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-acc="${f.id}">قبول</button><button class="ghost" data-rej="${f.id}">رفض</button></div>`}).join("");
       box.querySelectorAll("[data-acc]").forEach(b=>b.onclick=async()=>{await db.from("friendships").update({status:"accepted"}).eq("id",b.dataset.acc);toast("تم القبول");loadFriends();loadCounts()});
       box.querySelectorAll("[data-rej]").forEach(b=>b.onclick=async()=>{await db.from("friendships").delete().eq("id",b.dataset.rej);loadFriends();loadCounts()});
       box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
@@ -1082,9 +1122,9 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       const r=await db.from("friendships").select("*").eq("requester",me.id).eq("status","pending");
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">📤</div><h3>لا توجد طلبات مرسلة</h3></div>';return}
       const ids=r.data.map(f=>f.addressee);
-      const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
+      const p=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-      box.innerHTML=r.data.map(f=>{const pp=pm[f.addressee]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-view="${f.addressee}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f.addressee}" style="cursor:pointer"><b>${esc(pp.display_name)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="ghost" data-can="${f.id}">إلغاء</button></div>`}).join("");
+      box.innerHTML=r.data.map(f=>{const pp=pm[f.addressee]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-avatar-user="${f.addressee}" data-view="${f.addressee}" style="cursor:pointer">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f.addressee}" style="cursor:pointer"><b>${esc(pp.display_name)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="ghost" data-can="${f.id}">إلغاء</button></div>`}).join("");
       box.querySelectorAll("[data-can]").forEach(b=>b.onclick=async()=>{await db.from("friendships").delete().eq("id",b.dataset.can);loadFriends()});
       box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     }else if(ftab==="following"||ftab==="followers"){
@@ -1092,9 +1132,9 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
       const r=await db.from("follows").select("*").eq(key,me.id);
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">👁️</div><h3>لا يوجد</h3></div>';return}
       const ids=r.data.map(f=>f[key2]);
-      const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
+      const p=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-      box.innerHTML=r.data.map(f=>{const pp=pm[f[key2]]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-view="${f[key2]}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f[key2]}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-view="${f[key2]}">عرض</button></div>`}).join("");
+      box.innerHTML=r.data.map(f=>{const pp=pm[f[key2]]||{display_name:"عضو",serial:0,level:1};return `<div class="chip"><div class="avatar sm clickable" data-avatar-user="${f[key2]}" data-view="${f[key2]}" style="cursor:pointer">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${f[key2]}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b></div><button class="soft" data-view="${f[key2]}">عرض</button></div>`}).join("");
       box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
     }
   }
@@ -1111,9 +1151,9 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const r=await db.from("private_conversations").select("*").or(`user1.eq.${me.id},user2.eq.${me.id}`).order("created_at",{ascending:false});
     if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">✉️</div><h3>لا توجد محادثات</h3></div>';return}
     const ids=r.data.map(c=>c.user1===me.id?c.user2:c.user1);
-    const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
+    const p=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",ids);
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-    box.innerHTML=r.data.map(c=>{const o=c.user1===me.id?c.user2:c.user1;const pp=pm[o]||{display_name:"عضو",level:1};return `<div class="convitem" data-cv="${c.id}" data-oth="${o}"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)}</b> <span class="muted tiny">${lBadge(pp.level)}</span></div></div>`}).join("");
+    box.innerHTML=r.data.map(c=>{const o=c.user1===me.id?c.user2:c.user1;const pp=pm[o]||{display_name:"عضو",level:1};return `<div class="convitem" data-cv="${c.id}" data-oth="${o}"><div class="avatar sm">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)}</b> <span class="muted tiny">${lBadge(pp.level)}</span></div></div>`}).join("");
     box.querySelectorAll("[data-cv]").forEach(el=>el.onclick=()=>openConv(el.dataset.cv,el.dataset.oth));
   }
   async function openConvWith(oth){
@@ -1129,12 +1169,12 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     curConv=cid;
     history.pushState(null,"","#/chat/"+cid);
     if(!oth){const c=await db.from("private_conversations").select("*").eq("id",cid).maybeSingle();oth=c.data.user1===me.id?c.data.user2:c.data.user1}
-    const p=await db.from("profiles").select("display_name,serial,level").eq("id",oth).maybeSingle();
+    const p=await db.from("profiles").select("display_name,serial,level,avatar_url").eq("id",oth).maybeSingle();
     const pp=p.data||{display_name:"عضو"};
     $("pHeadName").innerHTML=`<span class="clickable" data-prof="${oth}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)}`;
     $("pHeadName").querySelector("[data-prof]").onclick=()=>{pTarget=oth;nav("profile",oth)};
     $("pHeadStatus").textContent="محادثة خاصة";
-    setAv($("pHeadAv"),pp.display_name);
+    setAv($("pHeadAv"),pp.display_name,pp.avatar_url);
     show("pEmpty",false);show("pchatWrap",true);
     await db.from("private_messages").update({read_at:new Date().toISOString()}).eq("conversation_id",cid).neq("sender_id",me.id).is("read_at",null);
     loadPM(cid);
@@ -1144,7 +1184,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const box=$("pChat");
     const r=await db.from("private_messages").select("*").eq("conversation_id",cid).eq("is_deleted",false).order("created_at").limit(200);
     const ids=[...new Set(r.data.map(x=>x.sender_id))];
-    const p=ids.length?await db.from("profiles").select("id,display_name").in("id",ids):{data:[]};
+    const p=ids.length?await db.from("profiles").select("id,display_name,avatar_url").in("id",ids):{data:[]};
     const names={};(p.data||[]).forEach(x=>names[x.id]=x.display_name);
     box.innerHTML=r.data.map(m=>{const my=m.sender_id===me.id;return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm">${esc((names[m.sender_id]||"ع")[0])}</div>`:""}<div><div class="meta">${esc(names[m.sender_id]||"عضو")} · ${fmt(m.created_at)} ${my?(m.read_at?"✓✓":"✓"):""}</div><div class="bub">${esc(m.content)}</div></div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.scrollTop=box.scrollHeight;
@@ -1282,15 +1322,15 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const mem=await db.from("room_members").select("user_id").eq("room_id",rid);
     const ids=[...new Set([...(mods.data||[]).map(x=>x.user_id),...(mem.data||[]).map(x=>x.user_id)])];
     if(!ids.length){$("roomSideMods").innerHTML='<div class="tiny muted">لا يوجد</div>';$("roomSideMembers").innerHTML='<div class="tiny muted">لا يوجد</div>';return}
-    const p=await db.from("profiles").select("id,display_name,serial,level").in("id",ids);
+    const p=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",ids);
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
     $("roomSideMods").innerHTML=(mods.data||[]).map(x=>{
       const pp=pm[x.user_id]||{display_name:"عضو"};
-      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm">${esc(pp.display_name[0])}</div><span>${esc(pp.display_name)}</span> <span class="tag mod">مشرف</span></div>`;
+      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><span>${esc(pp.display_name)}</span> <span class="tag mod">مشرف</span></div>`;
     }).join("")||'<div class="tiny muted">لا يوجد</div>';
     $("roomSideMembers").innerHTML=(mem.data||[]).filter(x=>!(mods.data||[]).some(m=>m.user_id===x.user_id)).slice(0,50).map(x=>{
       const pp=pm[x.user_id]||{display_name:"عضو"};
-      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm">${esc(pp.display_name[0])}</div><span>${esc(pp.display_name)}</span></div>`;
+      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><span>${esc(pp.display_name)}</span></div>`;
     }).join("")||'<div class="tiny muted">لا يوجد</div>';
     document.querySelectorAll("#roomSideMods [data-prof], #roomSideMembers [data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
   }
@@ -1341,7 +1381,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const bans=await db.from("room_bans").select("*").eq("room_id",curRoom);
     const mem=await db.from("room_members").select("user_id").eq("room_id",curRoom);
     const mids=[...new Set([...(mods.data||[]).map(x=>x.user_id),...(bans.data||[]).map(x=>x.user_id),...mem.data.map(x=>x.user_id)])];
-    const pr=mids.length?await db.from("profiles").select("id,display_name,serial").in("id",mids):{data:[]};
+    const pr=mids.length?await db.from("profiles").select("id,display_name,serial,avatar_url").in("id",mids):{data:[]};
     const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
     let html="";
     html+=`<div class="panel"><h3>إعدادات الروم</h3>
@@ -1393,7 +1433,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     });
     if($("rmModAdd"))$("rmModAdd").onclick=async()=>{
       const q=$("rmModSearch").value.trim();if(!q)return;
-      const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
+      const r=await db.from("profiles").select("id,display_name,avatar_url").ilike("display_name","%"+q+"%").limit(10);
       $("rmModResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="soft">تعيين</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
       $("rmModResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
         const assigned=await db.from("room_moderators").upsert({room_id:curRoom,user_id:b.dataset.pick});
@@ -1403,7 +1443,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     };
     if($("rmBanAdd"))$("rmBanAdd").onclick=async()=>{
       const q=$("rmBanSearch").value.trim();if(!q)return;
-      const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
+      const r=await db.from("profiles").select("id,display_name,avatar_url").ilike("display_name","%"+q+"%").limit(10);
       $("rmBanResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="danger">حظر</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
       $("rmBanResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
         const dur=parseInt($("rmBanDuration").value);
@@ -1415,7 +1455,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     };
     if($("rmTransferBtn"))$("rmTransferBtn").onclick=async()=>{
       const q=$("rmTransferSearch").value.trim();if(!q)return;
-      const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
+      const r=await db.from("profiles").select("id,display_name,avatar_url").ilike("display_name","%"+q+"%").limit(10);
       $("rmTransferResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="soft">نقل</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
       $("rmTransferResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
         if(!confirm("نقل ملكية الروم لهذا العضو؟"))return;
@@ -1430,8 +1470,8 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
   // ============ LEADERBOARD ============
   async function loadLeaderboard(){
     const tl=$("topLevels");tl.innerHTML='<div class="empty"><div class="spinner"></div></div>';
-    const lr=await db.from("profiles").select("id,display_name,serial,level,xp").order("level",{ascending:false}).order("xp",{ascending:false}).limit(15);
-    tl.innerHTML=(lr.data||[]).map((p,i)=>`<div class="chip clickable" data-view="${p.id}"><div style="font-weight:900;width:24px;text-align:center;color:${i===0?'var(--warn)':'var(--muted)'}">${i+1}</div><div class="avatar sm">${esc(p.display_name[0])}</div><div class="grow"><b>${esc(p.display_name)} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${p.xp} XP</div></div><button class="soft">عرض</button></div>`).join("")||'<div class="empty">لا توجد بيانات</div>';
+    const lr=await db.from("profiles").select("id,display_name,serial,level,xp,avatar_url").order("level",{ascending:false}).order("xp",{ascending:false}).limit(15);
+    tl.innerHTML=(lr.data||[]).map((p,i)=>`<div class="chip clickable" data-view="${p.id}"><div style="font-weight:900;width:24px;text-align:center;color:${i===0?'var(--warn)':'var(--muted)'}">${i+1}</div><div class="avatar sm">${p.avatar_url?`<img loading="lazy" decoding="async" src="${esc(p.avatar_url)}" alt="${esc(p.display_name)}">`:esc(p.display_name[0])}</div><div class="grow"><b>${esc(p.display_name)} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${p.xp} XP</div></div><button class="soft">عرض</button></div>`).join("")||'<div class="empty">لا توجد بيانات</div>';
     tl.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
 
     const ta=$("topActive");ta.innerHTML='<div class="empty"><div class="spinner"></div></div>';
@@ -1439,9 +1479,9 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const cnt={};(pr.data||[]).forEach(p=>cnt[p.user_id]=(cnt[p.user_id]||0)+1);
     const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
     if(!top.length){ta.innerHTML='<div class="empty">لا توجد بيانات</div>';return}
-    const p=await db.from("profiles").select("id,display_name,serial,level").in("id",top);
+    const p=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",top);
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-    ta.innerHTML=top.map((id,i)=>{const pp=pm[id];if(!pp)return "";return `<div class="chip clickable" data-view="${id}"><div style="font-weight:900;width:24px;text-align:center;color:var(--muted)">${i+1}</div><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny muted">${cnt[id]} منشور</div></div><button class="soft">عرض</button></div>`}).join("");
+    ta.innerHTML=top.map((id,i)=>{const pp=pm[id];if(!pp)return "";return `<div class="chip clickable" data-view="${id}"><div style="font-weight:900;width:24px;text-align:center;color:var(--muted)">${i+1}</div><div class="avatar sm">${pp.avatar_url?`<img loading="lazy" decoding="async" src="${esc(pp.avatar_url)}" alt="${esc(pp.display_name)}">`:esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny muted">${cnt[id]} منشور</div></div><button class="soft">عرض</button></div>`}).join("");
     ta.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
   }
 
@@ -1487,7 +1527,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const dn=$("sName").value.trim();if(!dn)return $("saveMsg").textContent="اكتب الاسم";
     const r=await db.from("profiles").update({display_name:dn,bio:$("sBio").value.trim(),country:$("sCountry").value,marital_status:$("sMarital").value,birth_date:$("sBirth").value||null}).eq("id",me.id).select().single();
     if(r.error)return $("saveMsg").textContent="خطأ: "+r.error.message;
-    prof=r.data;$("saveMsg").textContent="تم الحفظ ✅";setAv($("composerAv"),dn);
+    prof=r.data;$("saveMsg").textContent="تم الحفظ ✅";setAv($("composerAv"),dn,prof.avatar_url);
     setTimeout(()=>$("saveMsg").textContent="",2000);
   };
 
@@ -1501,14 +1541,14 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const path=`profiles/${me.id}/${kind}-${Date.now()}.${ext}`;
     const up=await db.storage.from("media").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
     if(up.error){out.textContent="فشل الرفع: "+up.error.message;return}
-    const url=db.storage.from("media").getPublicUrl(path).data.publicUrl;
+    const rawUrl=db.storage.from("media").getPublicUrl(path).data.publicUrl;const url=rawUrl+(rawUrl.includes("?")?"&":"?")+"v="+Date.now();
     const patch=kind==="avatar"?{avatar_url:url}:{cover_url:url};
     const saved=await db.from("profiles").update(patch).eq("id",me.id).select().single();
     if(saved.error){out.textContent="تم رفع الملف لكن تعذر حفظ الرابط: "+saved.error.message;return}
     prof=saved.data;
     out.textContent="تم تحديث الصورة بنجاح ✅";
     if(kind==="cover"){const cp=$("settingsCoverPreview");if(cp)cp.style.backgroundImage=`url("${url}")`}
-    if(kind==="avatar"){const els=["composerAv","profileAv"];els.forEach(id=>{const el=$(id);if(el)el.innerHTML=`<img src="${esc(url)}" alt="الصورة الشخصية">`})}
+    if(kind==="avatar"){["composerAv","profileAv"].forEach(id=>{const el=$(id);if(el)setAv(el,prof.display_name,url)});document.querySelectorAll(`[data-avatar-user="${me.id}"]`).forEach(el=>{el.innerHTML=`<img loading="lazy" decoding="async" src="${esc(url)}" alt="الصورة الشخصية">`})}
     toast("تم تحديث الصورة");
   }
   $("avatarUpload").onchange=e=>uploadProfileImage(e.target.files?.[0],"avatar");
@@ -1547,7 +1587,7 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     $("aMem").textContent=mc.count||0;$("aPost").textContent=pc.count||0;$("aRoom").textContent=rc.count||0;$("aRep").textContent=rpc.count||0;
     const bn=await db.from("site_banner").select("*").eq("id",1).maybeSingle();
     if(bn.data)$("bannerMsg").value=bn.data.message||"";
-    const m=await db.from("profiles").select("id,display_name,serial,level,is_banned").order("serial").limit(200);
+    const m=await db.from("profiles").select("id,display_name,serial,level,is_banned,avatar_url").order("serial").limit(200);
     const rls=await db.from("user_roles").select("user_id,role");
     const rm={};(rls.data||[]).forEach(r=>rm[r.user_id]=r.role);
     const q=$("adminSearch").value.trim().toLowerCase();
@@ -1596,6 +1636,34 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
     const {data:{session}}=await db.auth.getSession();
     if(session?.user){me=session.user;await enter()}
   })();
+})();
+</script>
+<script>
+(()=>{
+ const paths={home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>',rooms:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',messages:'<path d="M21 15a4 4 0 0 1-4 4H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>',friends:'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',discover:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',saved:'<path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4z"/>',leaderboard:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/>',notifications:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.9z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.8 1.4-1.8 3M12 17h.01"/>',admin:'<path d="m12 3 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'};
+ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[k]||paths.home}</svg>`;
+ document.querySelectorAll('.sidebar .item[data-nav]').forEach(el=>{const k=el.dataset.nav;const first=el.firstChild;if(first&&first.nodeType===3)first.textContent='';const ico=document.createElement('span');ico.className='nav-ico';ico.innerHTML=svg(k);el.insertBefore(ico,el.firstChild)});
+ document.querySelectorAll('.mobnav button[data-nav]').forEach(el=>{const k=el.dataset.nav;const old=el.querySelector('.ic');if(old){old.className='nav-ico';old.innerHTML=svg(k)}});
+ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
+ let deferredPrompt=null;const btn=document.getElementById('installAppBtn');
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const refresh=()=>{if(btn){btn.querySelector('span:last-child').textContent=standalone()?'التطبيق مثبت':'تثبيت التطبيق';btn.style.display=standalone()?'none':''}};
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;refresh()});
+ btn?.addEventListener('click',async()=>{if(standalone()){return}if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;refresh();return}const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);const msg=isIOS?'على iPhone: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».':'من قائمة Chrome ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';const box=document.createElement('div');box.className='app-install-hint';box.innerHTML=`<div style="flex:1;font-weight:700">${msg}</div><button type="button">حسنًا</button>`;box.querySelector('button').onclick=()=>box.remove();document.body.appendChild(box);setTimeout(()=>box.remove(),9000)});
+ window.addEventListener('appinstalled',()=>{deferredPrompt=null;refresh()});refresh();
+ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+   window.addEventListener('load',async()=>{
+     try{
+       const reg=await navigator.serviceWorker.register('./sw.js');
+       const updateBtn=document.getElementById('appUpdateBtn');
+       const showUpdate=()=>{if(updateBtn){updateBtn.classList.remove('hidden');updateBtn.onclick=()=>{const w=reg.waiting;if(w)w.postMessage({type:'SKIP_WAITING'});else reg.update().then(()=>{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})})}}};
+       if(reg.waiting)showUpdate();
+       reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate()})});
+       setInterval(()=>reg.update().catch(()=>{}),60*60*1000);
+       let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+     }catch(err){console.warn('PWA worker:',err)}
+   });
+ }
 })();
 </script>
 </body>
