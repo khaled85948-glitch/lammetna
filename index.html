@@ -219,6 +219,20 @@ button:active{transform:scale(.98)}
 .voice-note-card .voice-note-hint{font-size:11px;color:var(--muted);margin-top:5px}
 .voice-note-card[open] summary{padding-bottom:8px;border-bottom:1px solid var(--line)}
 
+
+/* LAMMETNA V16 — smoother app navigation and interaction polish */
+.page{transform:translateZ(0);will-change:opacity,transform}
+.page.page-leaving{animation:lamPageOut .14s ease both;pointer-events:none}
+.page.page-entering{animation:lamPageIn .26s cubic-bezier(.2,.75,.25,1) both}
+@keyframes lamPageIn{from{opacity:0;transform:translateY(9px) scale(.995);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes lamPageOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-4px)}}
+.sidebar .item,.mobnav button,.more-link,.chip,.panel,.post,.composer,.room-card{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .2s ease,transform .2s ease}
+.sidebar .item:active,.more-link:active{transform:scale(.985)}
+button{transition:transform .16s ease,filter .16s ease,box-shadow .18s ease}
+button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(108,92,231,.13)}
+.panel,.post,.composer{animation:lamSoftIn .28s ease both}
+@keyframes lamSoftIn{from{opacity:.75;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -783,6 +797,7 @@ button:active{transform:scale(.98)}
     $("homeProg").style.width=pct+"%";
   }
 
+  let navTransitionTimer=null;
   function nav(page,id=null,anim=true){
     const cur=document.querySelector(".page:not(.hidden)");
     const tgt=$("p-"+page);if(!tgt)return;
@@ -794,10 +809,11 @@ button:active{transform:scale(.98)}
     else if(page!=="profile") pTarget=null;
     if(page==="profile"&&!id) pTarget=null;
     const sw=()=>{
-      document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+      document.querySelectorAll(".page").forEach(x=>{x.classList.add("hidden");x.classList.remove("page-leaving","page-entering")});
       tgt.classList.remove("hidden");
       document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===page));
-      window.scrollTo({top:0,behavior:"smooth"});
+      if(anim){tgt.classList.add("page-entering");setTimeout(()=>tgt.classList.remove("page-entering"),320)}
+      window.scrollTo({top:0,behavior:anim?"smooth":"auto"});
       if(page==="home")loadFeed();
       if(page==="rooms")loadRooms();
       if(page==="messages")loadConvs();
@@ -809,7 +825,8 @@ button:active{transform:scale(.98)}
       if(page==="admin")loadAdmin();
       if(page==="settings")loadSettings();
     };
-    if(cur&&anim){cur.style.opacity="0";setTimeout(()=>{cur.style.opacity="";sw()},120)}else sw();
+    if(navTransitionTimer)clearTimeout(navTransitionTimer);
+    if(cur&&cur!==tgt&&anim){cur.classList.remove("page-entering");cur.classList.add("page-leaving");navTransitionTimer=setTimeout(sw,140)}else sw();
   }
 
   function restoreFromHash(){
@@ -1074,7 +1091,15 @@ button:active{transform:scale(.98)}
       const fo=await db.from("follows").select("*").eq("follower",me.id).eq("following",uid).maybeSingle();
       const bl=await db.from("user_blocks").select("*").eq("blocker",me.id).eq("blocked",uid).maybeSingle();
       let html="";
-      if(bl.data){html += `<button class="outline" id="unblockBtn">🔓 فك الحظر</button>`}
+      const protectedTarget=(rl==="owner"||rl==="admin");
+      if(protectedTarget){
+        html += `<div class="notice ok" style="width:100%;margin:6px 0">🛡️ حساب إداري محمي — لا يمكن حظره حظرًا شخصيًا.</div>`;
+        if(!f) html += `<button class="soft" id="addFrBtn">➕ إضافة صديق</button>`;
+        else if(f.status==="pending"&&f.requester===me.id) html += `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
+        else if(f.status==="pending"&&f.addressee===me.id) html += `<button class="soft" id="accFrBtn">✅ قبول الصداقة</button>`;
+        else if(f.status==="accepted") html += `<button class="soft" id="msgFrBtn">💬 مراسلة</button>`;
+        html += ` <button class="outline" id="followBtn">${fo.data?"إلغاء المتابعة":"متابعة"}</button>`;
+      }else if(bl.data){html += `<button class="outline" id="unblockBtn">🔓 فك الحظر</button>`}
       else {
         if(!f) html += `<button class="soft" id="addFrBtn">➕ إضافة صديق</button>`;
         else if(f.status==="pending"&&f.requester===me.id) html += `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
@@ -1093,7 +1118,7 @@ button:active{transform:scale(.98)}
       if($("accFrBtn"))$("accFrBtn").onclick=async()=>{await db.from("friendships").update({status:"accepted"}).eq("id",f.id);notify(uid,"friend_accept",{});renderProfile()};
       if($("msgFrBtn"))$("msgFrBtn").onclick=()=>openConvWith(uid);
       if($("followBtn"))$("followBtn").onclick=async()=>{if(fo.data)await db.from("follows").delete().eq("follower",me.id).eq("following",uid);else await db.from("follows").insert({follower:me.id,following:uid});renderProfile()};
-      if($("blockBtn"))$("blockBtn").onclick=async()=>{if(!confirm("حظر هذا المستخدم؟")) return;const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});if(r.error) return toast("خطأ: "+r.error.message);toast("تم الحظر 🚫"); renderProfile()};
+      if($("blockBtn"))$("blockBtn").onclick=async()=>{const targetRole=(await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member";if(targetRole==="owner"||targetRole==="admin")return toast("هذا الحساب الإداري محمي من الحظر الشخصي 🛡️");if(!confirm("حظر هذا المستخدم؟")) return;const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});if(r.error) return toast("خطأ: "+r.error.message);toast("تم الحظر 🚫"); renderProfile()};
       if($("unblockBtn"))$("unblockBtn").onclick=async()=>{await db.from("user_blocks").delete().eq("blocker",me.id).eq("blocked",uid);toast("تم فك الحظر"); renderProfile()};
     }else{
       act.innerHTML='<button class="soft" onclick="document.querySelector(\'[data-nav=settings]\').click()">✏️ تعديل</button>';
