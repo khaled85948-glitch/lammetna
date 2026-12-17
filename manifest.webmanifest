@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "لمتنا | LAMMETNA",
+  "name": "لمتنا - مجتمعنا",
   "short_name": "لمتنا",
-  "description": "مجتمع يجمعنا",
+  "description": "منصة لمتنا للتواصل والغرف والرسائل",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./lammetna_v2.html",

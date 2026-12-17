@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>لمتنا | LAMMETNA</title>
+<title>لمتنا - مجتمعنا</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -19,8 +19,10 @@
 [data-theme=dark]{--bg:#0b0e17;--card:#141929;--card2:#1a2034;--ink:#eef1fa;--ink2:#c5cbe0;--muted:#8a92ad;--line:#242b40;--brand:#a29bfe;--brand2:#6c5ce7;--brand3:#fd79a8;--soft:#2a2548;--sh:0 4px 20px rgba(0,0,0,.4)}
 [data-theme=deep]{--bg:#05070d;--card:#0e1220;--card2:#141a2c;--ink:#d8dce8;--ink2:#a8b0c8;--muted:#6b7391;--line:#1a2138;--brand:#8b7ff5;--brand2:#6c5ce7;--brand3:#fd79a8;--soft:#1f1b3a;--sh:0 4px 20px rgba(0,0,0,.6)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo','Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden}
 button,input,textarea,select{font-family:inherit;font-size:inherit}
+.message-content,.emoji-picker,.emoji-picker button{font-family:'Cairo','Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-variant-emoji:emoji}
+.message-content{white-space:pre-wrap;overflow-wrap:anywhere}
 button{border:0;border-radius:12px;padding:10px 16px;background:var(--grad);color:#fff;font-weight:700;cursor:pointer;transition:.15s}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -80,7 +82,7 @@ textarea{min-height:80px;resize:vertical}
 .sidebar .sep{height:1px;background:var(--line);margin:8px 4px}
 .content{flex:1;min-width:0}
 @media(max-width:860px){.layout{padding:10px;flex-direction:column}.sidebar{display:none}}
-.mobnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:60;grid-template-columns:repeat(5,1fr);padding:4px}
+.mobnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:60;grid-template-columns:repeat(5,1fr);padding:4px}.mobnav.admin-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
 .mobnav button{background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:8px 2px;box-shadow:none}
 .mobnav button.active{color:var(--brand)}
 .mobnav .ic{font-size:20px}
@@ -195,6 +197,23 @@ button:focus-visible,.sidebar .item:focus-visible,input:focus-visible{outline:3p
 @media(max-width:860px){.topnav{padding-top:max(8px,env(safe-area-inset-top))}.mobnav{padding-bottom:max(4px,env(safe-area-inset-bottom))}body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.panel{padding:14px}.post{padding:13px}.topnav{gap:7px;padding:8px}.topnav .logo{font-size:19px}.media-preview{height:96px}}
+/* Admin panels optimized for narrow phones */
+#p-admin{width:100%;min-width:0;overflow-x:hidden}
+#p-admin .panel{min-width:0;overflow:hidden}
+#p-admin .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#p-admin .row{align-items:stretch}
+#p-admin input{min-width:0;max-width:100%}
+#p-admin .chip{flex-wrap:wrap;min-width:0}
+#p-admin .chip .grow{min-width:0;overflow-wrap:anywhere}
+#p-admin button{max-width:100%;white-space:normal}
+@media(max-width:480px){#p-admin .stats{gap:7px}#p-admin .stat{padding:10px 6px}#p-admin .stat b{font-size:19px}#p-admin .panel h3{font-size:15px}}
+.crop-stage{width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#111;display:grid;place-items:center}
+.crop-stage.cover{aspect-ratio:3/1}
+.crop-stage img{width:100%;height:100%;object-fit:cover;transform-origin:center;}
+.crop-controls{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0}
+.crop-controls label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.crop-controls input{flex:1;min-width:0}
+
 
 
 /* LAMMETNA APP FEEL / ICON SYSTEM */
@@ -579,6 +598,7 @@ button:active,.sidebar .item:active,.mobnav button:active,.room-card:active{tran
     <button data-nav="messages"><span class="ic">✉️</span>الرسائل</button>
     <button data-nav="friends"><span class="ic">👥</span>الأصدقاء</button>
     <button data-nav="profile"><span class="ic">👤</span>أنا</button>
+    <button class="hidden" id="mobAdminBtn" data-nav="admin"><span class="ic">👑</span>الإدارة</button>
   </nav>
 </div>
 
@@ -716,6 +736,10 @@ button:active,.sidebar .item:active,.mobnav button:active,.room-card:active{tran
       role=rr.data?.role||"member";
       const isAdmin=role==="owner"||role==="admin";
       show("navAdmin",isAdmin);
+      show("mobAdminBtn",isAdmin);
+      $("mobnav")?.classList.toggle("admin-nav",isAdmin);
+      show("mobAdminBtn",isAdmin);
+      $("mobnav")?.classList.toggle("admin-nav",isAdmin);
       const pr=await db.from("privacy_settings").select("*").eq("user_id",me.id).maybeSingle();
       if(!pr.data){await db.from("privacy_settings").insert({user_id:me.id});priv={allow_friend_requests:"everyone",allow_messages:"everyone"}}
       else priv=pr.data;
@@ -1186,7 +1210,7 @@ button:active,.sidebar .item:active,.mobnav button:active,.room-card:active{tran
     const ids=[...new Set(r.data.map(x=>x.sender_id))];
     const p=ids.length?await db.from("profiles").select("id,display_name,avatar_url").in("id",ids):{data:[]};
     const names={};(p.data||[]).forEach(x=>names[x.id]=x.display_name);
-    box.innerHTML=r.data.map(m=>{const my=m.sender_id===me.id;return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm">${esc((names[m.sender_id]||"ع")[0])}</div>`:""}<div><div class="meta">${esc(names[m.sender_id]||"عضو")} · ${fmt(m.created_at)} ${my?(m.read_at?"✓✓":"✓"):""}</div><div class="bub">${esc(m.content)}</div></div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
+    box.innerHTML=r.data.map(m=>{const my=m.sender_id===me.id;return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm">${esc((names[m.sender_id]||"ع")[0])}</div>`:""}<div><div class="meta">${esc(names[m.sender_id]||"عضو")} · ${fmt(m.created_at)} ${my?(m.read_at?"✓✓":"✓"):""}</div><div class="bub message-content">${esc(m.content)}</div></div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.scrollTop=box.scrollHeight;
   }
   $("pSend").onclick=async()=>{
@@ -1343,7 +1367,7 @@ button:active,.sidebar .item:active,.mobnav button:active,.room-card:active{tran
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
     const rmods=await db.from("room_moderators").select("user_id").eq("room_id",rid);
     const modSet=new Set((rmods.data||[]).map(x=>x.user_id));
-    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':""} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
+    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':""} · ${fmt(m.created_at)}</div><div class="bub message-content">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.scrollTop=box.scrollHeight;
     box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);loadRoomMsgs(rid)});
     box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
@@ -1536,23 +1560,55 @@ button:active,.sidebar .item:active,.mobnav button:active,.room-card:active{tran
     const allowed=["image/jpeg","image/png","image/webp"];
     if(!allowed.includes(file.type)){out.textContent="نوع الملف غير مسموح. استخدم JPG أو PNG أو WebP";return}
     if(file.size>10*1024*1024){out.textContent="حجم الصورة أكبر من 10 ميجابايت";return}
-    out.textContent="جاري رفع الصورة...";
-    const ext=file.type==="image/jpeg"?"jpg":file.type.split("/")[1];
-    const path=`profiles/${me.id}/${kind}-${Date.now()}.${ext}`;
-    const up=await db.storage.from("media").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+    const objectUrl=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>openImageCropper(img,kind,file.type,objectUrl);
+    img.onerror=()=>{URL.revokeObjectURL(objectUrl);out.textContent="تعذر قراءة الصورة"};
+    img.src=objectUrl;
+  }
+  function openImageCropper(img,kind,mime,objectUrl){
+    const isCover=kind==="cover",aspect=isCover?3:1;
+    openModal(`<h3 style="margin-bottom:10px">ضبط ${isCover?"صورة الغلاف":"الصورة الشخصية"} قبل الحفظ</h3>
+      <div class="crop-stage ${isCover?"cover":""}"><img id="cropImg" src="${objectUrl}" alt="معاينة القص"></div>
+      <div class="crop-controls">
+        <label>يمين / شمال <input id="cropX" type="range" min="-100" max="100" value="0"></label>
+        <label>فوق / تحت <input id="cropY" type="range" min="-100" max="100" value="0"></label>
+        <label>تكبير / تصغير <input id="cropZoom" type="range" min="100" max="300" value="100"></label>
+      </div>
+      <div class="row"><button class="soft" id="cropCancel" type="button">إلغاء</button><button id="cropSave" type="button">اعتماد الصورة</button></div>`);
+    const preview=$("cropImg"),x=$("cropX"),y=$("cropY"),z=$("cropZoom");
+    const update=()=>{preview.style.objectPosition=`${50+Number(x.value)/2}% ${50+Number(y.value)/2}%`;preview.style.transform=`scale(${Number(z.value)/100})`};
+    [x,y,z].forEach(el=>el.oninput=update);update();
+    $("cropCancel").onclick=()=>{closeModal();URL.revokeObjectURL(objectUrl)};
+    $("cropSave").onclick=async()=>{
+      const targetW=isCover?1500:720,targetH=Math.round(targetW/aspect),zoom=Number(z.value)/100;
+      const iw=img.naturalWidth,ih=img.naturalHeight,baseW=Math.min(iw,ih*aspect),baseH=baseW/aspect;
+      const cw=baseW/zoom,ch=baseH/zoom;
+      const maxX=Math.max(0,iw-cw),maxY=Math.max(0,ih-ch);
+      const sx=maxX/2+(maxX/2)*(Number(x.value)/100),sy=maxY/2+(maxY/2)*(Number(y.value)/100);
+      const canvas=document.createElement("canvas");canvas.width=targetW;canvas.height=targetH;
+      const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+      ctx.drawImage(img,sx,sy,cw,ch,0,0,targetW,targetH);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.9));
+      if(!blob){toast("تعذر تجهيز الصورة");return}
+      closeModal();URL.revokeObjectURL(objectUrl);await saveCroppedProfileImage(blob,kind);
+    };
+  }
+  async function saveCroppedProfileImage(file,kind){
+    const out=$("mediaUploadMsg");out.textContent="جاري رفع الصورة بعد ضبطها...";
+    const path=`profiles/${me.id}/${kind}-${Date.now()}.jpg`;
+    const up=await db.storage.from("media").upload(path,file,{cacheControl:"3600",upsert:false,contentType:"image/jpeg"});
     if(up.error){out.textContent="فشل الرفع: "+up.error.message;return}
     const rawUrl=db.storage.from("media").getPublicUrl(path).data.publicUrl;const url=rawUrl+(rawUrl.includes("?")?"&":"?")+"v="+Date.now();
     const patch=kind==="avatar"?{avatar_url:url}:{cover_url:url};
     const saved=await db.from("profiles").update(patch).eq("id",me.id).select().single();
-    if(saved.error){out.textContent="تم رفع الملف لكن تعذر حفظ الرابط: "+saved.error.message;return}
-    prof=saved.data;
-    out.textContent="تم تحديث الصورة بنجاح ✅";
-    if(kind==="cover"){const cp=$("settingsCoverPreview");if(cp)cp.style.backgroundImage=`url("${url}")`}
+    if(saved.error){out.textContent="تم رفع الصورة لكن تعذر حفظ الرابط: "+saved.error.message;return}
+    prof=saved.data;out.textContent="تم تحديث الصورة بنجاح ✅";
+    if(kind==="cover"){const cp=$("settingsCoverPreview");if(cp)cp.style.backgroundImage=`url("${url}")`;const pc=document.querySelector("#p-profile .pcover");if(pc)pc.style.backgroundImage=`url("${url}")`}
     if(kind==="avatar"){["composerAv","profileAv"].forEach(id=>{const el=$(id);if(el)setAv(el,prof.display_name,url)});document.querySelectorAll(`[data-avatar-user="${me.id}"]`).forEach(el=>{el.innerHTML=`<img loading="lazy" decoding="async" src="${esc(url)}" alt="الصورة الشخصية">`})}
     toast("تم تحديث الصورة");
   }
-  $("avatarUpload").onchange=e=>uploadProfileImage(e.target.files?.[0],"avatar");
-  $("coverUpload").onchange=e=>uploadProfileImage(e.target.files?.[0],"cover");
+  $("avatarUpload").onchange=e=>{uploadProfileImage(e.target.files?.[0],"avatar");e.target.value=""};
+  $("coverUpload").onchange=e=>{uploadProfileImage(e.target.files?.[0],"cover");e.target.value=""};
   $("savePrivacyBtn").onclick=async()=>{
     const r=await db.from("privacy_settings").update({allow_friend_requests:$("privFr").value,allow_messages:$("privMsg").value,updated_at:new Date().toISOString()}).eq("user_id",me.id).select().single();
     if(r.error)return $("privMsgOut").textContent="خطأ";

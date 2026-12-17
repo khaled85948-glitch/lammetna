@@ -1,4 +1,4 @@
-const CACHE='lammetna-shell-v4';
+const CACHE='lammetna-shell-v5';
 const SHELL=['./lammetna_v2.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-512-maskable.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)))});
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
