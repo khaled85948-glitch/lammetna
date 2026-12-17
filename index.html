@@ -61,6 +61,7 @@ textarea{min-height:80px;resize:vertical}
 #toast.show{transform:translateX(-50%) translateY(0)}
 #auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,rgba(108,92,231,.2),transparent 60%),var(--bg)}
 .authcard{width:100%;max-width:420px;background:var(--card);border-radius:24px;padding:32px 26px;box-shadow:var(--sh);border:1px solid var(--line)}
+.remember-row{display:flex;align-items:center;gap:9px;margin-top:8px;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
 .logo{font-size:32px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
 .logosub{font-size:12px;color:var(--muted);font-weight:700}
 .label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-top:12px}
@@ -208,6 +209,16 @@ button:active{transform:scale(.98)}
 .room-card{transition:transform .18s ease,box-shadow .18s ease}
 .room-card:active{transform:scale(.99)}
 @media(max-width:600px){.layout{padding:8px 8px 12px}.panel,.post,.composer{padding:13px}.mobnav{padding:5px 3px calc(5px + env(safe-area-inset-bottom));padding-bottom:calc(5px + env(safe-area-inset-bottom))}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}.room-page-cover{height:170px}}
+
+/* LAMMETNA V14 voice-note player */
+.voice-note-card{width:min(100%,320px);border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:10px 12px;margin-top:6px;box-shadow:var(--sh)}
+.voice-note-card summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:800;color:var(--ink)}
+.voice-note-card summary::-webkit-details-marker{display:none}
+.voice-note-card .voice-note-icon{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:19px;flex:none}
+.voice-note-card audio{display:block;width:100%;height:38px;margin-top:10px;accent-color:var(--brand)}
+.voice-note-card .voice-note-hint{font-size:11px;color:var(--muted);margin-top:5px}
+.voice-note-card[open] summary{padding-bottom:8px;border-bottom:1px solid var(--line)}
+
 </style>
 </head>
 <body>
@@ -222,7 +233,8 @@ button:active{transform:scale(.98)}
     <label class="label">البريد الإلكتروني</label>
     <input id="email" type="email" placeholder="name@example.com">
     <label class="label">كلمة المرور</label>
-    <input id="password" type="password" placeholder="6 أحرف على الأقل">
+    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <label class="remember-row" for="rememberMe"><input id="rememberMe" type="checkbox" checked style="width:auto;margin:0;accent-color:var(--brand)"> تذكرني على هذا الجهاز</label>
     <div class="row" style="margin-top:16px">
       <button id="login" class="soft" style="flex:1">تسجيل الدخول</button>
       <button id="signup" style="flex:1">إنشاء حساب</button>
@@ -576,7 +588,16 @@ button:active{transform:scale(.98)}
 (function(){
   const URL="https://wqbkpgcvracaoreskafo.supabase.co";
   const KEY="sb_publishable_aBsxEFjtIZi9AfByiHIgMQ_xP-TKyzg";
-  const db=window.supabase.createClient(URL,KEY);
+  // Supabase session storage: persistent only when the user selects “تذكرني”.
+  const rememberFlag="lammetna_remember_login";
+  const authStorageKey="sb-wqbkpgcvracaoreskafo-auth-token";
+  try{if(localStorage.getItem(rememberFlag)===null)localStorage.setItem(rememberFlag,"1")}catch(e){}
+  const authStorage={
+    getItem(key){try{return (localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage).getItem(key)}catch(e){return null}},
+    setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
+    removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
+  };
+  const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let pTarget=null,pTab="posts";
   let curRoom=null,roomSub=null;
@@ -658,6 +679,17 @@ button:active{transform:scale(.98)}
   async function addXP(uid,amt){try{await db.rpc("add_xp",{uid,amount:amt})}catch(e){}}
 
   function authMsg(t,cls=""){const el=$("authmsg");el.textContent=t;el.className="notice "+cls;el.classList.remove("hidden")}
+  // Move an existing session between persistent and temporary browser storage safely.
+  $("rememberMe").onchange=()=>{
+    try{
+      const oldStore=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;
+      const newStore=$("rememberMe").checked?localStorage:sessionStorage;
+      const token=oldStore.getItem(authStorageKey);
+      localStorage.setItem(rememberFlag,$("rememberMe").checked?"1":"0");
+      if(token){newStore.setItem(authStorageKey,token);(newStore===localStorage?sessionStorage:localStorage).removeItem(authStorageKey)}
+      toast($("rememberMe").checked?"سيتم تذكر دخولك على هذا الجهاز":"سيبقى الدخول لهذه الجلسة فقط");
+    }catch(e){authMsg("تعذر تغيير إعداد تذكر الدخول في المتصفح.","danger")}
+  };
   $("signup").onclick=async()=>{
     const n=$("name").value.trim(),e=$("email").value.trim(),p=$("password").value;
     if(!n||!e||p.length<6)return authMsg("اكتب الاسم والبريد وكلمة مرور 6 أحرف على الأقل.","danger");
@@ -668,6 +700,8 @@ button:active{transform:scale(.98)}
     if(r.data.session){me=r.data.user;await enter()}else authMsg("تم إرسال طلب التسجيل، راجع إيميلك.","ok");
   };
   $("login").onclick=async()=>{
+    // Apply the selected storage mode before Supabase creates the session.
+    try{localStorage.setItem(rememberFlag,$("rememberMe").checked?"1":"0")}catch(e){}
     const e=$("email").value.trim(),p=$("password").value;
     if(!e||!p)return authMsg("اكتب البريد وكلمة المرور.","danger");
     $("login").disabled=true;
@@ -1050,9 +1084,11 @@ button:active{transform:scale(.98)}
         html += ` <button class="outline" id="blockBtn">🚫 حظر</button>`;
       }
       html += ` <button class="soft" id="sendGiftProfileBtn">🎁 هدية</button> <button class="outline" id="sendCoinsProfileBtn">🪙 تحويل عملات</button>`;
+      if(role==="owner") html += ` <button class="outline" id="ownerGrantProfileBtn">👑 توزيع عملات</button>`;
       act.innerHTML = html;
       if($("sendGiftProfileBtn"))$("sendGiftProfileBtn").onclick=()=>openGiftDialog(uid);
       if($("sendCoinsProfileBtn"))$("sendCoinsProfileBtn").onclick=()=>openTransferDialog(uid);
+      if($("ownerGrantProfileBtn"))$("ownerGrantProfileBtn").onclick=()=>openOwnerGrantDialog(uid);
       if($("addFrBtn"))$("addFrBtn").onclick=()=>sendFriendReq(uid);
       if($("accFrBtn"))$("accFrBtn").onclick=async()=>{await db.from("friendships").update({status:"accepted"}).eq("id",f.id);notify(uid,"friend_accept",{});renderProfile()};
       if($("msgFrBtn"))$("msgFrBtn").onclick=()=>openConvWith(uid);
@@ -1080,6 +1116,21 @@ button:active{transform:scale(.98)}
     }
   }
 
+  async function openOwnerGrantDialog(uid){
+    if(role!=="owner")return toast("الميزة متاحة لمالك المنصة فقط");
+    const p=await db.from("profiles").select("display_name,serial").eq("id",uid).maybeSingle();
+    openModal(`<h3>👑 توزيع عملات من المالك</h3><p class="tiny muted">إلى: ${esc(p.data?.display_name||"العضو")} · #${esc(p.data?.serial||"")}</p><label class="tiny muted">عدد العملات</label><input id="ownerGrantAmountModal" type="number" min="1" step="1" inputmode="numeric" placeholder="اكتب عدد العملات"><label class="tiny muted">ملاحظة (اختياري)</label><input id="ownerGrantNoteModal" maxlength="250" placeholder="سبب التوزيع"><div class="row" style="margin-top:10px"><button id="ownerGrantConfirmModal">تأكيد التوزيع</button><button class="outline" id="ownerGrantCancelModal">إلغاء</button></div>`);
+    $("ownerGrantCancelModal").onclick=closeModal;
+    $("ownerGrantConfirmModal").onclick=async()=>{
+      const amount=Number($("ownerGrantAmountModal").value),note=$("ownerGrantNoteModal").value.trim();
+      if(!Number.isSafeInteger(amount)||amount<1)return toast("اكتب عدد عملات صحيح");
+      const b=$("ownerGrantConfirmModal");b.disabled=true;b.textContent="جارٍ التوزيع…";
+      const r=await db.rpc("lammetna_owner_grant_coins",{p_user_id:uid,p_amount:amount,p_note:note||"منحة من مالك المنصة"});
+      if(r.error){b.disabled=false;b.textContent="تأكيد التوزيع";return toast("تعذر توزيع العملات: "+r.error.message)}
+      closeModal();toast(`تم توزيع ${amount.toLocaleString("en-US")} عملة بنجاح 🪙`);
+    };
+  }
+
   // ============ COINS, WALLET & GIFTS ============
   async function renderWallet(uid){
     const cc=$("profileContent");
@@ -1089,7 +1140,7 @@ button:active{transform:scale(.98)}
     const gifts=await db.from("coin_gifts").select("id,name,emoji,cost").eq("is_active",true).order("cost");
     const tx=await db.from("coin_transactions").select("id,from_user_id,to_user_id,amount,kind,note,created_at").or(`from_user_id.eq.${me.id},to_user_id.eq.${me.id}`).order("created_at",{ascending:false}).limit(25);
     let adminBox="";if(role==="owner"){adminBox=`<div class="panel"><h3>👑 لوحة المالك — إضافة عملات</h3><p class="tiny muted">ابحث برقم العضو التعريفي (ID الظاهر في ملفه).</p><div class="row"><input id="coinTargetSerial" type="number" placeholder="رقم العضو"><input id="coinGrantAmount" type="number" min="1" placeholder="عدد العملات"></div><input id="coinGrantNote" placeholder="سبب الإضافة (اختياري)" style="margin-top:8px"><button id="coinGrantBtn" style="margin-top:8px">إضافة العملات</button></div><div class="panel"><h3>إدارة الهدايا</h3><div class="tiny muted">تقدر تغيّر سعر الهدية أو توقفها.</div><div id="giftAdminList"></div><div class="divider"></div><h4>إضافة هدية جديدة</h4><div class="row"><input id="newGiftEmoji" placeholder="🎁" maxlength="8"><input id="newGiftName" placeholder="اسم الهدية"></div><div class="row" style="margin-top:8px"><input id="newGiftSlug" placeholder="رمز إنجليزي بدون مسافات"><input id="newGiftCost" type="number" min="1" placeholder="السعر"></div><button id="newGiftBtn" style="margin-top:8px">إضافة الهدية</button></div>`}
-    cc.innerHTML=`<div class="panel"><div class="row between"><div><div class="tiny muted">رصيدك الحالي</div><div style="font-size:30px;font-weight:900;color:var(--brand)">🪙 ${Number(w.data?.balance||0).toLocaleString("ar-EG")}</div></div><span class="badge level">عملات مجانية</span></div><p class="tiny muted">العملات والهدايا مجانية حاليًا، والشحن المالي غير مفعّل.</p></div>${adminBox}<div class="panel"><h3>🎁 الهدايا المتاحة</h3><div class="row wrap">${(gifts.data||[]).map(g=>`<div class="chip"><b style="font-size:24px">${esc(g.emoji)}</b><span>${esc(g.name)}</span><span class="badge level">${g.cost} 🪙</span></div>`).join("")||"لا توجد هدايا مفعلة"}</div></div><div class="panel"><h3>📜 آخر العمليات</h3>${(tx.data||[]).map(t=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${t.kind==="grant"?"🎁 منحة من الإدارة":t.kind==="gift"?"🎀 هدية":"🔁 تحويل"} · ${fmt(t.created_at)}</span><b>${t.to_user_id===me.id?"+":"−"}${t.amount} 🪙</b></div>`).join("")||'<div class="tiny muted">لا توجد عمليات حتى الآن</div>'}</div>`;
+    cc.innerHTML=`<div class="panel"><div class="row between"><div><div class="tiny muted">رصيدك الحالي</div><div style="font-size:30px;font-weight:900;color:var(--brand)">🪙 ${role==="owner"?"∞":Number(w.data?.balance||0).toLocaleString("ar-EG")}</div></div><span class="badge level">${role==="owner"?"رصيد المالك غير محدود":"عملات مجانية"}</span></div><p class="tiny muted">العملات والهدايا مجانية حاليًا، والشحن المالي غير مفعّل.</p></div>${adminBox}<div class="panel"><h3>🎁 الهدايا المتاحة</h3><div class="row wrap">${(gifts.data||[]).map(g=>`<div class="chip"><b style="font-size:24px">${esc(g.emoji)}</b><span>${esc(g.name)}</span><span class="badge level">${g.cost} 🪙</span></div>`).join("")||"لا توجد هدايا مفعلة"}</div></div><div class="panel"><h3>📜 آخر العمليات</h3>${(tx.data||[]).map(t=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${t.kind==="grant"?"🎁 منحة من الإدارة":t.kind==="gift"?"🎀 هدية":"🔁 تحويل"} · ${fmt(t.created_at)}</span><b>${t.to_user_id===me.id?"+":"−"}${t.amount} 🪙</b></div>`).join("")||'<div class="tiny muted">لا توجد عمليات حتى الآن</div>'}</div>`;
     if($("coinGrantBtn"))$("coinGrantBtn").onclick=async()=>{const serial=Number($("coinTargetSerial").value),amount=Number($("coinGrantAmount").value),note=$("coinGrantNote").value.trim();if(!serial||!Number.isSafeInteger(amount)||amount<1)return toast("اكتب رقم العضو وعدد عملات صحيح");const u=await db.from("profiles").select("id,display_name").eq("serial",serial).maybeSingle();if(!u.data)return toast("مش لاقي العضو بالرقم ده");const g=await db.rpc("lammetna_owner_grant_coins",{p_user_id:u.data.id,p_amount:amount,p_note:note||"منحة من مالك المنصة"});if(g.error)return toast("تعذر إضافة العملات: "+g.error.message);toast("تمت إضافة العملات للعضو");renderWallet(me.id)};
     if(role==="owner"){$("giftAdminList").innerHTML=(gifts.data||[]).map(g=>`<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>${esc(g.emoji)} ${esc(g.name)} — ${g.cost} 🪙</span><button class="outline" data-gift-edit="${g.id}" data-cost="${g.cost}">تعديل السعر</button></div>`).join("");document.querySelectorAll("[data-gift-edit]").forEach(b=>b.onclick=async()=>{const cost=Number(prompt("السعر الجديد للعملات:",b.dataset.cost));if(!Number.isSafeInteger(cost)||cost<1)return;const q=await db.rpc("lammetna_owner_update_gift",{p_gift_id:b.dataset.giftEdit,p_cost:cost,p_is_active:true});if(q.error)return toast("تعذر التعديل: "+q.error.message);renderWallet(me.id)});$("newGiftBtn").onclick=async()=>{const emoji=$("newGiftEmoji").value.trim()||"🎁",name=$("newGiftName").value.trim(),slug=$("newGiftSlug").value.trim(),cost=Number($("newGiftCost").value);if(!name||! /^[a-z0-9_-]+$/.test(slug)||!Number.isSafeInteger(cost)||cost<1)return toast("راجع اسم الهدية والرمز والسعر");const q=await db.rpc("lammetna_owner_create_gift",{p_slug:slug,p_name:name,p_emoji:emoji,p_cost:cost});if(q.error)return toast("تعذر إضافة الهدية: "+q.error.message);toast("تمت إضافة الهدية");renderWallet(me.id)}}
   }
@@ -1111,13 +1162,14 @@ button:active{transform:scale(.98)}
     if(uid===me.id)return toast("مينفعش تبعت هدية لنفسك");
     const g=await db.from("coin_gifts").select("id,name,emoji,cost").eq("is_active",true).order("cost");
     if(g.error||!g.data?.length)return toast("الهدايا غير متاحة حاليًا");
-    openModal(`<h3>🎁 اختار هدية</h3><div class="row wrap">${g.data.map(x=>`<button class="soft" data-send-gift="${x.id}" data-gift-name="${esc(x.name)}" data-gift-cost="${x.cost}" style="min-width:100px">${esc(x.emoji)} ${esc(x.name)}<br><small>${x.cost} 🪙</small></button>`).join("")}</div><button class="outline" id="cancelGiftModal" style="margin-top:12px">إلغاء</button>`);
+    openModal(`<h3>🎁 إرسال هدية</h3><p class="tiny muted">اختار الهدية لإرسالها إلى العضو من داخل لمتنا.</p><div class="row wrap">${g.data.map(x=>`<button class="soft" data-send-gift="${x.id}" data-gift-name="${esc(x.name)}" data-gift-cost="${x.cost}" style="min-width:112px;min-height:76px"> <span style="font-size:23px">${esc(x.emoji)}</span><br>${esc(x.name)}<br><small>${x.cost} 🪙</small></button>`).join("")}</div><button class="outline" id="cancelGiftModal" style="margin-top:12px">إلغاء</button>`);
     $("cancelGiftModal").onclick=closeModal;
     document.querySelectorAll("[data-send-gift]").forEach(b=>b.onclick=async()=>{
-      b.disabled=true;const r=await db.rpc("lammetna_send_gift",{p_to_user:uid,p_gift_id:b.dataset.sendGift});
-      if(r.error){b.disabled=false;return toast("فشل إرسال الهدية: "+r.error.message)}
-      const cost=Number(b.dataset.giftCost)||0;await notify(uid,"gift_received",{text:`وصلتك هدية ${b.dataset.giftName||"🎁"} بقيمة ${cost} عملة`});
-      closeModal();toast("تم إرسال الهدية 🎁");
+      if(b.disabled)return;b.disabled=true;b.textContent="جارٍ الإرسال…";
+      const r=await db.rpc("lammetna_send_gift",{p_to_user:uid,p_gift_id:b.dataset.sendGift});
+      if(r.error){b.disabled=false;b.innerHTML=`${esc(b.dataset.giftName||"🎁")}<br><small>${b.dataset.giftCost} 🪙</small>`;return toast("تعذر إرسال الهدية: "+r.error.message)}
+      await notify(uid,"gift_received",{text:`وصلتك هدية ${b.dataset.giftName||"🎁"} بقيمة ${b.dataset.giftCost||0} عملة`});
+      closeModal();toast("تم إرسال الهدية بنجاح 🎁");
     });
   }
 
@@ -1199,6 +1251,11 @@ button:active{transform:scale(.98)}
     const r=await db.from("friendships").insert({requester:me.id,addressee:uid});
     if(r.error)return toast("خطأ: "+r.error.message);
     notify(uid,"friend_request",{});toast("تم إرسال الطلب ✅");renderProfile();
+  }
+
+  function voiceNoteMarkup(url,seconds=0){
+    const duration=voiceClock(seconds||0);
+    return `<details class="voice-note-card"><summary><span class="voice-note-icon">▶</span><span class="grow"><span style="display:block">رسالة صوتية</span><small class="muted">${duration} · اضغط للتشغيل</small></span><span class="muted">⌄</span></summary><audio controls preload="none" src="${esc(url)}"></audio><div class="voice-note-hint">لو الصوت مش شغال، اضغط تشغيل بعد اكتمال تحميل الرسالة.</div></details>`;
   }
 
   // ============ VOICE NOTES (room + private) ============
@@ -1319,10 +1376,10 @@ button:active{transform:scale(.98)}
     const p=ids.length?await db.from("profiles").select("id,display_name").in("id",ids):{data:[]};
     const names={};(p.data||[]).forEach(x=>names[x.id]=x.display_name);
     box.innerHTML=r.data.map(m=>{const my=m.sender_id===me.id;return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.sender_id}" style="cursor:pointer">${esc((names[m.sender_id]||"ع")[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.sender_id}" style="cursor:pointer">${esc(names[m.sender_id]||"عضو")}</span> · ${fmt(m.created_at)} ${my?(m.read_at?"✓✓":"✓"):""}</div><div class="bub">${esc(m.content)}</div></div></div>`}).join("");
-    const vn=await db.from("voice_notes").select("id,sender_id,storage_path,created_at").eq("conversation_id",cid).order("created_at").limit(100);
+    const vn=await db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("conversation_id",cid).order("created_at").limit(100);
     const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];
     const vp=vids.length?await db.from("profiles").select("id,display_name").in("id",vids):{data:[]};const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x.display_name);
-    for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(vnames[v.sender_id]||"عضو")} · ${fmt(v.created_at)}</div><div class="bub"><audio controls preload="none" src="${esc(signed.data.signedUrl)}" style="max-width:230px;width:100%"></audio></div></div>`;box.appendChild(el)}}
+    for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(vnames[v.sender_id]||"عضو")} · ${fmt(v.created_at)}</div><div class="bub">${voiceNoteMarkup(signed.data.signedUrl,v.duration_seconds)}</div></div>`;box.appendChild(el)}else{console.warn("Voice note URL error",signed.error);const el=document.createElement("div");el.className="msg";el.innerHTML=`<div class="bub muted tiny">تعذر تحميل التسجيل الصوتي. راجع صلاحيات تخزين voice-notes.</div>`;box.appendChild(el)}}
     if(!r.data.length&&!(vn.data||[]).length)box.innerHTML='<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.querySelectorAll("[data-prof]").forEach(el=>el.onclick=()=>{pTarget=el.dataset.prof;nav("profile",el.dataset.prof)});
     box.scrollTop=box.scrollHeight;
@@ -1477,9 +1534,9 @@ button:active{transform:scale(.98)}
     const rmods=await db.from("room_moderators").select("user_id").eq("room_id",rid);
     const modSet=new Set((rmods.data||[]).map(x=>x.user_id));
     box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':""} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("");
-    const vn=await db.from("voice_notes").select("id,sender_id,storage_path,created_at").eq("room_id",rid).order("created_at").limit(100);
+    const vn=await db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("room_id",rid).order("created_at").limit(100);
     const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];const vp=vids.length?await db.from("profiles").select("id,display_name,level").in("id",vids):{data:[]};const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x);
-    for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const nm=vnames[v.sender_id]||{display_name:"عضو",level:1};const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(v.created_at)}</div><div class="bub"><audio controls preload="none" src="${esc(signed.data.signedUrl)}" style="max-width:230px;width:100%"></audio></div></div>`;box.appendChild(el)}}
+    for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const nm=vnames[v.sender_id]||{display_name:"عضو",level:1};const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(v.created_at)}</div><div class="bub">${voiceNoteMarkup(signed.data.signedUrl,v.duration_seconds)}</div></div>`;box.appendChild(el)}else{console.warn("Room voice URL error",signed.error);const el=document.createElement("div");el.className="msg";el.innerHTML=`<div class="bub muted tiny">تعذر تحميل التسجيل الصوتي. راجع صلاحيات تخزين voice-notes.</div>`;box.appendChild(el)}}
     if(!r.data.length&&!(vn.data||[]).length)box.innerHTML='<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.scrollTop=box.scrollHeight;
     box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);loadRoomMsgs(rid)});
@@ -1756,14 +1813,18 @@ button:active{transform:scale(.98)}
 
   // ============ BOOT ============
   (async()=>{
+    try{$("rememberMe").checked=localStorage.getItem(rememberFlag)!=="0"}catch(e){}
     const {data:{session}}=await db.auth.getSession();
     if(session?.user){me=session.user;await enter()}
   })();
 })();
 
-  // Installable PWA shell; network-first keeps deployments fresh on GitHub Pages.
+  // Installable PWA shell. Check for a new deployment without forcing a logout/reload.
   if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-    window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA worker:",err)));
+    window.addEventListener("load",async()=>{
+      try{const registration=await navigator.serviceWorker.register("./sw.js");registration.update().catch(()=>{});}
+      catch(err){console.warn("PWA worker:",err)}
+    });
   }
 </script>
 </body>
