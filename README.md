@@ -1,2 +1,0 @@
-# lammetna
-Lammetna Social Network
