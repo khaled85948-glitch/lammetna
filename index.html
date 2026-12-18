@@ -276,6 +276,24 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 @keyframes vipPulse{50%{filter:brightness(1.18)}}@keyframes vipFloat{50%{transform:translateY(-3px) rotate(5deg)}}@keyframes vipShine{to{background-position:200% center}}@keyframes vipText{50%{text-shadow:0 0 10px currentColor}}
 
 
+/* V55: clean profile presence indicator and premium room surfaces */
+#profilePresence{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:11px;font-weight:850;color:var(--muted)}
+#profilePresence.online{color:#15966b;background:#e9fbf3;border-color:#a9e8cb}
+[data-theme="dark"] #profilePresence.online{background:#10372b;color:#79e6b1;border-color:#236b50}
+.rooms-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:0 0 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 8px 25px #00000008}
+.rooms-toolbar-info{display:flex;align-items:center;gap:9px;white-space:nowrap;color:var(--muted);font-size:12px;font-weight:850}
+.rooms-toolbar .rooms-search{flex:1;min-width:170px}
+.rooms-toolbar .rooms-search input{width:100%;min-height:42px;border-radius:12px!important}
+.rooms-toolbar #roomsRefreshBtn{min-height:42px;border-radius:12px!important}
+.room-card{border-radius:20px!important;border:1px solid color-mix(in srgb,var(--line) 75%,#8b5cf6 25%)!important;box-shadow:0 10px 28px #17152a0c!important}
+.room-card .room-cover{height:170px!important}
+.room-card .room-cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,#08081755);pointer-events:none}
+.room-card .room-body{padding:15px 16px 17px!important}
+.room-card .rname{font-size:18px!important;font-weight:950!important}
+.room-card .room-card-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:11px 0 13px}
+.room-card .room-card-meta span{padding:5px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:10px;font-weight:800}
+.room-card .row button{border-radius:12px!important;min-height:40px;font-weight:900}
+@media(max-width:600px){.rooms-toolbar{gap:7px;padding:9px;border-radius:15px}.rooms-toolbar-info{width:100%;justify-content:space-between}.rooms-toolbar .rooms-search{flex:1 1 100%;min-width:100%}.rooms-toolbar #roomsRefreshBtn{flex:0 0 auto}.room-card .room-cover{height:122px!important}.room-card .room-body{padding:10px!important}}
 /* ===== LAMMETNA V23: VIP presence, room entrances & gift theatre ===== */
 .gift-art-premium{background:radial-gradient(circle at 35% 25%,#fff,#ffe4a8 36%,#edc6ff 72%,#c5eaff)!important;box-shadow:inset 0 0 0 2px #ffffffaa,0 8px 22px #b887d455!important}.gift-art-premium span{font-size:34px!important;filter:drop-shadow(0 5px 7px #8e5caa55)}.gift-art-premium b{position:absolute;bottom:4px;left:7px;color:#fff;font-size:14px;text-shadow:0 1px 5px #b078d8;animation:giftTwinkle 1.3s infinite}
 
@@ -1024,6 +1042,28 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @media(max-width:600px){
   #p-profile .pcover{height:242px!important;min-height:242px!important;border-radius:23px 23px 0 0!important}
 }
+
+/* LAMMETNA V56 — room interior refresh */
+body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mobnav{display:none!important}body.lam-room-focus .layout{display:block!important}body.lam-room-focus .content{width:100%!important;max-width:none!important;margin:0!important;padding:8px!important}body.lam-room-focus{padding-bottom:env(safe-area-inset-bottom)!important}
+.room-page-v56{border-radius:20px!important;overflow:hidden}.room-topbar-v56{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);background:var(--card)}
+.room-back-v56{order:2}.room-identity-v56{order:0;margin-inline-start:0;margin-inline-end:auto}.room-manage-v56{order:1}.room-back-v56,.room-manage-v56{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;padding:9px 12px;font-weight:850;cursor:pointer;white-space:nowrap}
+.room-identity-v56{display:flex;align-items:center;gap:10px;min-width:0;margin-inline-start:auto;border:0;background:transparent;color:var(--ink);text-align:right;cursor:pointer}
+.room-thumb-v56{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:var(--card2);border:1px solid var(--line);font-size:20px}.room-thumb-v56 img{width:100%;height:100%;object-fit:cover}
+.room-identity-text{display:grid;gap:4px;min-width:0}.room-identity-text b{font-size:14px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.room-identity-text small{font-size:10px;color:var(--muted);white-space:nowrap}
+.room-summary-v56{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card2)}.room-summary-desc{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:10px}.room-role-groups-v56{display:grid;gap:12px}.room-role-group-v56 h4{font-size:12px;font-weight:950;margin:0 0 8px}.room-role-circles-v56{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.room-staff-person-v56{width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;cursor:pointer}.room-staff-avatar-v56{width:52px;height:52px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#d6ad54,#fff0b0,#a87924);box-shadow:0 0 0 2px var(--card),0 0 0 4px #c79d4c55;overflow:hidden}.room-staff-person-v56.admin .room-staff-avatar-v56{background:linear-gradient(135deg,#9d79e8,#e1d5ff,#7051b8)}.room-staff-person-v56.mod .room-staff-avatar-v56{background:linear-gradient(135deg,#58a9c9,#c9f3ff,#367c9b)}.room-staff-avatar-v56 img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--card)}.room-staff-person-v56 b{font-size:10px;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.room-summary-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.room-summary-meta span{padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:10px}.room-info-action{margin-top:10px;border:0;background:transparent;color:var(--brand);font-size:11px;font-weight:850;cursor:pointer}.room-page-v56>.room-status-line{padding:8px 14px}.room-mics-v56{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 14px 14px;padding:10px}.room-mics-v56 .room-mic-seat{display:flex;align-items:center;justify-content:center;gap:7px;min-height:66px;border:1px solid var(--line)!important;border-style:solid!important;border-radius:16px!important}.room-mics-v56 .room-mic-seat b{font-size:11px}.room-mics-v56 .room-mic-seat small{font-size:9px}.room-mics-v56 .mic-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--card2);font-size:16px}.room-side-v56{max-height:62vh;overflow:auto}.room-event-feed-v56{display:grid;gap:7px}.room-event-v56{font-size:10px;color:var(--muted);padding:7px 8px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:600px){.room-topbar-v56{padding:9px;gap:6px}.room-back-v56,.room-manage-v56{font-size:10px;padding:8px}.room-thumb-v56{width:40px;height:40px}.room-identity-text b{font-size:12px}.room-mics-v56{gap:6px;margin:8px;padding:7px}.room-mics-v56 .room-mic-seat{min-height:64px;flex-direction:column;gap:3px}.room-mics-v56 .room-mic-seat small{font-size:8px}.room-role-circles-v56{gap:8px}.room-staff-person-v56{width:60px}.room-staff-avatar-v56{width:48px;height:48px}}
+
+/* V57 mobile-first polish: restore vivid VIP name glow in profile headers */
+#p-profile .phead[data-vip-tier] #profileTitle .vip-name{font-weight:1000!important;animation:vipShine 2.6s linear infinite, vipText 2.4s ease-in-out infinite!important;filter:drop-shadow(0 0 7px currentColor)!important}
+#p-profile .phead[data-vip-tier="gold"] #profileTitle .vip-name.gold{background:linear-gradient(90deg,#805000,#f4c84b,#fff1b0,#b87900)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+#p-profile .phead[data-vip-tier="ice"] #profileTitle .vip-name.ice{background:linear-gradient(90deg,#075b78,#65dfff,#e7fbff,#299fc4)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+#p-profile .phead[data-vip-tier="diamond"] #profileTitle .vip-name.diamond{background:linear-gradient(90deg,#49358f,#b9aaff,#67e4ed,#fff)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+#p-profile .phead[data-vip-tier="legendary"] #profileTitle .vip-name.legendary{background:linear-gradient(90deg,#8d236f,#ff9ee0,#ffd66a,#9e75ff)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+#lamQuickProfile{position:fixed;z-index:99999;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 14px);max-width:430px;margin:auto;background:var(--panel,#fff);color:var(--text,#222);border:1px solid var(--line,#ddd);border-radius:20px;box-shadow:0 18px 55px #0005;padding:14px;display:none;direction:rtl;max-height:78dvh;overflow:auto}
+#lamQuickProfile.show{display:block;animation:lamQuickIn .2s ease-out}@keyframes lamQuickIn{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+#lamQuickProfile .lqp-head{display:flex;align-items:center;gap:12px}#lamQuickProfile .lqp-avatar{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--brand,#7b61d1);box-shadow:0 0 16px #8b70df66}#lamQuickProfile .lqp-avatar img{width:100%;height:100%;object-fit:cover}#lamQuickProfile .lqp-name{font-weight:950;font-size:16px}#lamQuickProfile .lqp-meta{font-size:12px;color:var(--muted,#888);margin-top:5px}#lamQuickProfile .lqp-extra{display:none;border-top:1px solid var(--line,#ddd);margin-top:12px;padding-top:12px;font-size:13px}#lamQuickProfile.expanded .lqp-extra{display:block}#lamQuickProfile .lqp-actions{display:flex;gap:8px;margin-top:12px}#lamQuickProfile .lqp-actions button{flex:1;min-height:42px}
+@media(max-width:520px){#lamQuickProfile{top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;max-height:75dvh;border-radius:18px}}
+
 </style>
 </head>
 <body>
@@ -1124,11 +1164,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </section>
 
       <section id="p-rooms" class="page hidden">
-        <div class="rooms-hero">
-          <div class="rooms-hero-copy"><span class="rooms-kicker">LAMMETNA · COMMUNITY</span><h2>مساحات لمتنا</h2><p>اختار مجتمعك، ادخل وشارك الناس الكلام واللحظات.</p></div>
-          <div class="rooms-hero-actions"><span class="rooms-live-dot"></span><span id="roomsCount">تحميل الرومات…</span><button class="soft hidden" id="newRoomBtn">＋ إنشاء روم</button></div>
+        <div class="rooms-toolbar">
+          <div class="rooms-toolbar-info"><span id="roomsCount">تحميل الرومات…</span><button class="soft hidden" id="newRoomBtn" type="button">＋ إنشاء روم</button></div>
+          <div class="rooms-search"><span>⌕</span><input id="roomsSearch" type="search" placeholder="ابحث عن روم بالاسم أو الوصف…" autocomplete="off"></div>
+          <button class="outline" id="roomsRefreshBtn" type="button">↻ تحديث</button>
         </div>
-        <div class="rooms-toolbar"><div class="rooms-search"><span>⌕</span><input id="roomsSearch" type="search" placeholder="ابحث عن روم بالاسم أو الوصف…" autocomplete="off"></div><button class="outline" id="roomsRefreshBtn" type="button">↻ تحديث</button></div>
         <div id="roomCreateBox" class="panel hidden">
           <h3>إنشاء روم جديد</h3>
           <div class="row wrap">
@@ -1148,47 +1188,39 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </section>
 
       <section id="p-room" class="page hidden">
-        <div class="room-page">
-          <div class="room-page-cover" id="roomPageCover" aria-label="صورة الغرفة"></div>
-          <div class="room-page-actions">
-            <div class="back-btn" id="roomBackBtn">← رجوع</div>
-            <div class="manage-btn hidden" id="roomManageBtn">إدارة الروم</div>
+        <div class="room-page room-page-v56">
+          <div class="room-topbar-v56">
+            <button class="room-back-v56" id="roomBackBtn" type="button">← الرومات</button>
+            <button class="room-identity-v56" id="roomInfoBtn" type="button" aria-label="معلومات الروم">
+              <span class="room-thumb-v56" id="roomThumb"><span>💬</span></span>
+              <span class="room-identity-text"><b id="roomPageName">اسم الروم</b><small><span id="roomLiveCount">0</span> عضو · ID: <span id="roomPublicId">—</span></small></span>
+            </button>
+            <button class="room-manage-v56 hidden" id="roomClearChatBtn" type="button" title="مسح سجل المحادثة">مسح الشات</button><button class="room-manage-v56 hidden" id="roomManageBtn" type="button">إدارة</button>
           </div>
-          <div class="room-page-head">
-            <div class="rn" id="roomPageName">اسم الروم</div>
-            <div class="rd" id="roomPageDesc">الوصف</div>
-            <div class="room-status-line" id="roomStatusLine"><span>● مساحة مفتوحة للنقاش</span></div>
-            <div class="rstats">
-              <span>👥 <b id="rMem">0</b> عضو</span>
-              <span>🛡️ <b id="rMod">0</b> مشرف</span>
-              <span>🚫 <b id="rBan">0</b> محظور</span>
-              <span id="rOwnerWrap">👑 <b id="rOwner" class="clickable" style="cursor:pointer">مالك الروم</b></span>
+          <div class="room-summary-v56" id="roomInfoPanel" hidden>
+            <div class="room-summary-desc" id="roomPageDesc">وصف الروم</div>
+            <div class="room-role-groups-v56">
+              <section class="room-role-group-v56" id="roomOwnersGroup" hidden><h4>مالك الروم</h4><div class="room-role-circles-v56" id="roomOwners"></div></section>
+              <section class="room-role-group-v56" id="roomAdminsGroup" hidden><h4>إدارة الروم</h4><div class="room-role-circles-v56" id="roomAdmins"></div></section>
+              <section class="room-role-group-v56" id="roomModsGroup" hidden><h4>المشرفون</h4><div class="room-role-circles-v56" id="roomMods"></div></section>
             </div>
+            <div class="room-summary-meta"><span>👥 <b id="rMem">0</b> عضو</span><span>🚫 <b id="rBan">0</b> محظور</span><span>🆔 <b id="roomInfoId">—</b></span></div>
+            <button class="room-info-action" id="roomBannedBtn" type="button">عرض قائمة المحظورين</button>
           </div>
-          <div class="room-mics" aria-label="مقاعد المايك">
-            <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مقعد المايك 1</b><small>قريباً · الصوت المباشر</small></div>
-            <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مقعد المايك 2</b><small>قريباً · الصوت المباشر</small></div>
-            <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مقعد المايك 3</b><small>قريباً · الصوت المباشر</small></div>
+          <div class="room-status-line" id="roomStatusLine"><span>● مساحة مفتوحة للنقاش</span></div>
+          <div class="room-mics room-mics-v56" aria-label="مقاعد المايك">
+            <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مايك 1</b><small>جاهز للصوت لاحقًا</small></div>
+            <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مايك 2</b><small>جاهز للصوت لاحقًا</small></div>
+            <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مايك 3</b><small>جاهز للصوت لاحقًا</small></div>
           </div>
           <div class="room-body-grid">
             <div class="room-chat-area" id="roomChatArea">
               <div id="roomBanNotice" class="notice danger hidden" style="margin:8px 14px">أنت محظور من هذا الروم</div>
               <div id="roomMuteNotice" class="notice hidden" style="margin:8px 14px;background:#fff3cd;color:#8a6d00">أنت مكتوم في هذا الروم</div>
-              <div class="cbox" id="roomChat"></div>
-              <div id="roomVoiceStatus" class="tiny muted" style="padding:0 12px"></div>
-              <div class="cinput" id="roomInputRow">
-                <button class="ghost" id="roomEmoji">😀</button>
-                <button class="soft" id="roomVoiceBtn" type="button" title="تسجيل فويس في الروم">🎙️</button>
-                <input id="roomInput" placeholder="اكتب رسالتك...">
-                <button id="roomSend">إرسال</button>
-              </div>
+              <div class="cbox" id="roomChat"></div><div id="roomVoiceStatus" class="tiny muted" style="padding:0 12px"></div>
+              <div class="cinput" id="roomInputRow"><button class="ghost" id="roomEmoji">😀</button><button class="soft" id="roomVoiceBtn" type="button" title="تسجيل فويس في الروم">🎙️</button><input id="roomInput" placeholder="اكتب رسالتك..."><button id="roomSend">إرسال</button></div>
             </div>
-            <aside class="room-side">
-              <h4>المشرفون</h4>
-              <div id="roomSideMods"></div>
-              <h4 style="margin-top:14px">الأعضاء</h4>
-              <div id="roomSideMembers"></div>
-            </aside>
+            <aside class="room-side room-side-v56"><h4>المتواجدون في الروم</h4><div id="roomSideMembers"></div><h4 style="margin-top:14px">أحداث الروم</h4><div id="roomEventFeed" class="room-event-feed-v56"><div class="tiny muted">ستظهر أحداث الانضمام والمغادرة هنا.</div></div></aside>
           </div>
         </div>
       </section>
@@ -1277,6 +1309,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
             <div class="avatar lg" id="profileAv">ل</div>
             <h2 style="font-size:20px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap" id="profileTitle">ملفي الشخصي</h2>
             <div class="row wrap profile-role-line" id="profileRoleLine"></div>
+            <div id="profilePresence" class="hidden" aria-live="polite"></div>
             <div class="tiny muted hidden" id="profileMeta"></div>
             <div class="row wrap" style="margin-top:8px;font-size:12.5px;color:var(--muted)" id="profileDetails"></div>
             <p id="profileBio" class="profile-bio-display hidden" aria-live="polite"></p>
@@ -1347,6 +1380,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         </div>
         <div class="panel">
           <h3>الخصوصية</h3>
+          <label class="label">مين يقدر يشوف ملفك الشخصي؟</label>
+          <select id="profileVisibility"><option value="public">عام — أي شخص يقدر يشوفه</option><option value="private">خاص — الأصدقاء المقبولون فقط</option></select>
           <label class="label">من يقدر يرسل طلبات صداقة؟</label>
           <select id="privFr"><option value="everyone">الكل</option><option value="friends">الأصدقاء</option><option value="nobody">لا أحد</option></select>
           <label class="label">من يقدر يراسلك؟</label>
@@ -1371,7 +1406,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
       <section id="p-admin" class="page hidden">
         <div class="owner-console-head"><div><span class="owner-console-kicker">LAMMETNA CONTROL CENTER</span><h2>👑 مركز إدارة لمتنا</h2><p>إدارة الهوية والأعضاء والرومات والإعلانات من مكان واحد.</p></div><div class="owner-console-seal">♛</div></div>
-        <div class="panel permission-guide"><h3>🛡️ حدود الصلاحيات</h3><div class="permission-grid"><div><b>المالك الأعلى</b><span>إدارة الهوية، تعيين الإدارة، الإشراف الكامل، والتحكم في إعدادات المنصة.</span></div><div><b>المشرف</b><span>متابعة الأعضاء والبلاغات والرومات حسب الصلاحيات الحالية، دون امتيازات المالك.</span></div><div><b>العضو</b><span>استخدام النشر والرسائل والصداقة والرومات والهدايا وفق إعدادات المنصة.</span></div></div><p class="tiny muted">تغيير الأدوار يظل محكومًا بفحوصات الصلاحية الموجودة في قاعدة البيانات؛ لا تمنح الواجهة وحدها أي صلاحية إضافية.</p></div>
+        <div class="panel permission-guide"><h3>🛡️ حدود الصلاحيات</h3><div class="permission-grid"><div><b>مؤسس لمتنا</b><span>إدارة الهوية، تعيين الإدارة، الإشراف الكامل، والتحكم في إعدادات المنصة.</span></div><div><b>المشرف</b><span>متابعة الأعضاء والبلاغات والرومات حسب الصلاحيات الحالية، دون امتيازات المالك.</span></div><div><b>العضو</b><span>استخدام النشر والرسائل والصداقة والرومات والهدايا وفق إعدادات المنصة.</span></div></div><p class="tiny muted">تغيير الأدوار يظل محكومًا بفحوصات الصلاحية الموجودة في قاعدة البيانات؛ لا تمنح الواجهة وحدها أي صلاحية إضافية.</p></div>
         <div class="panel" id="seniorOfficePanel">
           <h3>👑 إدارة المناصب العليا</h3>
           <div class="platform-office-note">منصب «أميرة الشات» يملك صلاحيات إدارة المنصة، لكنه لا يستطيع سحب صفة المالك الأساسي أو تغييرها أو تعيين مالك بديل. المالك الأساسي وحده يدير هذا المنصب.</div>
@@ -1460,7 +1495,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="43.7.0";
+  const APP_BUILD_VERSION="56.0.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -1473,15 +1508,30 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   let cImg=null,cVid=null;
   let currentRoute={page:"home",id:null};
   const profileVisitLogged=new Set();
+  let viewedProfileForPresence=null,viewedVipForPresence=null;
 
   const $=id=>document.getElementById(id);
   const show=(id,v=true)=>{const e=$(id);if(e)e.classList.toggle("hidden",!v)};
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const isOnline=lastSeen=>!!lastSeen && (Date.now()-new Date(lastSeen).getTime())<120000;
+  function presenceLabel(profile, self=false, vip=null){
+    if(!profile)return "";
+    const vipActive=!!(vip?.tier&&VIP_INFO[vip.tier]&&(!vip.expires_at||new Date(vip.expires_at)>new Date()));
+    if(profile.presence_hidden && vipActive && !self)return "";
+    if(profile.presence_hidden && vipActive && self)return "حالة ظهورك مخفية";
+    const value=profile.last_seen;if(!value)return "لم يسجل ظهور بعد";
+    const diff=Math.max(0,Date.now()-new Date(value).getTime());
+    if(diff<120000)return "🟢 متصل الآن";
+    const mins=Math.floor(diff/60000);if(mins<60)return `آخر ظهور منذ ${Math.max(1,mins)} دقيقة`;
+    const hours=Math.floor(mins/60);if(hours<24)return `آخر ظهور منذ ${hours} ${hours===1?"ساعة":"ساعات"}`;
+    const days=Math.floor(hours/24);if(days<30)return `آخر ظهور منذ ${days} ${days===1?"يوم":"أيام"}`;
+    const months=Math.floor(days/30);if(months<12)return `آخر ظهور منذ ${months} ${months===1?"شهر":"شهور"}`;
+    const years=Math.floor(days/365);return `آخر ظهور منذ ${years} ${years===1?"سنة":"سنوات"}`;
+  }
   const fmt=d=>{const n=new Date(),t=new Date(d),df=(n-t)/1000;if(df<60)return"الآن";if(df<3600)return"منذ "+Math.floor(df/60)+" د";if(df<86400)return"منذ "+Math.floor(df/3600)+" س";if(df<604800)return"منذ "+Math.floor(df/86400)+" ي";return t.toLocaleDateString("ar-EG")};
   const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove("show"),2400)};
   const setAv=(el,name,url=null)=>{if(!el)return;if(url){el.innerHTML=`<img src="${esc(url)}" alt="" loading="lazy">`;el.classList.add("has-image")}else{el.textContent=(name||"ل").trim().slice(0,1);el.classList.remove("has-image")}};
-  const rBadge=r=>r==="owner"?'<span class="badge owner">♛ المالك الأعلى</span>':r==="platform_deputy"?`<span class="badge deputy">👑 ${esc(deputyDisplayTitle||"أميرة الشات")}</span>`:r==="admin"?'<span class="badge admin">🛡️ مشرف</span>':r==="moderator"?'<span class="badge mod">مشرف روم</span>':"";
+  const rBadge=r=>r==="owner"?'<span class="badge owner">♛ مؤسس لمتنا</span>':r==="platform_deputy"?`<span class="badge deputy">👑 ${esc(deputyDisplayTitle||"أميرة الشات")}</span>`:r==="admin"?'<span class="badge admin">🛡️ مشرف</span>':r==="moderator"?'<span class="badge mod">مشرف روم</span>':"";
   const lBadge=l=>`<span class="badge level">Lv.${l||1}</span>`;
   const VIP_INFO={gold:{label:"ذهبي",icon:"👑",cls:"gold"},ice:{label:"ثلجي",icon:"❄️",cls:"ice"},diamond:{label:"ماسي",icon:"💎",cls:"diamond"},legendary:{label:"أسطوري",icon:"🌟",cls:"legendary"}};
   function vipPill(v){const x=VIP_INFO[v?.tier];return x?`<span class="vip-pill ${x.cls}">${x.icon} VIP ${x.label}</span>`:""}
@@ -1582,7 +1632,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       try{const r=await db.from("app_releases").select("version,notes,published_at").eq("id","main").maybeSingle();if(!r.error&&r.data)release=r.data}catch(e){}
       try{const vr=await fetch("./version.json?check="+Date.now(),{cache:"no-store"});if(vr.ok){const v=await vr.json();if(v.version&&(!release||versionIsNewer(v.version,release.version)))release={version:v.version,notes:v.notes||"يتوفر تحديث جديد من لمتنا."}}}catch(e){}
       if(!release)return;latestRelease=release;
-      show("updateBar",false);
+      const hasNewer=versionIsNewer(release.version,APP_BUILD_VERSION);
+      if($("updateNotes"))$("updateNotes").textContent=release.notes||"يتوفر تحديث جديد من لمتنا.";
+      show("updateBar",hasNewer);
     }catch(e){console.warn("release check:",e)}
   }
   // فحص تلقائي دوري؛ لا يقطع جلسة المستخدم ولا يعيد تحميل الصفحة من تلقاء نفسه.
@@ -1757,8 +1809,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       const isAdmin=role==="owner"||role==="admin";
       show("navAdmin",isAdmin);
       const pr=await db.from("privacy_settings").select("*").eq("user_id",me.id).maybeSingle();
-      if(!pr.data){await db.from("privacy_settings").insert({user_id:me.id});priv={allow_friend_requests:"everyone",allow_messages:"everyone"}}
+      if(!pr.data){await db.from("privacy_settings").insert({user_id:me.id});priv={profile_visibility:"public",allow_friend_requests:"everyone",allow_messages:"everyone"}}
       else priv=pr.data;
+      if($("profileVisibility"))$("profileVisibility").value=priv.profile_visibility||"public";
       const n=prof.display_name||me.email;
       setAv($("composerAv"),n);
       $("sCountry").innerHTML='<option value="">اختر</option>'+COUNTRIES.map(c=>`<option value="${c[0]}">${c[1]} ${c[2]}</option>`).join("");
@@ -1771,7 +1824,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       loadCounts();
       subscribeNotifs();
       dailyBonus();
-      const touchPresence=()=>{if(document.visibilityState==="visible")db.from("profiles").update({last_seen:new Date().toISOString()}).eq("id",me.id)};
+      const touchPresence=()=>{if(document.visibilityState==="visible"){const stamp=new Date().toISOString();if(prof)prof.last_seen=stamp;db.from("profiles").update({last_seen:stamp}).eq("id",me.id).then(({error})=>{if(error)console.warn("Presence update:",error.message)});if(currentRoute?.page==="profile"&&(pTarget||me.id)===me.id)updateProfilePresence()}};
       touchPresence();setInterval(touchPresence,45000);document.addEventListener("visibilitychange",touchPresence);
       const st=$("soundToggle");
       if(st){st.checked=localStorage.getItem("sound")!=="off";st.onchange=()=>localStorage.setItem("sound",st.checked?"on":"off")}
@@ -1807,6 +1860,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     if(id) hash+="/"+id;
     if(location.hash!==hash) history.pushState(null,"",hash);
     currentRoute={page,id};
+    document.body.classList.toggle("lam-room-focus",page==="room");
     try{sessionStorage.setItem("lammetna_last_route",JSON.stringify({page,id}))}catch(e){}
     if(page==="profile"&&id) pTarget=id;
     else if(page!=="profile") pTarget=null;
@@ -2104,9 +2158,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   // V53: تحديث مسميات خانات الأصدقاء المميزين مع الحفاظ على مفاتيح التخزين الحالية.
   // ترتيب RTL كما هو: الدائم يمين، المفضل في المنتصف، المميز يسار.
   const FEATURED_FRIEND_SLOTS=[
-    {key:"eternal",label:"الصديق الدائم",descriptor:"رفيق العمر والوفاء",hint:"الصديق الدائم"},
-    {key:"angel",label:"الصديق المفضل",descriptor:"الأقرب إلى القلب",hint:"الصديق المفضل"},
-    {key:"close",label:"الصديق المميز",descriptor:"له مكانة خاصة",hint:"الصديق المميز"}
+    {key:"eternal",label:"الصديق الأبدي",descriptor:"رفيق العمر والوفاء",hint:"الصديق الأبدي"},
+    {key:"angel",label:"الملائكي المقرب",descriptor:"مكانة ملائكية خاصة",hint:"الملائكي المقرب"},
+    {key:"close",label:"الصديق المقرب",descriptor:"له مكانة خاصة",hint:"الصديق المقرب"}
   ];
   async function loadProfileFeaturedFriends(uid){
     const box=$("profileFeaturedFriends");if(!box)return;
@@ -2131,6 +2185,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   }
 
   // ============ PROFILE ============
+  function updateProfilePresence(){
+    const el=$("profilePresence");if(!el)return;
+    const uid=pTarget||me?.id;const isSelf=uid===me?.id;const text=presenceLabel(isSelf?prof:viewedProfileForPresence,isSelf,viewedVipForPresence);
+    el.textContent=text;el.classList.toggle("hidden",!text);el.classList.toggle("online",!!text&&text.includes("متصل الآن"));
+  }
   async function renderProfile(){
     const uid=pTarget||me.id;
     const renderSeq=++profileRenderSeq;
@@ -2138,7 +2197,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
     const p=uid===me.id?prof:(await db.from("profiles").select("*").eq("id",uid).maybeSingle()).data;
     if(!isCurrentProfile())return;
-    if(!p){$("profileContent").innerHTML='<div class="empty"><h3>لا يوجد مستخدم</h3></div>';return}
+    if(!p){
+      let allowed=false;try{const access=await db.rpc("lammetna_can_view_profile",{p_profile_id:uid});allowed=access.data===true}catch(e){}
+      $("profileContent").innerHTML=allowed?'<div class="empty"><h3>تعذر تحميل الملف الشخصي</h3><p>حاول تحديث الصفحة.</p></div>':'<div class="panel empty"><div class="ic">🔒</div><h3>هذا الملف الشخصي خاص</h3><p>يمكن للأصدقاء المقبولين فقط مشاهدة هذا الملف.</p></div>';
+      return;
+    }
+    viewedProfileForPresence=p;
     const name=p.display_name||"مستخدم";
     let rl=uid===me.id?role:((await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member");
     if(!isCurrentProfile())return;
@@ -2160,6 +2224,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     const ownerMarks=rl==="owner"?'':(rl==="platform_deputy"?'':(rl==="admin"?'<span class="lam-owner-mark admin-mark">🛡️ إدارة</span>':''));
     $("profileTitle").innerHTML=vipName(name,vip);
     $("profileRoleLine").innerHTML=rBadge(rl)+lBadge(p.level)+ownerMarks+vipPill(vip)+`<span class="profile-member-id">ID ${esc(p.serial??"")}</span>`;
+    updateProfilePresence();
     $("profileMeta").textContent=uid===me.id?"ملفك الشخصي":"";
     const profileBio=String(p.bio||"").trim();
     $("profileBio").textContent=profileBio;
@@ -2191,11 +2256,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       let selfTools='<div class="profile-art-admin">';
       if(role==="owner")selfTools+='<button class="soft" id="ownerProfileArtSelf">🎨 تخصيص مظهر حسابي</button><button class="outline" id="ownerShowcaseSelf">🖼️ إدارة صورة الملف</button>';
       if(vipActive)selfTools+=`<button class="outline" id="toggleVisitStealth">${stealthOn?'🕶️ إيقاف التخفي':'🕶️ تشغيل التخفي'}</button>`;
+      if(vipActive)selfTools+=`<button class="outline" id="togglePresenceVisibility">${p.presence_hidden?'🟢 إظهار حالة الظهور':'🕶️ إخفاء حالة الظهور'}</button>`;
       selfTools+='<button class="outline" id="viewProfileVisitorsBtn">👁️ سجل الزوار</button></div>';
       act.innerHTML=selfTools;
       if($("ownerProfileArtSelf"))$("ownerProfileArtSelf").onclick=()=>openProfileArtManager(uid,name);
       if($("ownerShowcaseSelf"))$("ownerShowcaseSelf").onclick=()=>openShowcaseManager(uid);
       if($("toggleVisitStealth"))$("toggleVisitStealth").onclick=async()=>{const b=$("toggleVisitStealth");b.disabled=true;const r=await db.rpc("lammetna_set_visit_stealth",{p_enabled:!stealthOn});if(r.error){b.disabled=false;return toast("تعذر تغيير التخفي: "+r.error.message)}toast(!stealthOn?"تم تشغيل التخفي؛ زياراتك ستُحسب دون إظهار اسمك.":"تم إيقاف التخفي");renderProfile()};
+      if($("togglePresenceVisibility"))$("togglePresenceVisibility").onclick=async()=>{const b=$("togglePresenceVisibility");b.disabled=true;const hidden=!p.presence_hidden;const r=await db.rpc("lammetna_set_presence_visibility",{p_hidden:hidden});if(r.error){b.disabled=false;return toast("تعذر تغيير حالة الظهور: "+r.error.message)}p.presence_hidden=hidden;prof.presence_hidden=hidden;toast(hidden?"تم إخفاء حالة ظهورك":"تم إظهار حالة ظهورك");await renderProfile()};
       if($("viewProfileVisitorsBtn"))$("viewProfileVisitorsBtn").onclick=async()=>{const b=$("viewProfileVisitorsBtn");b.disabled=true;const r=await db.rpc("lammetna_get_profile_visitors",{p_profile_id:me.id});b.disabled=false;if(r.error)return toast("تعذر تحميل الزوار: "+r.error.message);const data=r.data||{};const visits=Array.isArray(data.visits)?data.visits:[];openModal(`<h3>👁️ سجل زوار ملفك</h3><p class="tiny muted">إجمالي الزيارات: ${Number(data.total_visits||0)} — الزيارات المتخفية محسوبة دون كشف أصحابها.</p><div style="max-height:55vh;overflow:auto;margin-top:12px">${visits.map(v=>`<div class="chip"><div class="avatar sm">${esc((v.display_name||'ع').slice(0,1))}</div><div class="grow"><b>${esc(v.display_name||'عضو')}</b><div class="tiny muted">#${esc(v.serial||'')} · ${fmt(v.visited_at)}</div></div></div>`).join('')||'<div class="empty">لا توجد زيارات ظاهرة حتى الآن.</div>'}</div><button class="outline" id="closeVisitorsModal" style="margin-top:12px">إغلاق</button>`);$("closeVisitorsModal").onclick=closeModal};
     }
     if(uid!==me.id){
@@ -2375,14 +2442,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       const r=await db.from("friendships").select("*").eq("status","accepted").or(`requester.eq.${me.id},addressee.eq.${me.id}`);
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">👥</div><h3>لا يوجد أصدقاء</h3></div>';return}
       const ids=r.data.map(f=>f.requester===me.id?f.addressee:f.requester);
-      const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);
+      const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,presence_hidden,avatar_url").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
       ids.forEach(id=>vipCache.delete(id));
       const vipMap=await readVipMap(ids);
       box.innerHTML=r.data.map(f=>{
         const o=f.requester===me.id?f.addressee:f.requester;
         const pp=pm[o]||{display_name:"عضو",serial:0,level:1};const vv=vipMap[o];
-        return `<div class="chip"><div class="avatar sm clickable ${vipClass(vv)}" data-view="${o}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc((pp.display_name||"ع")[0])}</div><div class="grow clickable" data-view="${o}" style="cursor:pointer"><b>${vipName(pp.display_name,vv)} ${vipPill(vv)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</div></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
+        return `<div class="chip"><div class="avatar sm clickable ${vipClass(vv)}" data-view="${o}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc((pp.display_name||"ع")[0])}</div><div class="grow clickable" data-view="${o}" style="cursor:pointer"><b>${vipName(pp.display_name,vv)} ${vipPill(vv)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny ${isOnline(pp.last_seen)&&!(pp.presence_hidden&&vv?.tier&&(!vv.expires_at||new Date(vv.expires_at)>new Date()))?'online-label':'muted'}">${esc(presenceLabel(pp,false,vv))}</div></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
       }).join("");
       box.querySelectorAll("[data-msg]").forEach(b=>b.onclick=()=>openConvWith(b.dataset.msg));
       box.querySelectorAll("[data-uf]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف الصديق؟"))return;await db.from("friendships").delete().eq("id",b.dataset.uf);loadFriends()});
@@ -2519,7 +2586,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       if(!conversations.length){box.innerHTML='<div class="empty"><div class="ic">✉️</div><h3>لا توجد محادثات</h3><p>ابدأ محادثة من ملف أحد الأعضاء.</p></div>';return}
       const ids=[...new Set(conversations.map(c=>c.user1===me.id?c.user2:c.user1).filter(Boolean))];
       let profiles={data:[]};
-      if(ids.length){profiles=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);if(profiles.error)throw profiles.error;}
+      if(ids.length){profiles=await db.from("profiles").select("id,display_name,serial,level,last_seen,presence_hidden,avatar_url").in("id",ids);if(profiles.error)throw profiles.error;}
       if(seq!==privateListSeq||currentRoute?.page!=="messages")return;
       const pm={};(profiles.data||[]).forEach(x=>pm[x.id]=x);
       const vipMap=await readVipMap(ids);
@@ -2753,25 +2820,29 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     const roomVisual=visualRes.data||{};
     $("roomPageName").textContent=room.name;
-    $("roomPageDesc").textContent=room.description||"";
-    $("roomPageCover").style.background=roomVisual.cover_url?`url(${JSON.stringify(roomVisual.cover_url)}) center/cover no-repeat`:`linear-gradient(135deg, ${getRoomColor(room)}, ${getRoomColor2(room)})`;
+    $("roomPageDesc").textContent=room.description||"لا يوجد وصف للروم حتى الآن";
+    const roomCover=roomVisual.cover_url||"";
+    $("roomThumb").innerHTML=roomCover?`<img src="${esc(roomCover)}" alt="صورة الروم">`:`<span>${esc(room.icon||"💬")}</span>`;
+    $("roomPublicId").textContent=String(room.id).slice(0,8);
+    $("roomInfoId").textContent=String(room.id);
     const chatArea=$("roomChatArea");if(chatArea)chatArea.style.backgroundImage=roomVisual.wall_url?`url(${JSON.stringify(roomVisual.wall_url)})`:"";
-    // owner
-    const ownerP=room.owner_id||room.created_by;
-    if(ownerP){
-      const op=await db.from("profiles").select("display_name").eq("id",ownerP).maybeSingle();
-      if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
-      $("rOwner").textContent=op.data?.display_name||"مالك الروم";
-      $("rOwner").onclick=()=>{pTarget=ownerP;nav("profile",ownerP)};
-    } else {$("rOwner").textContent=""}
-    // show/hide manage button
-    const isAdmin=role==="owner"||role==="admin";
-    const isOwner=room.owner_id===me.id||room.created_by===me.id;
-    const modCheck=await db.from("room_moderators").select("user_id,permissions").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
+    $("roomInfoBtn").onclick=()=>{const panel=$("roomInfoPanel");panel.hidden=!panel.hidden};
+    $("roomBannedBtn").onclick=()=>openRoomManage();
+    // Resolve room-specific roles without changing platform-wide authority.
+    const isPlatformAdmin=role==="owner"||role==="admin";
+    const primaryRoomOwner=room.owner_id===me.id||room.created_by===me.id;
+    const [modCheck,staffSelf]=await Promise.all([
+      db.from("room_moderators").select("user_id,permissions").eq("room_id",rid).eq("user_id",me.id).maybeSingle(),
+      db.from("room_staff_assignments").select("staff_role").eq("room_id",rid).eq("user_id",me.id).maybeSingle()
+    ]);
     if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
-    const isMod=!!modCheck.data;
-    if(room.is_locked&&!isAdmin&&!isOwner&&!isMod){toast("الروم مقفول حاليًا من الإدارة");curRoom=null;try{history.replaceState(null,"","#/rooms")}catch(e){}nav("rooms",null,false);return}
+    const assignedRole=staffSelf.data?.staff_role;
+    const isOwner=primaryRoomOwner||assignedRole==="co_owner";
+    const isAdmin=isPlatformAdmin||assignedRole==="admin";
+    const isMod=role==="moderator"||!!modCheck.data||assignedRole==="moderator";
+    if(room.is_locked&&!isPlatformAdmin&&!isOwner&&!isAdmin&&!isMod){toast("الروم مقفول حاليًا من الإدارة");curRoom=null;try{history.replaceState(null,"","#/rooms")}catch(e){}nav("rooms",null,false);return}
     show("roomManageBtn",isAdmin||isOwner||isMod);
+    show("roomClearChatBtn",isAdmin||isOwner||isMod);
     nav("room",rid,false);
     try{await db.from("room_members").upsert({room_id:rid,user_id:me.id})}catch(e){console.warn("join room:",e)}
     const ban=await db.from("room_bans").select("*").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
@@ -2791,36 +2862,82 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     loadRoomMsgs(rid);
     loadRoomSide(rid);
     if(roomSub)db.removeChannel(roomSub);
-    roomSub=db.channel("rm-"+rid).on("postgres_changes",{event:"*",schema:"public",table:"room_messages",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid)).on("postgres_changes",{event:"*",schema:"public",table:"voice_notes",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid)).on("postgres_changes",{event:"*",schema:"public",table:"room_visual_settings",filter:`room_id=eq.${rid}`},()=>enterRoom(rid)).on("postgres_changes",{event:"*",schema:"public",table:"room_member_roles",filter:`room_id=eq.${rid}`},()=>{loadRoomSide(rid);loadRoomMsgs(rid)}).subscribe();
+    roomSub=db.channel("rm-"+rid).on("postgres_changes",{event:"*",schema:"public",table:"room_messages",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid)).on("postgres_changes",{event:"*",schema:"public",table:"voice_notes",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid)).on("postgres_changes",{event:"*",schema:"public",table:"room_visual_settings",filter:`room_id=eq.${rid}`},()=>enterRoom(rid)).on("postgres_changes",{event:"*",schema:"public",table:"room_member_roles",filter:`room_id=eq.${rid}`},()=>{loadRoomSide(rid);loadRoomMsgs(rid)}).on("postgres_changes",{event:"*",schema:"public",table:"room_members",filter:`room_id=eq.${rid}`},payload=>{loadRoomSide(rid);loadRoomStats(rid);const row=payload.new||payload.old;if(row?.user_id)roomEvent(row.user_id,payload.eventType==="DELETE"?"غادر الروم":"انضم إلى الروم")}).on("postgres_changes",{event:"*",schema:"public",table:"room_staff_assignments",filter:`room_id=eq.${rid}`},()=>loadRoomSide(rid)).subscribe();
   }
 
   async function loadRoomStats(rid){
     const a=await db.from("room_members").select("room_id",{count:"exact",head:true}).eq("room_id",rid);
-    const b=await db.from("room_moderators").select("room_id",{count:"exact",head:true}).eq("room_id",rid);
     const c=await db.from("room_bans").select("room_id",{count:"exact",head:true}).eq("room_id",rid);
-    $("rMem").textContent=a.count||0;$("rMod").textContent=b.count||0;$("rBan").textContent=c.count||0;
+    $("rMem").textContent=a.count||0;$("rBan").textContent=c.count||0;$("roomLiveCount").textContent=a.count||0;
   }
-
+  async function roomEvent(uid,label){
+    const feed=$("roomEventFeed");if(!feed)return;
+    const pr=await db.from("profiles").select("id,display_name").eq("id",uid).maybeSingle();
+    const item=document.createElement("button");item.type="button";item.className="room-event-v56";item.textContent=`${pr.data?.display_name||"عضو"} ${label} · ${new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}`;
+    item.onclick=()=>{pTarget=uid;nav("profile",uid)};feed.prepend(item);while(feed.children.length>12)feed.lastElementChild.remove();
+  }
+  function roomStaffCircle(profile,kind,label){
+    const name=profile.display_name||"عضو",avatar=profile.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="">`:`<span>${esc(name.slice(0,1))}</span>`;
+    return `<div class="room-staff-person-v56 ${kind}" data-prof="${profile.id}" title="${esc(label)}"><div class="room-staff-avatar-v56">${avatar}</div><b>${esc(name)}</b></div>`;
+  }
   let roomSideSeq=0;
   async function loadRoomSide(rid){
     const sideSeq=++roomSideSeq;
-    const mods=await db.from("room_moderators").select("user_id").eq("room_id",rid);if(sideSeq!==roomSideSeq||curRoom!==rid)return;
-    const mem=await db.from("room_members").select("user_id").eq("room_id",rid);if(sideSeq!==roomSideSeq||curRoom!==rid)return;
-    const distinguished=await db.from("room_member_roles").select("user_id").eq("room_id",rid).eq("role","distinguished");if(sideSeq!==roomSideSeq||curRoom!==rid)return;
-    const distinguishedSet=new Set((distinguished.data||[]).map(x=>x.user_id));
-    const ids=[...new Set([...(mods.data||[]).map(x=>x.user_id),...(mem.data||[]).map(x=>x.user_id)])];
-    if(!ids.length){$("roomSideMods").innerHTML='<div class="tiny muted">لا يوجد</div>';$("roomSideMembers").innerHTML='<div class="tiny muted">لا يوجد</div>';return}
-    const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);
+    const [mods,mem,assignments,roomRes]=await Promise.all([
+      db.from("room_moderators").select("user_id").eq("room_id",rid),
+      db.from("room_members").select("user_id").eq("room_id",rid),
+      db.from("room_staff_assignments").select("user_id,staff_role").eq("room_id",rid),
+      db.from("rooms").select("owner_id,created_by").eq("id",rid).maybeSingle()
+    ]);
+    if(sideSeq!==roomSideSeq||curRoom!==rid)return;
+    const assigned=assignments.error?[]:(assignments.data||[]), legacyMods=(mods.data||[]).map(x=>({user_id:x.user_id,staff_role:"moderator"}));
+    const roleMap=new Map();
+    assigned.forEach(x=>roleMap.set(x.user_id,x.staff_role));
+    legacyMods.forEach(x=>{if(!roleMap.has(x.user_id))roleMap.set(x.user_id,"moderator")});
+    const primaryOwner=roomRes.data?.owner_id||roomRes.data?.created_by;
+    const owners=[...new Set([primaryOwner,...assigned.filter(x=>x.staff_role==="co_owner").map(x=>x.user_id)].filter(Boolean))].slice(0,2);
+    const admins=[...new Set(assigned.filter(x=>x.staff_role==="admin").map(x=>x.user_id))].slice(0,4);
+    const moderators=[...new Set([...roleMap.entries()].filter(([id,r])=>r==="moderator").map(([id])=>id))].slice(0,10);
+    const memberIds=(mem.data||[]).map(x=>x.user_id);
+    const ids=[...new Set([...owners,...admins,...moderators,...memberIds])];
+    const p=ids.length?await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids):{data:[]};
+    if(sideSeq!==roomSideSeq||curRoom!==rid)return;
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);
-    $("roomSideMods").innerHTML=(mods.data||[]).map(x=>{
-      const pp=pm[x.user_id]||{display_name:"عضو"},vv=vipMap[x.user_id];
-      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm ${vipClass(vv)}">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div><span>${vipName(pp.display_name,vv)} ${vipPill(vv)} ${distinguishedSet.has(x.user_id)?'<span class="room-role-badge">⭐ مميز</span>':''}<small class="presence ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</small></span> <span class="tag mod">مشرف</span></div>`;
-    }).join("")||'<div class="tiny muted">لا يوجد</div>';
-    $("roomSideMembers").innerHTML=(mem.data||[]).filter(x=>!(mods.data||[]).some(m=>m.user_id===x.user_id)).slice(0,50).map(x=>{
-      const pp=pm[x.user_id]||{display_name:"عضو"},vv=vipMap[x.user_id];
-      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm ${vipClass(vv)}">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div><span>${vipName(pp.display_name,vv)} ${vipPill(vv)} ${distinguishedSet.has(x.user_id)?'<span class="room-role-badge">⭐ مميز</span>':''}<small class="presence ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</small></span></div>`;
-    }).join("")||'<div class="tiny muted">لا يوجد</div>';
-    document.querySelectorAll("#roomSideMods [data-prof], #roomSideMembers [data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
+    const renderGroup=(groupId,wrapId,ids,kind,label)=>{const el=$(groupId),html=ids.map(id=>pm[id]?roomStaffCircle(pm[id],kind,label):"").join("");el.innerHTML=html;show(wrapId,!!html)};
+    renderGroup("roomOwners","roomOwnersGroup",owners,"owner","مالك الروم");renderGroup("roomAdmins","roomAdminsGroup",admins,"admin","إدارة الروم");renderGroup("roomMods","roomModsGroup",moderators,"mod","مشرف");
+    const memberHtml=memberIds.filter(id=>!roleMap.has(id)&&!owners.includes(id)&&!admins.includes(id)).slice(0,70).map(id=>pm[id]?`<div class="mini-chip clickable" data-room-member="${id}"><div class="avatar sm" data-prof="${id}">${pm[id].avatar_url?`<img src="${esc(pm[id].avatar_url)}" alt="">`:esc((pm[id].display_name||"ع")[0])}</div><span data-prof="${id}">${esc(pm[id].display_name||"عضو")}<small class="presence muted">${esc(presenceLabel(pm[id],false,vipMap[id]))}</small></span></div>`:"").join("");
+    $("roomSideMembers").innerHTML=memberHtml||'<div class="tiny muted">لا يوجد أعضاء ظاهرون</div>';
+    document.querySelectorAll("#roomSideMembers [data-room-member]").forEach(b=>b.onclick=()=>openRoomMemberActions(b.dataset.roomMember));
+    document.querySelectorAll(".room-role-circles-v56 [data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
+    $("rMod").textContent=moderators.length+admins.length;
+  }
+
+  async function openRoomMemberActions(uid){
+    if(!curRoom||!uid)return;
+    const [rr,ss,mm,pp]=await Promise.all([
+      db.from("rooms").select("owner_id,created_by").eq("id",curRoom).maybeSingle(),
+      db.from("room_staff_assignments").select("staff_role").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle(),
+      db.from("room_moderators").select("permissions").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle(),
+      db.from("profiles").select("id,display_name,avatar_url").eq("id",uid).maybeSingle()
+    ]);
+    if(!pp.data)return;
+    const primaryOwner=rr.data?.owner_id||rr.data?.created_by;
+    const selfPrimary=rr.data?.owner_id===me.id||rr.data?.created_by===me.id;
+    const selfRole=ss.data?.staff_role;
+    const canModerate=role==="owner"||role==="admin"||selfPrimary||selfRole==="co_owner"||selfRole==="admin"||mm.data?.permissions?.manage_members===true;
+    const targetRole=await db.from("room_staff_assignments").select("staff_role").eq("room_id",curRoom).eq("user_id",uid).maybeSingle();
+    const protectedTarget=uid===primaryOwner||["co_owner","admin"].includes(targetRole.data?.staff_role);
+    const name=esc(pp.data.display_name||"عضو"),avatar=pp.data.avatar_url?`<img src="${esc(pp.data.avatar_url)}" alt="">`:esc((pp.data.display_name||"ع")[0]);
+    let html=`<div class="row" style="gap:10px;align-items:center"><div class="avatar">${avatar}</div><div class="grow"><b>${name}</b><div class="tiny muted">إجراءات العضو داخل الروم</div></div></div><div class="col" style="gap:8px;margin-top:16px"><button class="soft" id="roomMemberProfile">عرض الملف الشخصي</button>`;
+    if(canModerate&&!protectedTarget&&uid!==me.id){html+=`<button class="outline" id="roomMemberKick">طرد من الروم</button><button class="danger" id="roomMemberBan">حظر من الروم لمدة يوم</button>`}
+    if((selfPrimary||role==="owner"||role==="admin")&&!protectedTarget&&uid!==me.id){html+=`<button class="soft" id="roomMemberPromote">تعيينه مشرفًا</button>`}
+    html+=`<button class="ghost" id="roomMemberClose">إغلاق</button></div>`;
+    openModal(html);
+    $("roomMemberClose").onclick=closeModal;
+    $("roomMemberProfile").onclick=()=>{closeModal();pTarget=uid;nav("profile",uid)};
+    if($("roomMemberKick"))$("roomMemberKick").onclick=async()=>{if(!confirm("تأكيد طرد العضو من الروم؟"))return;const x=await db.from("room_members").delete().eq("room_id",curRoom).eq("user_id",uid);if(x.error)return toast("تعذر الطرد: "+x.error.message);closeModal();loadRoomSide(curRoom);loadRoomStats(curRoom);toast("تم طرد العضو")};
+    if($("roomMemberBan"))$("roomMemberBan").onclick=async()=>{if(!confirm("تأكيد حظر العضو لمدة 24 ساعة؟"))return;const until=new Date(Date.now()+86400000).toISOString();const x=await db.from("room_bans").upsert({room_id:curRoom,user_id:uid,banned_by:me.id,until});if(x.error)return toast("تعذر الحظر: "+x.error.message);await db.from("room_members").delete().eq("room_id",curRoom).eq("user_id",uid);closeModal();loadRoomSide(curRoom);loadRoomStats(curRoom);toast("تم حظر العضو")};
+    if($("roomMemberPromote"))$("roomMemberPromote").onclick=async()=>{const x=await db.from("room_staff_assignments").upsert({room_id:curRoom,user_id:uid,staff_role:"moderator",assigned_by:me.id},{onConflict:"room_id,user_id"});if(x.error)return toast("تعذر التعيين: "+x.error.message);closeModal();loadRoomSide(curRoom);toast("تم تعيين العضو مشرفًا")};
   }
 
   async function loadRoomMsgs(rid){
@@ -2857,6 +2974,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   };
   $("roomInput").onkeydown=e=>{if(e.key==="Enter")$("roomSend").click()};
   $("roomEmoji").onclick=e=>emojiPicker(e.target,em=>{$("roomInput").value+=em});
+  $("roomClearChatBtn").onclick=async()=>{
+    if(!curRoom)return;
+    if(!confirm("تأكيد مسح سجل محادثة الروم بالكامل؟ سيتم إخفاء الرسائل القديمة من المحادثة، ولا يمكن التراجع عن العملية من الواجهة."))return;
+    const btn=$("roomClearChatBtn");btn.disabled=true;
+    const result=await db.rpc("lammetna_clear_room_chat",{p_room_id:curRoom});
+    btn.disabled=false;
+    if(result.error){console.error("Clear room chat:",result.error);return toast("تعذر مسح الشات: "+result.error.message)}
+    await loadRoomMsgs(curRoom);toast("تم مسح سجل محادثة الروم");
+  };
   $("roomBackBtn").onclick=()=>{if(roomSub){db.removeChannel(roomSub);roomSub=null}curRoom=null;history.pushState(null,"","#/rooms");nav("rooms")};
 
   // ============ ROOM MANAGEMENT ============
@@ -2865,14 +2991,21 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     const rm=await db.from("rooms").select("*").eq("id",curRoom).maybeSingle();
     if(!rm.data)return toast("خطأ");
     const room=rm.data;
-    const isAdmin=role==="owner"||role==="admin";
-    const isOwner=room.owner_id===me.id||room.created_by===me.id;
-    const modCheck=await db.from("room_moderators").select("user_id,permissions").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle();
-    const isMod=!!modCheck.data;
+    const isPlatformAdmin=role==="owner"||role==="admin";
+    const primaryRoomOwner=room.owner_id===me.id||room.created_by===me.id;
+    const [modCheck,staffSelf]=await Promise.all([
+      db.from("room_moderators").select("user_id,permissions").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle(),
+      db.from("room_staff_assignments").select("staff_role").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle()
+    ]);
+    const assignedRole=staffSelf.data?.staff_role;
+    const isOwner=primaryRoomOwner||assignedRole==="co_owner";
+    const isAdmin=isPlatformAdmin||assignedRole==="admin";
+    const isMod=role==="moderator"||!!modCheck.data||assignedRole==="moderator";
+    const canAssignStaff=isPlatformAdmin||primaryRoomOwner;
     const modPerms=modCheck.data?.permissions||{};
     const canManageVisuals=isAdmin||isOwner||modPerms.manage_visuals===true;
     const canManageMemberRoles=isAdmin||isOwner||modPerms.manage_members===true;
-    if(!isAdmin&&!isOwner&&!isMod)return toast("ليس لديك صلاحية إدارة هذا الروم");
+    if(!isPlatformAdmin&&!isOwner&&!isAdmin&&!isMod)return toast("ليس لديك صلاحية إدارة هذا الروم");
     nav("room-manage");
     $("rmTitle").textContent="إدارة: "+room.name;
     const mods=await db.from("room_moderators").select("user_id").eq("room_id",curRoom);
@@ -2886,7 +3019,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="row wrap"><button class="soft" id="rmToggleLock">${room.is_locked?"🔓 فتح الروم":"🔒 قفل الروم"}</button>
       <button class="soft" id="rmToggleRO">${room.is_readonly?"✏️ السماح بالكتابة":"👁️ قراءة فقط"}</button>
       <button class="soft" id="rmTogglePin">${room.is_pinned?"📌 إلغاء التثبيت":"📌 تثبيت"}</button>
-      ${(isAdmin||isOwner)?`<button class="danger" id="rmDelete">🗑️ حذف الروم</button>`:""}</div>
+      ${(isPlatformAdmin||primaryRoomOwner)?`<button class="danger" id="rmDelete">🗑️ حذف الروم</button>`:""}</div>
     </div>`;
     const vset=await db.from("room_visual_settings").select("cover_url,wall_url").eq("room_id",curRoom).maybeSingle();
     const roomVisual=vset.data||{};
@@ -2900,7 +3033,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <p class="tiny muted" style="margin-top:8px">يمكن لمالك المنصة ومالك الروم، أو المشرف الذي مُنح صلاحية تغيير المظهر، تعديل الصور والاسم.</p>
     </div>`;
     if(isAdmin||isOwner){
-      html+=`<div class="panel"><h3>المشرفون (${(mods.data||[]).length})</h3>
+      const staffRes=await db.from("room_staff_assignments").select("user_id,staff_role").eq("room_id",curRoom);
+      const staff=staffRes.error?[]:(staffRes.data||[]);
+      const staffIds=staff.map(x=>x.user_id);
+      const staffProfiles=staffIds.length?await db.from("profiles").select("id,display_name,avatar_url").in("id",staffIds):{data:[]};
+      const staffNames={};(staffProfiles.data||[]).forEach(x=>staffNames[x.id]=x);
+      const staffTitle={co_owner:"مالك مشارك",admin:"إداري",moderator:"مشرف"};
+      if(canAssignStaff)html+=`<div class="panel"><h3>👑 هيكل مسؤولية الروم</h3>
+        <p class="tiny muted">المالك الأساسي محفوظ من إعدادات الروم. يمكن إضافة مالك مشارك واحد، وحتى 4 إداريين و10 مشرفين. لا تظهر دوائر أو أماكن فارغة.</p>
+        <div id="rmStaffList">${staff.map(x=>`<div class="chip"><div class="avatar sm">${esc((staffNames[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(staffNames[x.user_id]?.display_name||"عضو")}</b> <span class="tag">${staffTitle[x.staff_role]||"مسؤول"}</span></div><button class="ghost" data-staffremove="${x.user_id}">إزالة</button></div>`).join("")||"<div class='tiny muted'>لم يتم تعيين مسؤولين إضافيين بعد.</div>"}</div>
+        <div class="row wrap" style="margin-top:10px"><input id="rmStaffSearch" placeholder="ابحث عن عضو بالاسم" style="flex:1;min-width:150px;margin:0"><select id="rmStaffRole" style="max-width:150px;margin:0"><option value="co_owner">مالك مشارك</option><option value="admin">إداري</option><option value="moderator">مشرف</option></select><button class="soft" id="rmStaffFind">بحث</button></div><div id="rmStaffResults"></div>
+      </div>`;
+      html+=`<div class="panel"><h3>المشرفون الحاليون (${(mods.data||[]).length})</h3>
         <div id="rmModsList">${(mods.data||[]).map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b> <span class="tag mod">مشرف</span></div><button class="ghost" data-unmod="${x.user_id}">إزالة</button></div>`).join("")||"<div class='muted tiny'>لا يوجد مشرفون</div>"}</div>
         <div class="row" style="margin-top:10px"><input id="rmModSearch" placeholder="ابحث عن عضو لتعيينه مشرف..." style="flex:1;margin:0"><button class="soft" id="rmModAdd">بحث</button></div>
         <div class="tiny muted" style="margin:8px 0">الصلاحيات الإضافية للمشرف الذي ستعيّنه:</div>
@@ -2909,7 +3053,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         <div id="rmModResults"></div>
       </div>`;
     }
-    if(isAdmin||isOwner||isMod){
+    if(canManageMemberRoles){
       html+=`<div class="panel"><h3>المحظورون (${bans.data.length})</h3>
         <div id="rmBansList">${bans.data.map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b> <span class="tag banned">${x.until?"حتى "+new Date(x.until).toLocaleDateString("ar-EG"):"دائم"}</span></div><button class="ghost" data-unban="${x.user_id}">فك</button></div>`).join("")||"<div class='muted tiny'>لا يوجد محظورون</div>"}</div>
         <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><input id="rmBanSearch" placeholder="ابحث عن عضو لحظره..." style="flex:1;min-width:140px;margin:0"><select id="rmBanDuration" style="max-width:140px;margin:0"><option value="1">ساعة</option><option value="24">يوم</option><option value="168">أسبوع</option><option value="720">شهر</option><option value="0">دائم</option></select><button class="danger" id="rmBanAdd">بحث</button></div>
@@ -2922,9 +3066,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       <div class="row" style="margin-top:10px"><input id="rmDistSearch" placeholder="ابحث عن عضو لإضافته..." style="flex:1;margin:0"><button class="soft" id="rmDistAdd">بحث</button></div><div id="rmDistResults"></div>
     </div>`;
     html+=`<div class="panel"><h3>الأعضاء (${mem.data.length})</h3>
-      <div style="max-height:240px;overflow:auto">${mem.data.map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b></div>${(isAdmin||isOwner||isMod)?`<button class="ghost" data-kick="${x.user_id}">طرد</button>${(isAdmin||isOwner)?`<button class="ghost" data-mute="${x.user_id}">كتم</button>`:""}`:""}</div>`).join("")||"<div class='muted tiny'>لا يوجد أعضاء</div>"}</div>
+      <div style="max-height:240px;overflow:auto">${mem.data.map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b></div>${canManageMemberRoles?`<button class="ghost" data-kick="${x.user_id}">طرد</button>${(isAdmin||isOwner)?`<button class="ghost" data-mute="${x.user_id}">كتم</button>`:""}`:""}</div>`).join("")||"<div class='muted tiny'>لا يوجد أعضاء</div>"}</div>
     </div>`;
-    if(isAdmin||isOwner){
+    if(isPlatformAdmin||primaryRoomOwner){
       html+=`<div class="panel"><h3>نقل الملكية</h3>
         <div class="row"><input id="rmTransferSearch" placeholder="اسم العضو الجديد..." style="flex:1;margin:0"><button class="soft" id="rmTransferBtn">بحث</button></div>
         <div id="rmTransferResults"></div>
@@ -2932,6 +3076,21 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     }
     $("rmContent").innerHTML=html;
     // handlers
+    document.querySelectorAll("[data-staffremove]").forEach(b=>b.onclick=async()=>{if(!confirm("إزالة رتبة هذا المسؤول؟"))return;const q=await db.from("room_staff_assignments").delete().eq("room_id",curRoom).eq("user_id",b.dataset.staffremove);if(q.error)return toast("تعذر إزالة الرتبة: "+q.error.message);toast("تمت إزالة الرتبة");openRoomManage();loadRoomSide(curRoom)});
+    if($("rmStaffFind"))$("rmStaffFind").onclick=async()=>{
+      const q=$("rmStaffSearch").value.trim(),staffRole=$("rmStaffRole").value;if(!q)return;
+      const found=await db.from("profiles").select("id,display_name,avatar_url").ilike("display_name","%"+q+"%").limit(12);
+      $("rmStaffResults").innerHTML=(found.data||[]).map(u=>`<div class="chip clickable" data-staffpick="${u.id}"><div class="avatar sm">${u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="">`:esc((u.display_name||"ع")[0])}</div><div class="grow"><b>${esc(u.display_name||"عضو")}</b></div><button class="soft">تعيين</button></div>`).join("")||"<div class='tiny muted'>لا توجد نتائج</div>";
+      $("rmStaffResults").querySelectorAll("[data-staffpick]").forEach(btn=>btn.onclick=async()=>{
+        const current=await db.from("room_staff_assignments").select("user_id,staff_role").eq("room_id",curRoom);if(current.error)return toast("شغّل تحديث SQL الخاص بالمناصب أولًا");
+        const rows=current.data||[],limit=staffRole==="co_owner"?1:staffRole==="admin"?4:10;
+        let assignedCount=rows.filter(x=>x.staff_role===staffRole).length;
+        if(staffRole==="moderator"){const legacy=await db.from("room_moderators").select("user_id").eq("room_id",curRoom);const all=new Set([...rows.filter(x=>x.staff_role==="moderator").map(x=>x.user_id),...(legacy.data||[]).map(x=>x.user_id)]);all.delete(btn.dataset.staffpick);assignedCount=all.size}
+        if(assignedCount>=limit)return toast(staffRole==="co_owner"?"يوجد مالك مشارك بالفعل":`وصلت للحد الأقصى (${limit})`);
+        const saved=await db.from("room_staff_assignments").upsert({room_id:curRoom,user_id:btn.dataset.staffpick,staff_role:staffRole,assigned_by:me.id},{onConflict:"room_id,user_id"});
+        if(saved.error)return toast("تعذر التعيين: "+saved.error.message);toast("تم تعيين المسؤول");openRoomManage();loadRoomSide(curRoom);
+      });
+    };
     if($("rmSaveVisuals"))$("rmSaveVisuals").onclick=async()=>{
       const btn=$("rmSaveVisuals");btn.disabled=true;btn.textContent="جارٍ الحفظ…";
       try{
@@ -2971,6 +3130,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
       $("rmModResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="soft">تعيين</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
       $("rmModResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
+        const [legacyCount,assignedCount]=await Promise.all([db.from("room_moderators").select("user_id").eq("room_id",curRoom),db.from("room_staff_assignments").select("user_id").eq("room_id",curRoom).eq("staff_role","moderator")]);
+        const all=new Set([...(legacyCount.data||[]).map(x=>x.user_id),...(assignedCount.data||[]).map(x=>x.user_id)]);all.delete(b.dataset.pick);if(all.size>=10)return toast("وصل الروم للحد الأقصى للمشرفين (10)");
         const permissions={manage_visuals:!!$("rmModVisualPerm")?.checked,manage_members:!!$("rmModMembersPerm")?.checked};
         const saved=await db.from("room_moderators").upsert({room_id:curRoom,user_id:b.dataset.pick,permissions},{onConflict:"room_id,user_id"});
         if(saved.error)return toast("تعذر تعيين المشرف: "+saved.error.message);
@@ -3089,7 +3250,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     setTimeout(()=>$("saveMsg").textContent="",2000);
   };
   $("savePrivacyBtn").onclick=async()=>{
-    const r=await db.from("privacy_settings").update({allow_friend_requests:$("privFr").value,allow_messages:$("privMsg").value,updated_at:new Date().toISOString()}).eq("user_id",me.id).select().single();
+    const r=await db.from("privacy_settings").update({profile_visibility:$("profileVisibility")?.value||"public",allow_friend_requests:$("privFr").value,allow_messages:$("privMsg").value,updated_at:new Date().toISOString()}).eq("user_id",me.id).select().single();
     if(r.error)return $("privMsgOut").textContent="خطأ";
     priv=r.data;$("privMsgOut").textContent="تم الحفظ ✅";
     setTimeout(()=>$("privMsgOut").textContent="",2000);
@@ -3224,6 +3385,30 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     toast("تم إرسال الإشعار للجميع ✅");
   };
 
+  // V57: compact floating member card, shared across profile links on mobile.
+  let quickProfileSeq=0;
+  const quickCard=document.createElement("section");quickCard.id="lamQuickProfile";quickCard.setAttribute("aria-live","polite");
+  quickCard.innerHTML='<div class="lqp-head"><div class="lqp-avatar" id="lqpAvatar"></div><div class="grow"><div class="lqp-name" id="lqpName"></div><div class="lqp-meta" id="lqpMeta"></div></div><button type="button" class="ghost" id="lqpClose" aria-label="إغلاق">✕</button></div><div class="lqp-extra" id="lqpExtra"></div><div class="lqp-actions"><button type="button" class="soft" id="lqpExpand">تفاصيل أكثر ⌄</button><button type="button" id="lqpFull">الملف الكامل</button></div>';
+  document.body.appendChild(quickCard);
+  $("lqpClose").onclick=()=>quickCard.classList.remove("show");
+  $("lqpExpand").onclick=()=>{const expanded=quickCard.classList.toggle("expanded");$("lqpExpand").textContent=expanded?"تصغير البطاقة ⌃":"تفاصيل أكثر ⌄"};
+  let quickProfileUid=null;
+  $("lqpFull").onclick=()=>{if(!quickProfileUid)return;const uid=quickProfileUid;quickCard.classList.remove("show");pTarget=uid;nav("profile",uid)};
+  async function showQuickProfile(uid){
+    if(!uid||!me)return;const seq=++quickProfileSeq;quickProfileUid=uid;quickCard.classList.add("show");quickCard.classList.remove("expanded");$("lqpExpand").textContent="تفاصيل أكثر ⌄";$("lqpName").textContent="جارٍ تحميل الملف…";$("lqpMeta").textContent="";$("lqpExtra").textContent="";
+    const [pr,vip]=await Promise.all([db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").eq("id",uid).maybeSingle(),readVip(uid)]);
+    if(seq!==quickProfileSeq)return;if(pr.error||!pr.data){quickCard.classList.remove("show");return toast("تعذر تحميل بطاقة العضو")}
+    const x=pr.data;const name=x.display_name||"عضو";const avatar=x.avatar_url?`<img src="${esc(x.avatar_url)}" alt="">`:esc(name.slice(0,1));
+    $("lqpAvatar").innerHTML=avatar;$("lqpName").innerHTML=vipName(name,vip)+" "+vipPill(vip);$("lqpMeta").innerHTML=`رقم العضوية #${esc(x.serial??"—")} · ${lBadge(x.level||1)}`;
+    $("lqpExtra").innerHTML=`<div>الحالة: ${esc(presenceLabel(x,false,vip)||"غير متاحة")}</div><div style="margin-top:7px">المستوى: ${esc(x.level||1)}</div><div style="margin-top:7px">نوع الحساب: ${esc(VIP_INFO[vip?.tier]?.label||"عضو عادي")}</div>`;
+  }
+  document.addEventListener("click",e=>{
+    const target=e.target.closest("[data-prof],[data-view]");if(!target)return;
+    if(target.closest("button[data-dm],button[data-msg],button[data-uf],button[data-room-member]"))return;
+    const uid=target.dataset.prof||target.dataset.view;if(!uid)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();showQuickProfile(uid);
+  },true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")quickCard.classList.remove("show")});
+
   // ============ BOOT ============
   (async()=>{
     startReleasePolling();
@@ -3242,6 +3427,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   }
 </script>
 <!-- LAMMETNA V30 ROOMS REDESIGN + SAFE DELETE + ROUTE RACE GUARDS -->
-<!-- V31 stability patch: room/profile async race protection; camera code untouched -->
+<!-- V31 stability patch: room/profile async race protection -->
 </body>
 </html>
