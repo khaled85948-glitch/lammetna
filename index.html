@@ -1119,6 +1119,38 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
 .room-event-feed-v56{gap:7px}
 .room-event-v56{font-size:11px;line-height:1.6;padding:8px 10px;border-radius:11px}
 @media(max-width:760px){.room-topbar-v56{gap:6px;padding:9px}.room-topbar-v56 .room-identity-v56{flex:1 1 100%;order:0;max-width:none}.room-topbar-v56 .room-back-v56{order:1}.room-topbar-v56 .room-id-copy-v58{order:2}.room-topbar-v56 #roomOnlineBtn{order:3}.room-topbar-v56 #roomClearChatBtn{order:4}.room-topbar-v56 #roomManageBtn{order:5}.room-topbar-v56 .room-manage-v56,.room-topbar-v56 .room-back-v56{font-size:11px;padding:8px 10px}.room-interior-cover-v62{height:112px;margin:9px 9px 8px;border-radius:14px}.room-page-v56>.room-status-line{margin:0 9px 8px}.room-mics-v56{margin:0 9px 10px!important;padding:7px!important;gap:6px!important}.room-body-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:0 9px 12px!important}.room-chat-area{height:58vh!important;min-height:380px;border-radius:15px!important}.room-chat-area .cbox{min-height:260px;padding:10px!important;gap:10px}.room-chat-area .msg{max-width:94%}.room-side-v56{order:2;max-height:42vh!important;padding:10px!important}.room-side-v56 h4{top:-10px}.room-chat-area .cinput{padding:8px!important;gap:5px}.room-chat-area .cinput button{padding:8px 9px;min-width:36px}}
+
+/* V63 — fixed room workspace: only messages scroll */
+body.lam-room-focus{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;padding:0!important}
+body.lam-room-focus .layout,body.lam-room-focus .content{height:100dvh!important;min-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important}
+body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+.room-page-v56{height:100dvh!important;max-height:100dvh!important;min-height:0!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.room-topbar-v56{height:66px;min-height:66px;flex:0 0 66px;position:relative;z-index:30;flex-wrap:nowrap!important;padding:8px 14px!important}
+.room-topbar-v56 .room-identity-v56{order:0!important;flex:0 1 auto!important;min-width:0!important;margin-inline-start:auto!important;margin-inline-end:0!important;max-width:calc(100% - 70px)}
+.room-topbar-v56 .room-thumb-v56{width:46px;height:46px;border-radius:13px}
+.room-tools-trigger-v63{order:5!important;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--card2);color:var(--ink);font-size:27px;font-weight:900;line-height:1;cursor:pointer}
+.room-tools-menu-v63{position:absolute;z-index:100;left:12px;top:58px;width:min(260px,calc(100vw - 24px));padding:7px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 16px 42px #0003;display:grid;gap:4px}
+.room-tools-menu-v63[hidden]{display:none!important}.room-tools-menu-v63 button{border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:right;padding:11px 12px;font-weight:750;cursor:pointer}.room-tools-menu-v63 button:active,.room-tools-menu-v63 button:hover{background:var(--card2)}
+.room-interior-cover-v62{height:clamp(58px,10vh,94px)!important;min-height:58px;flex:0 0 auto;margin:7px 14px 5px!important;border-radius:13px!important;padding:8px 12px!important}
+.room-page-v56>.room-status-line{display:none!important}
+.room-desc-strip-v63{flex:0 0 auto;max-height:32px;overflow:hidden;padding:2px 16px 5px;color:var(--muted);font-size:11px;line-height:1.6;white-space:nowrap;text-overflow:ellipsis}
+.room-desc-strip-v63:empty{display:none}
+.room-summary-v56{flex:0 0 auto;max-height:54px;overflow:hidden;padding:8px 14px!important;border:0!important;background:var(--card)!important}
+.room-summary-v56 .room-summary-desc{margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.room-mics-v56{flex:0 0 auto;margin:3px 14px 7px!important;padding:6px!important;gap:7px!important;border-radius:13px!important}
+.room-mics-v56 .room-mic-seat{min-height:48px!important;height:48px!important;padding:5px!important;display:flex!important;align-items:center;justify-content:center;gap:6px!important}
+.room-mics-v56 .room-mic-seat .mic-icon{width:27px;height:27px;font-size:14px;margin:0!important}.room-mics-v56 .room-mic-seat b{font-size:10px!important}.room-mics-v56 .room-mic-seat small{font-size:8px!important}
+.room-body-grid{flex:1 1 auto!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;display:flex!important;position:relative;padding:0 14px 12px!important;overflow:hidden!important}
+.room-chat-area{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;display:flex!important;flex-direction:column!important}
+.room-chat-area .cbox{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain}
+.room-chat-area .cinput{flex:0 0 auto!important;position:relative!important}
+.room-side-v56{position:absolute!important;z-index:50;inset:8px 14px 12px auto;width:min(340px,calc(100% - 28px));max-height:none!important;overflow-y:auto!important;box-shadow:0 16px 45px #0003;background:var(--card)!important}
+.room-side-v56[hidden],.room-info-panel-v63[hidden]{display:none!important}
+.room-live-panel-head-v63{position:sticky;top:-13px;z-index:4;display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:2px 0 9px}
+.room-live-panel-head-v63 h4{margin:0!important}.room-live-panel-head-v63 button{width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink);font-size:22px}
+#roomInfoPanel{position:fixed!important;z-index:9998!important;inset:76px 14px 14px!important;max-height:none!important;overflow:auto!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--card)!important;box-shadow:0 18px 55px #0005!important;padding:16px!important}
+@media(max-width:760px){.room-topbar-v56{height:58px;min-height:58px;flex-basis:58px;padding:6px 9px!important}.room-topbar-v56 .room-identity-v56{max-width:calc(100% - 56px)!important}.room-topbar-v56 .room-thumb-v56{width:40px;height:40px}.room-tools-trigger-v63{width:38px;height:38px;flex-basis:38px}.room-tools-menu-v63{top:51px;left:8px}.room-interior-cover-v62{height:64px!important;min-height:64px;margin:5px 9px 3px!important}.room-desc-strip-v63{max-height:25px;padding:0 10px 3px;font-size:10px}.room-summary-v56{max-height:42px;padding:5px 10px!important}.room-summary-v56 .room-summary-desc{font-size:10px}.room-mics-v56{margin:2px 9px 5px!important;padding:4px!important;gap:4px!important}.room-mics-v56 .room-mic-seat{height:42px!important;min-height:42px!important;flex-direction:row!important;gap:4px!important}.room-mics-v56 .room-mic-seat .mic-icon{width:22px;height:22px;font-size:12px}.room-mics-v56 .room-mic-seat b{font-size:9px!important}.room-mics-v56 .room-mic-seat small{display:none!important}.room-body-grid{padding:0 9px 8px!important}.room-chat-area{border-radius:14px!important}.room-chat-area .cbox{padding:9px!important}.room-chat-area .cinput{padding:7px!important;gap:5px!important}.room-side-v56{inset:5px 9px 8px auto;width:min(330px,calc(100% - 18px))}#roomInfoPanel{inset:66px 8px 8px!important;padding:12px!important}}
+
 </style>
 </head>
 <body>
@@ -1245,14 +1277,14 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
       <section id="p-room" class="page hidden">
         <div class="room-page room-page-v56">
           <div class="room-topbar-v56">
-            <button class="room-back-v56" id="roomBackBtn" type="button">← الرومات</button>
+            <button class="room-back-v56 hidden" id="roomBackBtn" type="button">← الرومات</button>
             <button class="room-identity-v56" id="roomInfoBtn" type="button" aria-label="معلومات الروم">
               <span class="room-thumb-v56" id="roomThumb"><span>💬</span></span>
               <span class="room-identity-text"><b id="roomPageName">اسم الروم</b><small><span id="roomLiveCount">0</span> عضو</small><span class="room-id-chip-v58"><span class="room-id-label-v58">ROOM ID</span><b id="roomPublicId">—</b></span></span>
             </button>
-            <button class="room-id-copy-v58" id="roomCopyIdBtn" type="button" aria-label="نسخ رقم الروم" title="نسخ رقم الروم">⧉</button><button class="room-manage-v56" id="roomOnlineBtn" type="button">👥 المتواجدون (1)</button><button class="room-manage-v56 hidden" id="roomClearChatBtn" type="button" title="مسح سجل المحادثة">مسح الشات</button><button class="room-manage-v56 hidden" id="roomManageBtn" type="button">إدارة</button>
+            <button class="room-tools-trigger-v63" id="roomToolsTrigger" type="button" aria-label="المزيد من خيارات الروم" aria-expanded="false">⋮</button><div class="room-tools-menu-v63" id="roomToolsMenu" hidden><button type="button" id="roomMenuBack">← العودة إلى الرومات</button><button type="button" id="roomMenuOnline">👥 المتواجدون الآن</button><button type="button" id="roomMenuEvents">🟢 أحداث الدخول والخروج</button><button type="button" id="roomMenuInfo">ℹ️ تفاصيل الروم والإدارة</button><button type="button" id="roomMenuManage">⚙️ إعدادات الروم</button><button type="button" id="roomMenuCopy">🆔 نسخ رقم الروم</button><button type="button" id="roomMenuClear" class="hidden">🧹 مسح سجل المحادثة</button></div><button class="room-id-copy-v58 hidden" id="roomCopyIdBtn" type="button" aria-label="نسخ رقم الروم" title="نسخ رقم الروم">⧉</button><button class="room-manage-v56 hidden" id="roomOnlineBtn" type="button">👥 المتواجدون (1)</button><button class="room-manage-v56 hidden" id="roomClearChatBtn" type="button" title="مسح سجل المحادثة">مسح الشات</button><button class="room-manage-v56 hidden" id="roomManageBtn" type="button">إدارة</button>
           </div>
-          <section class="room-interior-cover-v62" id="roomInteriorCover" aria-label="غلاف الروم الداخلي"><span>مساحة غلاف الروم</span></section>
+          <section class="room-interior-cover-v62" id="roomInteriorCover" aria-label="غلاف الروم الداخلي"></section><div class="room-desc-strip-v63" id="roomWelcomeDesc">مرحبًا بك في الروم</div>
           <div class="room-summary-v56" id="roomInfoPanel" hidden>
             <div class="room-summary-desc" id="roomPageDesc">وصف الروم</div>
             <div class="room-role-groups-v56">
@@ -1263,7 +1295,7 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
             <div class="room-summary-meta"><span>👥 <b id="rMem">0</b> عضو</span><span>🚫 <b id="rBan">0</b> محظور</span><span>🆔 <b id="roomInfoId">—</b></span></div>
             <button class="room-info-action" id="roomBannedBtn" type="button">عرض قائمة المحظورين</button>
           </div>
-          <div class="room-status-line" id="roomStatusLine"><span>● مساحة مفتوحة للنقاش</span></div>
+          <div class="room-status-line" id="roomStatusLine" hidden></div>
           <div class="room-mics room-mics-v56" aria-label="مقاعد المايك">
             <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مايك 1</b><small>جاهز للصوت لاحقًا</small></div>
             <div class="room-mic-seat"><span class="mic-icon">🎙️</span><b>مايك 2</b><small>جاهز للصوت لاحقًا</small></div>
@@ -1276,7 +1308,7 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
               <div class="cbox" id="roomChat"></div><div id="roomVoiceStatus" class="tiny muted" style="padding:0 12px"></div>
               <div class="cinput" id="roomInputRow"><button class="ghost" id="roomEmoji">😀</button><button class="soft" id="roomVoiceBtn" type="button" title="تسجيل فويس في الروم">🎙️</button><input id="roomInput" placeholder="اكتب رسالتك..."><button id="roomSend">إرسال</button></div>
             </div>
-            <aside class="room-side room-side-v56"><h4>المتواجدون في الروم</h4><div id="roomSideMembers"></div><h4 style="margin-top:14px">أحداث الروم</h4><div id="roomEventFeed" class="room-event-feed-v56"><div class="tiny muted">ستظهر أحداث الانضمام والمغادرة هنا.</div></div></aside>
+            <aside class="room-side room-side-v56" id="roomLivePanel" hidden><div class="room-live-panel-head-v63"><h4>المتواجدون وأحداث الروم</h4><button type="button" id="roomLivePanelClose" aria-label="إغلاق">×</button></div><h4>المتواجدون في الروم</h4><div id="roomSideMembers"></div><h4 style="margin-top:14px">أحداث الروم</h4><div id="roomEventFeed" class="room-event-feed-v56"><div class="tiny muted">ستظهر أحداث الانضمام والمغادرة هنا.</div></div></aside>
           </div>
         </div>
       </section>
@@ -1549,7 +1581,7 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="60.0.0";
+  const APP_BUILD_VERSION="63.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -2873,11 +2905,12 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
     if(rm.error){console.error("room error:",rm.error);return toast("خطأ: "+rm.error.message)}
     if(!rm.data)return toast("الروم غير موجود");
     const room=rm.data;
-    const visualRes=await db.from("room_visual_settings").select("cover_url,wall_url").eq("room_id",rid).maybeSingle();
+    const visualRes=await db.from("room_visual_settings").select("cover_url,interior_cover_url,wall_url").eq("room_id",rid).maybeSingle();
     if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     const roomVisual=visualRes.data||{};
     $("roomPageName").textContent=room.name;
-    $("roomPageDesc").textContent=room.description||"لا يوجد وصف للروم حتى الآن";
+    $("roomPageDesc").textContent=room.description||"لا توجد نبذة مضافة لهذا الروم بعد";
+    if($("roomWelcomeDesc"))$("roomWelcomeDesc").textContent=room.description||"مرحبًا بك في الروم";
     const roomCover=roomVisual.interior_cover_url||"";
     $("roomThumb").innerHTML=`<span>${esc(room.icon||"💬")}</span>`;
     const interiorCover=$("roomInteriorCover");if(interiorCover){interiorCover.style.backgroundImage=roomCover?`linear-gradient(180deg,#00000008,#00000030),url(${JSON.stringify(roomCover)})`:`linear-gradient(135deg,${getRoomColor(room)},${getRoomColor2(room)})`;interiorCover.classList.toggle("has-image",!!roomCover)}
@@ -2887,6 +2920,17 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
     $("roomInfoId").textContent=String(publicRoomId);
     const chatArea=$("roomChatArea");if(chatArea)chatArea.style.backgroundImage=roomVisual.wall_url?`url(${JSON.stringify(roomVisual.wall_url)})`:"";
     $("roomInfoBtn").onclick=()=>{const panel=$("roomInfoPanel");panel.hidden=!panel.hidden};
+    const toolsMenu=$("roomToolsMenu"),toolsTrigger=$("roomToolsTrigger");
+    const closeRoomTools=()=>{if(toolsMenu)toolsMenu.hidden=true;if(toolsTrigger)toolsTrigger.setAttribute("aria-expanded","false")};
+    if(toolsTrigger)toolsTrigger.onclick=(e)=>{e.stopPropagation();toolsMenu.hidden=!toolsMenu.hidden;toolsTrigger.setAttribute("aria-expanded",String(!toolsMenu.hidden))};
+    if($("roomMenuBack"))$("roomMenuBack").onclick=()=>{closeRoomTools();nav("rooms")};
+    if($("roomMenuOnline"))$("roomMenuOnline").onclick=()=>{closeRoomTools();$("roomOnlineBtn").click()};
+    if($("roomMenuEvents"))$("roomMenuEvents").onclick=()=>{closeRoomTools();const panel=$("roomLivePanel");panel.hidden=!panel.hidden};
+    if($("roomMenuInfo"))$("roomMenuInfo").onclick=()=>{closeRoomTools();$("roomInfoBtn").click()};
+    if($("roomMenuManage"))$("roomMenuManage").onclick=()=>{closeRoomTools();if(!$("roomManageBtn").classList.contains("hidden"))openRoomManage();else toast("إعدادات الروم متاحة للإدارة فقط")};
+    if($("roomMenuCopy"))$("roomMenuCopy").onclick=()=>{closeRoomTools();$("roomCopyIdBtn").click()};
+    if($("roomMenuClear"))$("roomMenuClear").onclick=()=>{closeRoomTools();$("roomClearChatBtn").click()};
+    if($("roomLivePanelClose"))$("roomLivePanelClose").onclick=()=>{$("roomLivePanel").hidden=true};
     if($("roomOnlineBtn"))$("roomOnlineBtn").onclick=async()=>{const ids=getRoomPresenceIds();const pr=ids.length?await db.from("profiles").select("id,display_name,avatar_url,level").in("id",ids):{data:[]};const rows=pr.data||[];const html=`<h3 style="margin-bottom:12px">المتواجدون في الروم (${ids.length})</h3>${rows.map(x=>`<div class="chip" style="position:relative;padding-inline-end:42px"><div class="avatar sm">${x.avatar_url?`<img src="${esc(x.avatar_url)}" alt="">`:esc((x.display_name||"ع")[0])}</div><div class="grow"><b>${esc(x.display_name||"عضو")}</b><small class="presence online-label">متواجد الآن</small></div><button class="room-member-more-v60" data-online-actions="${x.id}" type="button">⋮</button></div>`).join("")||'<div class="tiny muted">لا يوجد متواجدون حاليًا</div>'}`;openModal(html);document.querySelectorAll("[data-online-actions]").forEach(b=>b.onclick=()=>openRoomMemberActions(b.dataset.onlineActions))};
     $("roomBannedBtn").onclick=()=>openRoomManage();
     // Resolve room-specific roles without changing platform-wide authority.
@@ -2904,6 +2948,7 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
     if(room.is_locked&&!isPlatformAdmin&&!isOwner&&!isAdmin&&!isMod){toast("الروم مقفول حاليًا من الإدارة");curRoom=null;try{history.replaceState(null,"","#/rooms")}catch(e){}nav("rooms",null,false);return}
     show("roomManageBtn",isAdmin||isOwner||isMod);
     show("roomClearChatBtn",isAdmin||isOwner||isMod);
+    show("roomMenuManage",isAdmin||isOwner||isMod);show("roomMenuClear",isAdmin||isOwner||isMod);
     const ban=await db.from("room_bans").select("*").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
     if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     const banned=ban.data&&(!ban.data.until||new Date(ban.data.until)>new Date());
@@ -2917,7 +2962,7 @@ body.lam-room-focus .topnav,body.lam-room-focus .sidebar,body.lam-room-focus .mo
     show("roomMuteNotice",muted&&!banned);
     const readOnly=!!room.is_readonly&&!isAdmin&&!isOwner&&!isMod;
     $("roomInputRow").style.display=(banned||readOnly)?"none":"flex";
-    if($("roomStatusLine"))$("roomStatusLine").innerHTML=banned?'<span>🚫 لا يمكنك المشاركة في هذا الروم</span>':(readOnly?'<span>👁️ الروم للقراءة فقط حاليًا</span>':(room.is_locked?'<span>🔒 دخول إداري</span>':'<span>● مساحة مفتوحة للنقاش</span>'));
+    if($("roomStatusLine"))$("roomStatusLine").innerHTML=banned?'<span>🚫 لا يمكنك المشاركة في هذا الروم</span>':(readOnly?'<span>👁️ الروم للقراءة فقط حاليًا</span>':(room.is_locked?'<span>🔒 الروم مغلق لغير الإدارة</span>':''));
     if(!banned)playRoomEntrance(room.name);
     loadRoomStats(rid);
     loadRoomMsgs(rid);
