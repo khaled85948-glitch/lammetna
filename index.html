@@ -1248,7 +1248,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
 
 /* LAMMETNA V69 — polished private-profile state */
-/* LAMMETNA V72 — capture-phase member routing and stable profile target */
+/* LAMMETNA V73 — database-backed private profile enforcement and smoother routing */
 .profile-private-state{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:310px;margin:14px 0;padding:30px 20px;border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));border-radius:24px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--brand) 17%,transparent),transparent 58%),linear-gradient(145deg,var(--card),var(--card2));text-align:center;box-shadow:0 14px 38px #15102b0d}
 .profile-private-state:before,.profile-private-state:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;border-radius:50%;filter:blur(2px);pointer-events:none}
 .profile-private-state:before{top:-105px;right:-65px;background:color-mix(in srgb,var(--brand) 12%,transparent)}
@@ -1696,7 +1696,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="72.0.0";
+  const APP_BUILD_VERSION="73.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -2016,9 +2016,13 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       try{const office=await db.rpc("lammetna_get_platform_deputy");if(!office.error&&office.data){primaryOwnerId=office.data.primary_owner_id||null;isPrimaryOwner=primaryOwnerId===me.id;platformDeputyId=office.data.deputy_id||platformDeputyId;deputyDisplayTitle=office.data.display_title||deputyDisplayTitle}}catch(_officeError){}
       const isAdmin=role==="owner"||role==="admin";
       show("navAdmin",isAdmin);
-      const pr=await db.from("privacy_settings").select("*").eq("user_id",me.id).maybeSingle();
-      if(!pr.data){await db.from("privacy_settings").insert({user_id:me.id});priv={profile_visibility:"public",allow_friend_requests:"everyone",allow_messages:"everyone"}}
-      else priv=pr.data;
+      let pr=await db.from("privacy_settings").select("*").eq("user_id",me.id).maybeSingle();
+      if(pr.error)console.warn("Privacy settings read:",pr.error.message);
+      if(!pr.data){
+        const created=await db.from("privacy_settings").insert({user_id:me.id,profile_visibility:"public",allow_friend_requests:"everyone",allow_messages:"everyone"}).select("*").single();
+        if(created.error){console.warn("Privacy settings initialization:",created.error.message);priv={profile_visibility:"public",allow_friend_requests:"everyone",allow_messages:"everyone"}}
+        else priv=created.data;
+      }else priv=pr.data;
       if($("profileVisibility"))$("profileVisibility").value=priv.profile_visibility||"public";
       const n=prof.display_name||me.email;
       setAv($("composerAv"),n);
@@ -2468,7 +2472,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     // click, stale pTarget, or another route render silently substitute the signed-in user.
     const uid=String(requestedUid||activeProfileUid()||me.id);
     const renderSeq=++profileRenderSeq;
-    const isCurrentProfile=()=>renderSeq===profileRenderSeq&&currentRoute?.page==="profile"&&activeProfileUid()===uid;
+    const isCurrentProfile=()=>renderSeq===profileRenderSeq&&currentRoute?.page==="profile"&&String(currentRoute.id||me?.id||"")===uid&&activeProfileUid()===uid;
     const profilePage=$("p-profile");
     // Reset stale profile UI before any async request; never leave the previous member visible.
     document.querySelectorAll("#p-profile [data-pt]").forEach(tab=>tab.classList.remove("hidden"));
@@ -3792,10 +3796,17 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setTimeout(()=>$("saveMsg").textContent="",2000);
   };
   $("savePrivacyBtn").onclick=async()=>{
-    const r=await db.from("privacy_settings").update({profile_visibility:$("profileVisibility")?.value||"public",allow_friend_requests:$("privFr").value,allow_messages:$("privMsg").value,updated_at:new Date().toISOString()}).eq("user_id",me.id).select().single();
-    if(r.error)return $("privMsgOut").textContent="خطأ";
-    priv=r.data;$("privMsgOut").textContent="تم الحفظ ✅";
-    setTimeout(()=>$("privMsgOut").textContent="",2000);
+    const payload={profile_visibility:$("profileVisibility")?.value||"public",allow_friend_requests:$("privFr").value,allow_messages:$("privMsg").value,updated_at:new Date().toISOString()};
+    const status=$("privMsgOut");const button=$("savePrivacyBtn");
+    button.disabled=true;if(status)status.textContent="جارٍ حفظ إعدادات الخصوصية…";
+    try{
+      let r=await db.from("privacy_settings").update(payload).eq("user_id",me.id).select("*").maybeSingle();
+      if(!r.error&&!r.data)r=await db.from("privacy_settings").insert({...payload,user_id:me.id}).select("*").single();
+      if(r.error||!r.data){if(status)status.textContent="تعذر حفظ الخصوصية: "+(r.error?.message||"لم يتم حفظ الإعداد");return}
+      priv=r.data;if(status)status.textContent=priv.profile_visibility==="private"?"تم حفظ الملف كخاص 🔒":"تم حفظ الملف كعام 🌐";
+      toast(priv.profile_visibility==="private"?"تم تفعيل خصوصية الملف الشخصي 🔒":"تم جعل الملف الشخصي عامًا");
+    }catch(e){if(status)status.textContent="تعذر حفظ الخصوصية: "+(e.message||"خطأ غير معروف")}
+    finally{button.disabled=false}
   };
 
   // ============ AI ============
