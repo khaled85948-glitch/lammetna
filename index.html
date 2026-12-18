@@ -484,6 +484,112 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 #profileDetails .profile-fact-marital{border-color:#d77aa855;background:color-mix(in srgb,#d77aa8 8%,var(--card2))}
 @media(max-width:600px){#profileDetails{gap:6px!important;margin-top:8px!important}#profileDetails .profile-fact{min-height:32px;padding:6px 8px!important;font-size:10px!important}}
 
+
+/* LAMMETNA V40 — profile wall readability and calm color system */
+#p-profile{color:var(--ink)}
+#p-profile .ptabs{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;background:var(--card);border-top:1px solid var(--line)}
+#p-profile .ptabs button{background:var(--card2)!important;color:var(--ink2)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:8px 13px!important;font-size:12px;font-weight:850;box-shadow:none!important;transition:background .18s,border-color .18s,color .18s}
+#p-profile .ptabs button.active{background:var(--soft)!important;color:var(--brand)!important;border-color:color-mix(in srgb,var(--brand) 38%,var(--line))!important;box-shadow:inset 0 -2px 0 var(--brand)!important}
+#profileContent{margin-top:12px;color:var(--ink);isolation:isolate}
+#profileContent .post,#profileContent .panel{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 5px 18px rgba(20,26,45,.055)!important;padding:15px!important;margin-bottom:11px!important}
+#profileContent .postbody{color:var(--ink)!important;font-size:14px!important;line-height:1.9!important;font-weight:600;overflow-wrap:anywhere}
+#profileContent .postmeta,#profileContent .tiny.muted{color:var(--muted)!important}
+#profileContent .postname,#profileContent b,#profileContent strong{color:var(--ink)!important}
+#profileContent .hashtag{color:var(--brand)!important;background:var(--soft);border-radius:6px;padding:0 3px;font-weight:850}
+#profileContent .mention{color:#087f8c!important;background:#0d948812;border-radius:6px;padding:0 3px;font-weight:850}
+#profileContent .postimg{border-radius:14px!important}
+#profileContent .empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;color:var(--muted);padding:28px 14px}
+[data-theme="dark"] #profileContent .post,[data-theme="deep"] #profileContent .post{box-shadow:0 7px 22px rgba(0,0,0,.18)!important}
+[data-theme="dark"] #profileContent .mention,[data-theme="deep"] #profileContent .mention{color:#72d7d0!important;background:#0d948822}
+@media(max-width:600px){#p-profile .ptabs{gap:5px;padding:9px}#p-profile .ptabs button{padding:7px 9px!important;font-size:11px}#profileContent .post,#profileContent .panel{padding:12px!important;border-radius:15px!important}#profileContent .postbody{font-size:13px!important;line-height:1.85!important}}
+
+
+/* V41 — refined featured-friend cards: no emoji or decorative glyphs */
+.profile-featured-friends{direction:rtl;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 16px 18px;background:linear-gradient(120deg,color-mix(in srgb,var(--card) 94%,#b8a0ff 6%),var(--card));}
+.featured-friend{--slot-main:#9a7a36;--slot-soft:#f7f0df;--slot-glow:#d8bd7955;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-width:0;min-height:164px;padding:15px 8px 12px;border:1px solid color-mix(in srgb,var(--slot-main) 42%,var(--line));border-radius:21px;background:linear-gradient(155deg,var(--card) 0%,var(--slot-soft) 100%);box-shadow:0 9px 24px #1118270c,inset 0 1px 0 #ffffffb8;overflow:hidden;isolation:isolate;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;}
+.featured-friend::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--slot-main) 23%,transparent);border-radius:16px;pointer-events:none;z-index:-1}
+.featured-friend::after{content:"";position:absolute;top:-42px;left:-34px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--slot-glow),transparent 70%);pointer-events:none;z-index:-1}
+.featured-friend:hover{transform:translateY(-4px);box-shadow:0 15px 30px color-mix(in srgb,var(--slot-main) 18%,transparent);border-color:var(--slot-main)}
+.featured-friend:focus-visible{outline:3px solid var(--slot-main);outline-offset:3px}
+.featured-friend-label{font-size:11px;font-weight:950;letter-spacing:.2px;color:var(--slot-main);line-height:1.35}
+.featured-friend .avatar{width:62px;height:62px;min-width:62px;border-radius:50%;overflow:hidden;border:2px solid var(--slot-main);padding:3px;background:var(--card);box-shadow:0 0 0 5px var(--slot-glow),0 7px 16px #11182718;}
+.featured-friend .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.featured-friend-name{max-width:100%;font-size:12px;font-weight:950;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.featured-friend-descriptor{font-size:9px;font-weight:750;color:var(--muted);text-align:center;line-height:1.4}
+.featured-friend-line{display:block;width:34px;height:2px;border-radius:10px;background:linear-gradient(90deg,transparent,var(--slot-main),transparent);opacity:.7;margin-top:1px}
+.featured-eternal{--slot-main:#98702a;--slot-soft:#f8f0dc;--slot-glow:#d9b45b55}
+.featured-angel{--slot-main:#397fa8;--slot-soft:#eaf5fb;--slot-glow:#80c8ec55}
+.featured-close{--slot-main:#9b5276;--slot-soft:#f8eaf1;--slot-glow:#d98bb455}
+[data-theme="dark"] .featured-friend,[data-theme="deep"] .featured-friend{background:linear-gradient(155deg,var(--card),color-mix(in srgb,var(--slot-main) 17%,var(--card)));box-shadow:0 10px 26px #00000030,inset 0 1px 0 #ffffff12}
+[data-theme="dark"] .featured-friend-name,[data-theme="deep"] .featured-friend-name{color:var(--ink)}
+@media(max-width:600px){.profile-featured-friends{gap:7px;padding:12px 9px 14px}.featured-friend{min-height:145px;padding:12px 4px 10px;border-radius:17px;gap:7px}.featured-friend::before{inset:4px;border-radius:13px}.featured-friend-label{font-size:10px}.featured-friend .avatar{width:49px;height:49px;min-width:49px}.featured-friend-name{font-size:10px}.featured-friend-descriptor{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.featured-friend{transition:none!important}.featured-friend:hover{transform:none}}
+
+/* V42 — circular featured friends: photo fills the circle, animated luminous edge, no outer cards */
+.profile-featured-friends{
+  direction:rtl;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;
+  gap:8px;padding:15px 12px 17px;background:transparent;border-top:1px solid var(--line);
+}
+.profile-featured-friends .featured-friend{
+  --slot-main:#b58a35;--slot-glow:#e8c66b;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:8px;min-width:0;min-height:0;padding:4px 2px 7px;margin:0;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  overflow:visible;isolation:isolate;cursor:pointer;transition:transform .2s ease;
+}
+.profile-featured-friends .featured-friend::before,
+.profile-featured-friends .featured-friend::after{display:none!important;content:none!important}
+.profile-featured-friends .featured-friend:hover{transform:translateY(-2px);box-shadow:none!important}
+.profile-featured-friends .featured-friend-label{
+  order:0;font-size:11px;font-weight:950;line-height:1.3;letter-spacing:.15px;
+  color:var(--slot-main);text-align:center;white-space:nowrap;
+}
+.profile-featured-friends .featured-friend .avatar{
+  order:1;position:relative;isolation:isolate;display:grid;place-items:center;
+  width:clamp(66px,18vw,88px);height:clamp(66px,18vw,88px);min-width:clamp(66px,18vw,88px);
+  padding:0!important;margin:3px 0 2px;border:2px solid var(--slot-main)!important;
+  border-radius:50%!important;overflow:hidden!important;background:var(--card2);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--slot-main) 16%,transparent),
+             0 0 18px color-mix(in srgb,var(--slot-glow) 48%,transparent);
+  animation:v42-circle-breathe 3.2s ease-in-out infinite;
+}
+.profile-featured-friends .featured-friend .avatar::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;padding:2px;z-index:2;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 16%,var(--slot-glow) 27%,transparent 39% 58%,var(--slot-main) 72%,transparent 84% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:v42-circle-rotate 5.5s linear infinite;
+}
+.profile-featured-friends .featured-friend .avatar img{
+  position:relative;z-index:1;display:block;width:100%!important;height:100%!important;
+  min-width:100%;object-fit:cover!important;border:0!important;border-radius:50%!important;
+}
+.profile-featured-friends .featured-friend-name{
+  order:2;max-width:100%;font-size:11px;font-weight:900;line-height:1.35;
+  color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.profile-featured-friends .featured-eternal{--slot-main:#b58a35;--slot-glow:#f4d477}
+.profile-featured-friends .featured-angel{--slot-main:#4c9ac4;--slot-glow:#a4e4ff}
+.profile-featured-friends .featured-close{--slot-main:#bd6f98;--slot-glow:#ffc0df}
+[data-theme="dark"] .profile-featured-friends .featured-friend-name,
+[data-theme="deep"] .profile-featured-friends .featured-friend-name{color:var(--ink)}
+@keyframes v42-circle-breathe{
+  0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--slot-main) 13%,transparent),0 0 10px color-mix(in srgb,var(--slot-glow) 30%,transparent)}
+  50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--slot-main) 22%,transparent),0 0 23px color-mix(in srgb,var(--slot-glow) 68%,transparent)}
+}
+@keyframes v42-circle-rotate{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+ .profile-featured-friends{gap:4px;padding:12px 7px 14px}
+ .profile-featured-friends .featured-friend{gap:7px;padding:3px 1px 5px}
+ .profile-featured-friends .featured-friend-label{font-size:10px}
+ .profile-featured-friends .featured-friend-name{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .profile-featured-friends .featured-friend .avatar{animation:none}
+ .profile-featured-friends .featured-friend .avatar::before{animation:none}
+ .profile-featured-friends .featured-friend{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -923,7 +1029,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="39.0.0";
+  const APP_BUILD_VERSION="42.0.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -1568,9 +1674,9 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
   // V36/V37: three owner-selected featured friends (أبدي / ملاكي / مقرّبي).
   // ترتيب RTL مقصود: أبدي يمين، ملاكي في المنتصف، مقرّبي يسار.
   const FEATURED_FRIEND_SLOTS=[
-    {key:"eternal",label:"أبدي",icon:"♾️",hint:"صديق أبدي"},
-    {key:"angel",label:"ملاكي",icon:"😇",hint:"صديق ملاكي"},
-    {key:"close",label:"مقرّبي",icon:"💗",hint:"صديق مقرّب"}
+    {key:"eternal",label:"الأبدي",descriptor:"رابطة لا تنتهي",hint:"صديق أبدي"},
+    {key:"angel",label:"الملاكي",descriptor:"قلب قريب من القلب",hint:"صديق ملاكي"},
+    {key:"close",label:"المقرّب",descriptor:"من الدائرة الأقرب",hint:"صديق مقرّب"}
   ];
   async function loadProfileFeaturedFriends(uid){
     const box=$("profileFeaturedFriends");if(!box)return;
@@ -1578,7 +1684,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const ids=rows.map(x=>x.friend_id);let profiles={};if(ids.length){const pr=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids);(pr.data||[]).forEach(x=>profiles[x.id]=x)}
     const isMine=uid===me.id;
     box.setAttribute("dir","rtl");
-    box.innerHTML=FEATURED_FRIEND_SLOTS.map(slot=>{const row=rows.find(x=>x.slot_key===slot.key),friend=row&&profiles[row.friend_id];const avatar=friend?.avatar_url?`<img src="${esc(friend.avatar_url)}" alt="">`:esc((friend?.display_name||"＋").slice(0,1));return `<div class="featured-friend featured-${slot.key}" data-feature-slot="${slot.key}" role="button" tabindex="0" aria-label="${isMine?(friend?"تغيير":"اختيار")+" "+slot.hint:slot.hint}" title="${isMine?(friend?"تغيير الاختيار":"اختيار صديق"):slot.hint}"><div class="featured-friend-emblem" aria-hidden="true">${slot.icon}</div><div class="avatar">${avatar}</div><div class="featured-friend-name">${friend?esc(friend.display_name):isMine?"＋ اختيار":"غير محدد"}</div><div class="featured-friend-label">${slot.label}</div></div>`}).join("");
+    box.innerHTML=FEATURED_FRIEND_SLOTS.map(slot=>{const row=rows.find(x=>x.slot_key===slot.key),friend=row&&profiles[row.friend_id];const avatar=friend?.avatar_url?`<img src="${esc(friend.avatar_url)}" alt="">`:esc((friend?.display_name||"＋").slice(0,1));return `<div class="featured-friend featured-${slot.key}" data-feature-slot="${slot.key}" role="button" tabindex="0" aria-label="${isMine?(friend?"تغيير":"اختيار")+" "+slot.hint:slot.hint}" title="${isMine?(friend?"تغيير الاختيار":"اختيار صديق"):slot.hint}"><div class="featured-friend-label">${slot.label}</div><div class="avatar">${avatar}</div><div class="featured-friend-name">${friend?esc(friend.display_name):isMine?"اختيار صديق":"غير محدد"}</div></div>`}).join("");
     box.classList.remove("hidden");
     box.querySelectorAll("[data-feature-slot]").forEach(el=>{const activate=()=>{const slot=FEATURED_FRIEND_SLOTS.find(x=>x.key===el.dataset.featureSlot);const row=rows.find(x=>x.slot_key===slot.key);if(isMine)openFeaturedFriendPicker(uid,slot,row);else if(row?.friend_id){pTarget=row.friend_id;nav("profile",row.friend_id)}};el.onclick=activate;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}}});
   }
