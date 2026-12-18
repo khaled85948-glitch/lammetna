@@ -678,53 +678,31 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
 
 
-/* V43.6 — premium avatar frames by VIP tier + relationship showcase rings */
-#p-profile #profileAv{
-  overflow:visible!important; isolation:isolate; border:0!important;
-  background:var(--card); outline:0!important;
-}
-#p-profile #profileAv img{
-  position:relative;z-index:1;width:100%!important;height:100%!important;
-  object-fit:cover!important;border-radius:50%!important;
-  border:3px solid var(--card)!important;
-}
-#p-profile #profileAv::before{
-  content:"";position:absolute;inset:-8px;border-radius:50%;padding:4px;
-  pointer-events:none;z-index:2;
-  background:conic-gradient(from 0deg,var(--frame-a,#c7a5ff),transparent 13%,var(--frame-b,#fff) 25%,transparent 39%,var(--frame-a,#c7a5ff) 53%,transparent 68%,var(--frame-b,#fff) 82%,var(--frame-a,#c7a5ff));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  filter:drop-shadow(0 0 5px var(--frame-glow,#a78bfa));
-  animation:v436-frame-turn 7s linear infinite;
-}
-#p-profile #profileAv::after{
-  content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--frame-b,#fff);
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--frame-a,#c7a5ff) 48%,transparent),
-             0 0 13px var(--frame-glow,#a78bfa),inset 0 0 9px color-mix(in srgb,var(--frame-glow,#a78bfa) 45%,transparent);
-  pointer-events:none;z-index:3;animation:v436-frame-pulse 2.8s ease-in-out infinite;
-}
-#p-profile .phead[data-vip-tier="gold"] #profileAv{--frame-a:#f4bd35;--frame-b:#fff2b2;--frame-glow:#e7a91e}
-#p-profile .phead[data-vip-tier="ice"] #profileAv{--frame-a:#62d8ff;--frame-b:#effdff;--frame-glow:#69dfff}
-#p-profile .phead[data-vip-tier="diamond"] #profileAv{--frame-a:#8f82ff;--frame-b:#d7fbff;--frame-glow:#8d83ff}
-#p-profile .phead[data-vip-tier="legendary"] #profileAv{--frame-a:#ff65c8;--frame-b:#ffe08a;--frame-glow:#ff55c8}
-#p-profile .phead[data-vip-tier="none"] #profileAv::before,#p-profile .phead[data-vip-tier="none"] #profileAv::after{display:none!important}
-@keyframes v436-frame-turn{to{transform:rotate(360deg)}}
-@keyframes v436-frame-pulse{0%,100%{opacity:.72;filter:brightness(.95)}50%{opacity:1;filter:brightness(1.35)}}
-
-/* Three featured relationship circles: distinct double-ring craftsmanship */
-.profile-featured-friends .featured-friend .avatar{overflow:visible!important;isolation:isolate}
-.profile-featured-friends .featured-friend .avatar img{overflow:hidden;border-radius:50%!important}
-.profile-featured-friends .featured-friend .avatar::after{
-  content:"";position:absolute;inset:-8px;border-radius:50%;pointer-events:none;z-index:3;
-  border:1px dashed color-mix(in srgb,var(--slot-glow) 78%,transparent);
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--slot-main) 20%,transparent),0 0 16px color-mix(in srgb,var(--slot-glow) 45%,transparent);
-  animation:v436-slot-pulse 3.4s ease-in-out infinite;
-}
-.profile-featured-friends .featured-eternal .avatar{--slot-main:#b58a35;--slot-glow:#f4d477;box-shadow:0 0 0 3px #b58a3540,0 0 19px #f4d47788!important}
-.profile-featured-friends .featured-angel .avatar{--slot-main:#4c9ac4;--slot-glow:#a4e4ff;box-shadow:0 0 0 3px #4c9ac440,0 0 19px #a4e4ff88!important}
-.profile-featured-friends .featured-close .avatar{--slot-main:#bd6f98;--slot-glow:#ffc0df;box-shadow:0 0 0 3px #bd6f9840,0 0 19px #ffc0df88!important}
-@keyframes v436-slot-pulse{0%,100%{opacity:.5;transform:scale(.985)}50%{opacity:1;transform:scale(1.025)}}
-@media(prefers-reduced-motion:reduce){#p-profile #profileAv::before,#p-profile #profileAv::after,.profile-featured-friends .featured-friend .avatar::after{animation:none!important}}
+/* V43.7 — clean outside-only VIP and featured-friend rings; never overlay the photo */
+#p-profile #profileAv{overflow:visible!important;isolation:isolate;border:3px solid var(--frame-a,#b9a0ff)!important;background:var(--card)!important;box-shadow:0 0 0 3px var(--card),0 0 0 6px color-mix(in srgb,var(--frame-a,#b9a0ff) 72%,transparent),0 0 16px var(--frame-glow,#b9a0ff)!important;}
+#p-profile #profileAv img{position:relative!important;z-index:1!important;display:block;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;border-radius:50%!important;}
+#p-profile .phead[data-vip-tier="gold"] #profileAv{--frame-a:#d6a32c;--frame-glow:#f4d477}
+#p-profile .phead[data-vip-tier="ice"] #profileAv{--frame-a:#62cce8;--frame-glow:#a4eaff}
+#p-profile .phead[data-vip-tier="diamond"] #profileAv{--frame-a:#8f82df;--frame-glow:#c7c0ff}
+#p-profile .phead[data-vip-tier="legendary"] #profileAv{--frame-a:#d94b9d;--frame-glow:#ff9bd4}
+#p-profile .phead[data-vip-tier="none"] #profileAv{border-color:var(--line)!important;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)!important}
+.profile-featured-friends .featured-friend .avatar{overflow:visible!important;isolation:isolate;border:3px solid var(--slot-main,var(--line))!important;box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--slot-main) 65%,transparent),0 0 13px color-mix(in srgb,var(--slot-glow) 55%,transparent)!important}
+.profile-featured-friends .featured-friend .avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%!important;border:0!important}
+.profile-featured-friends .featured-friend .avatar::after{content:none!important}
+.profile-featured-friends .featured-eternal .avatar{--slot-main:#b58a35;--slot-glow:#f4d477}
+.profile-featured-friends .featured-angel .avatar{--slot-main:#4c9ac4;--slot-glow:#a4e4ff}
+.profile-featured-friends .featured-close .avatar{--slot-main:#bd6f98;--slot-glow:#ffc0df}
+/* Keep the profile surface neutral; VIP identity lives on the name and outer photo frame. */
+#p-profile .phead{background:var(--card)!important;border-color:var(--line)!important;box-shadow:var(--sh)!important}
+#p-profile .pbar{background:var(--card)!important}
+#p-profile .phead[data-vip-tier] .pcover{background-image:none!important;background-color:var(--card2)!important}
+#p-profile #profileActions{position:relative;padding-top:0!important}
+#p-profile #profileActions .profile-more-trigger{position:absolute;top:-168px;left:12px;z-index:5;width:36px;min-width:36px!important;height:36px;padding:0!important;border-radius:50%!important;background:rgba(20,20,28,.58)!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;font-size:21px!important;line-height:1}
+#p-profile #profileActions #sendCoinsProfileBtn{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+#p-profile #profileActions button{max-width:100%}
+#p-profile .phead[data-vip-tier] .pcover{background-image:none!important}
+@media(max-width:600px){#p-profile #profileActions .profile-more-trigger{top:-158px;left:10px}}
+@media(prefers-reduced-motion:reduce){#p-profile #profileAv,.profile-featured-friends .featured-friend .avatar{animation:none!important}}
 
 </style>
 </head>
@@ -1144,9 +1122,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     <button data-nav="messages"><span class="ic">✉️</span><span>الرسائل</span></button>
     <button data-nav="friends"><span class="ic">👥</span><span>الأصدقاء</span></button>
     <button data-nav="profile"><span class="ic">👤</span><span>أنا</span></button>
-    <button type="button" id="moreNavBtn" aria-label="المزيد"><span class="ic">☷</span><span>المزيد</span></button>
+    <button type="button" id="moreNavBtn" aria-label="قائمة الأقسام"><span class="ic">☷</span></button>
   </nav>
-  <div class="more-drawer" id="moreDrawer" aria-hidden="true"><div class="more-sheet" role="dialog" aria-modal="true" aria-label="المزيد"><div class="row between" style="margin-bottom:14px"><b style="font-size:17px">كل أقسام لمتنا</b><button type="button" class="ghost" id="closeMoreBtn">✕</button></div><div class="more-grid" id="moreGrid"></div></div></div>
+  <div class="more-drawer" id="moreDrawer" aria-hidden="true"><div class="more-sheet" role="dialog" aria-modal="true" aria-label="قائمة الأقسام"><div class="row between" style="margin-bottom:14px"><b style="font-size:17px">كل أقسام لمتنا</b><button type="button" class="ghost" id="closeMoreBtn">✕</button></div><div class="more-grid" id="moreGrid"></div></div></div>
 </div>
 
 <div id="toast"></div>
@@ -1164,7 +1142,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="43.2.0";
+  const APP_BUILD_VERSION="43.7.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -1270,15 +1248,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   }
   async function announceCurrentBuildToMembers(){
     if(role!=="owner")return;
-    const notes="تحديث لمتنا 28.0.0: تنظيف صور الرومات، نقل أدوات الإدارة خارج الصور، وتحسين ظهور التحديثات. افتح المنصة واضغط تحديث التطبيق عند ظهور الشريط.";
+    const notes="إصلاح عرض الملف الشخصي والإطارات الخارجية وتبسيط أزرار الحساب.";
     try{
       const current=await db.from("app_releases").select("version").eq("id","main").maybeSingle();
       if(current.error)return;
       if(current.data?.version&&!versionIsNewer(APP_BUILD_VERSION,current.data.version))return;
       const saved=await db.from("app_releases").upsert({id:"main",version:APP_BUILD_VERSION,notes,published_at:new Date().toISOString(),published_by:me.id},{onConflict:"id"});
       if(saved.error){console.warn("تعذر إعلان الإصدار تلقائيًا:",saved.error.message);return}
-      const members=await db.from("profiles").select("id");
-      for(const member of (members.data||[])){try{await notify(member.id,"broadcast",{text:"يتوفر تحديث جديد من لمتنا ("+APP_BUILD_VERSION+"). "+notes,release_version:APP_BUILD_VERSION})}catch(err){console.warn("release notification:",err)}}
+      // لا ترسل إشعارًا جماعيًا تلقائيًا عند كل نشر؛ هذا كان سبب تكرار التنبيهات.
     }catch(err){console.warn("announce build:",err)}
   }
   async function checkRelease(){
@@ -1287,8 +1264,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       try{const r=await db.from("app_releases").select("version,notes,published_at").eq("id","main").maybeSingle();if(!r.error&&r.data)release=r.data}catch(e){}
       try{const vr=await fetch("./version.json?check="+Date.now(),{cache:"no-store"});if(vr.ok){const v=await vr.json();if(v.version&&(!release||versionIsNewer(v.version,release.version)))release={version:v.version,notes:v.notes||"يتوفر تحديث جديد من لمتنا."}}}catch(e){}
       if(!release)return;latestRelease=release;
-      if(versionIsNewer(release.version,APP_BUILD_VERSION)){const n=$("updateNotes");if(n)n.textContent=(release.notes||"يتوفر إصدار أحدث.")+" · الإصدار "+release.version;show("updateBar",true)}
-      else show("updateBar",false);
+      show("updateBar",false);
     }catch(e){console.warn("release check:",e)}
   }
   // فحص تلقائي دوري؛ لا يقطع جلسة المستخدم ولا يعيد تحميل الصفحة من تلقاء نفسه.
@@ -1863,7 +1839,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     show("profileCoverControls",uid===me.id);if($("profileChangeCoverBtn"))$("profileChangeCoverBtn").onclick=()=>{$("sCoverFile")?.click()};
     if($("sCoverFile"))$("sCoverFile").onchange=()=>{if($("sCoverFile").files?.[0])$("uploadCoverBtn")?.click()};
     if(uid!==me.id&&!profileVisitLogged.has(uid)){profileVisitLogged.add(uid);db.rpc("lammetna_record_profile_visit",{p_profile_id:uid}).then(r=>{if(r.error)console.warn("Profile visit log:",r.error.message)}).catch(e=>console.warn("Profile visit log:",e))}
-    const ownerMarks=rl==="owner"?'<span class="lam-owner-mark founder-mark">✦ مؤسس لمتنا</span><span class="lam-owner-mark crown-mark">♛ المالك الأعلى</span>':(rl==="platform_deputy"?'':(rl==="admin"?'<span class="lam-owner-mark admin-mark">🛡️ إدارة</span>':''));
+    const ownerMarks=rl==="owner"?'<span class="lam-owner-mark crown-mark">♛ المالك الأعلى</span>':(rl==="platform_deputy"?'':(rl==="admin"?'<span class="lam-owner-mark admin-mark">🛡️ إدارة</span>':''));
     $("profileTitle").innerHTML=vipName(name,vip);
     $("profileRoleLine").innerHTML=rBadge(rl)+lBadge(p.level)+ownerMarks+vipPill(vip)+`<span class="profile-member-id">ID ${esc(p.serial??"")}</span>`;
     $("profileMeta").textContent=uid===me.id?"ملفك الشخصي":"";
@@ -1929,7 +1905,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         else if(f.status==="accepted") html += `<button class="soft" id="msgFrBtn">💬 مراسلة</button>`;
 
       }
-      html += ` <button class="soft" id="sendGiftProfileBtn">🎁 هدية</button> <button class="outline profile-more-trigger" id="profileMoreBtn" aria-label="المزيد من الخيارات" title="المزيد">⋯ المزيد</button>`;
+      html += ` <button class="soft" id="sendGiftProfileBtn">🎁 هدية</button> <button class="soft" id="sendCoinsProfileBtn">🪙 تحويل العملات</button> <button class="outline profile-more-trigger" id="profileMoreBtn" aria-label="إجراءات الحساب" title="إجراءات الحساب">⋯</button>`;
       if(role==="owner") html += ` <button class="outline" id="ownerGrantProfileBtn">👑 توزيع عملات</button> <button class="outline" id="ownerVipProfileBtn">✨ إدارة VIP</button> <button class="outline" id="ownerEntranceProfileBtn">🎬 دخولية خاصة</button> <button class="outline" id="ownerProfileArtBtn">🎨 مظهر متحرك</button> <button class="outline" id="ownerShowcaseProfileBtn">🖼️ إدارة صورة الملف</button>`;
       act.innerHTML = html;
       if($("sendGiftProfileBtn"))$("sendGiftProfileBtn").onclick=()=>openGiftDialog(uid);
@@ -1944,13 +1920,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       if($("msgFrBtn"))$("msgFrBtn").onclick=()=>openConvWith(uid);
       if($("profileMoreBtn"))$("profileMoreBtn").onclick=()=>{
         const menuItems=[];
-        if(!bl.data)menuItems.push(`<button class="soft profile-menu-action" id="profileMenuFollow">${fo.data?"➖ إلغاء المتابعة":"➕ متابعة"}</button>`);
+        
         if(!protectedTarget&&!bl.data)menuItems.push(`<button class="outline profile-menu-action" id="profileMenuBlock">🚫 حظر</button>`);
         if(bl.data)menuItems.push(`<button class="outline profile-menu-action" id="profileMenuUnblock">🔓 فك الحظر</button>`);
         menuItems.push(`<button class="outline profile-menu-action" id="profileMenuCoins">🪙 تحويل عملات</button>`);
-        openModal(`<div class="row between"><h3 style="margin:0">المزيد من الخيارات</h3><button class="ghost" id="closeProfileMore">✕</button></div><div class="profile-more-menu">${menuItems.join("")}</div>`);
+        openModal(`<div class="row between"><h3 style="margin:0">إجراءات الحساب</h3><button class="ghost" id="closeProfileMore">✕</button></div><div class="profile-more-menu">${menuItems.join("")}</div>`);
         $("closeProfileMore").onclick=closeModal;
-        if($("profileMenuFollow"))$("profileMenuFollow").onclick=async()=>{if(fo.data)await db.from("follows").delete().eq("follower",me.id).eq("following",uid);else await db.from("follows").insert({follower:me.id,following:uid});closeModal();renderProfile()};
         if($("profileMenuBlock"))$("profileMenuBlock").onclick=async()=>{if(!confirm("حظر هذا المستخدم؟"))return;const targetRole=(await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member";if(targetRole==="owner"||targetRole==="admin")return toast("هذا الحساب الإداري محمي من الحظر الشخصي 🛡️");const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});if(r.error)return toast("خطأ: "+r.error.message);closeModal();toast("تم الحظر 🚫");renderProfile()};
         if($("profileMenuUnblock"))$("profileMenuUnblock").onclick=async()=>{const r=await db.from("user_blocks").delete().eq("blocker",me.id).eq("blocked",uid);if(r.error)return toast("تعذر فك الحظر: "+r.error.message);closeModal();toast("تم فك الحظر");renderProfile()};
         if($("profileMenuCoins"))$("profileMenuCoins").onclick=()=>{closeModal();openTransferDialog(uid)};
