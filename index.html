@@ -302,6 +302,36 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 @media(max-width:420px){.gift-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lam-entry-card{padding:24px 16px}.lam-entry-name{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.vip-avatar,.vip-name,.lam-entry-rays,.lam-entry-icon,.gift-picker-art,.lam-gift-big{animation:none!important;transition:none!important}}
 
+
+/* LAMMETNA V24 — avatar geometry + complete VIP profile identity */
+.avatar{position:relative;flex:none;overflow:hidden!important;border-radius:50%;aspect-ratio:1/1;min-width:0;min-height:0;}
+.avatar img{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;}
+.avatar.vip-avatar{overflow:hidden!important;border-radius:50%!important;isolation:isolate;}
+.avatar.vip-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+/* Keep the glow outside the clipped photo by drawing it with a non-clipping shadow. */
+.avatar.vip-gold{box-shadow:inset 0 0 0 3px #f6c64a,0 0 0 2px #f6c64a,0 0 13px #f6c64ab8,0 0 25px #e8a72d66!important}
+.avatar.vip-ice{box-shadow:inset 0 0 0 3px #aeeaff,0 0 0 2px #aeeaff,0 0 13px #7cddffb8,0 0 25px #c8f4ff88!important}
+.avatar.vip-diamond{box-shadow:inset 0 0 0 3px #b7a8ff,0 0 0 2px #b7a8ff,0 0 14px #9a83ffb8,0 0 27px #74eaff77!important}
+.avatar.vip-legendary{box-shadow:inset 0 0 0 3px #ffb1e9,0 0 0 2px #ffb1e9,0 0 15px #ff65d5c2,0 0 30px #ffcf5c88!important}
+.phead{position:relative;border-radius:25px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.pcover{height:190px;min-height:130px;background:linear-gradient(125deg,#5e4acb,#a06bd7,#e8a8d3);background-size:cover;background-position:center;position:relative}
+.pbar{position:relative;padding:64px 18px 20px;background:linear-gradient(180deg,var(--card),var(--card2));}
+#profileAv{position:absolute;top:-58px;right:20px;width:116px;height:116px;border:5px solid var(--card);box-shadow:0 8px 24px #0002;}
+#profileTitle{min-height:34px;gap:8px!important}
+#profileBio{max-width:850px;padding:12px 14px;border-radius:15px;background:var(--card2);border:1px solid var(--line)}
+#profileDetails{gap:8px!important;flex-wrap:wrap}
+#profileDetails>span{padding:6px 10px;border:1px solid var(--line);background:var(--card);border-radius:999px}
+.phead[data-vip-tier="gold"]{border-color:#d6a62d;box-shadow:0 0 0 1px #e9c65e55,0 12px 35px #d6a62d20}
+.phead[data-vip-tier="gold"] .pcover{background-image:linear-gradient(125deg,#5d3d06,#d7a62d,#ffe9a0)!important}
+.phead[data-vip-tier="ice"]{border-color:#7acde4;box-shadow:0 0 0 1px #8cecff55,0 12px 35px #7acde420}
+.phead[data-vip-tier="ice"] .pcover{background-image:linear-gradient(125deg,#174e70,#70cce5,#e2fbff)!important}
+.phead[data-vip-tier="diamond"]{border-color:#a18ae8;box-shadow:0 0 0 1px #b9a0ff66,0 12px 35px #9c7bff25}
+.phead[data-vip-tier="diamond"] .pcover{background-image:linear-gradient(125deg,#30205e,#8873d9,#d9d0ff)!important}
+.phead[data-vip-tier="legendary"]{border-color:#df71bd;box-shadow:0 0 0 1px #ff77c866,0 12px 40px #ff77c833}
+.phead[data-vip-tier="legendary"] .pcover{background-image:linear-gradient(125deg,#43104e,#b63f9c,#ffcb78)!important}
+.phead[data-vip-tier="gold"] .pbar,.phead[data-vip-tier="ice"] .pbar,.phead[data-vip-tier="diamond"] .pbar,.phead[data-vip-tier="legendary"] .pbar{background:linear-gradient(180deg,var(--card),var(--card2))}
+@media(max-width:600px){.pcover{height:145px}#profileAv{width:94px;height:94px;top:-48px;right:14px}.pbar{padding:54px 13px 16px}#profileTitle{font-size:18px!important}}
+
 </style>
 </head>
 <body>
@@ -722,7 +752,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="22.0.0";
+  const APP_BUILD_VERSION="24.0.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let pTarget=null,pTab="posts";
@@ -802,23 +832,26 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     try{const r=await db.from("app_settings").select("app_name,tagline,icon_url").eq("id","main").maybeSingle();if(r.error)throw r.error;if(r.data)applyBranding(r.data)}catch(e){console.warn("تعذر تحميل هوية التطبيق المركزية:",e)}
   }
   async function checkRelease(){
-    try{const r=await db.from("app_releases").select("version,notes,published_at").eq("id","main").maybeSingle();if(r.error||!r.data)return;latestRelease=r.data;if(versionIsNewer(r.data.version,APP_BUILD_VERSION)&&!updateDismissed){const n=$("updateNotes");if(n)n.textContent=(r.data.notes||"يتوفر إصدار أحدث.")+" · الإصدار "+r.data.version;show("updateBar",true)}}catch(e){console.warn("release check:",e)}
-  }
-  async function performAppUpdate(){
-    const b=$("applyUpdateBtn");if(!b)return;b.disabled=true;b.textContent="جارٍ تنزيل التحديث...";
-    let controllerChanged=false;
-    const onController=()=>{controllerChanged=true;location.reload()};
     try{
-      if(!("serviceWorker" in navigator)){toast("المتصفح لا يدعم التحديث التلقائي؛ أعد فتح الصفحة بعد النشر.");return}
-      const reg=await navigator.serviceWorker.getRegistration();if(!reg){toast("خدمة التحديث غير مفعلة بعد. أعد فتح المنصة.");return}
-      navigator.serviceWorker.addEventListener("controllerchange",onController,{once:true});
-      await reg.update();
-      if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
-      if(reg.installing){await new Promise(resolve=>{const sw=reg.installing;sw.addEventListener("statechange",()=>{if(sw.state==="installed"||sw.state==="redundant")resolve()})});if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"})}
-      await new Promise(resolve=>setTimeout(resolve,2500));
-      if(!controllerChanged)toast("لم يصل ملف جديد من GitHub بعد. ارفع ملفات الإصدار أولًا ثم اضغط تحديث.");
-    }catch(e){toast("تعذر تطبيق التحديث: "+(e.message||e))}
-    finally{navigator.serviceWorker?.removeEventListener("controllerchange",onController);b.disabled=false;b.textContent="تحديث التطبيق"}
+      let release=null;
+      try{const r=await db.from("app_releases").select("version,notes,published_at").eq("id","main").maybeSingle();if(!r.error&&r.data)release=r.data}catch(e){}
+      try{const vr=await fetch("./version.json?check="+Date.now(),{cache:"no-store"});if(vr.ok){const v=await vr.json();if(v.version&&(!release||versionIsNewer(v.version,release.version)))release={version:v.version,notes:v.notes||"يتوفر تحديث جديد من لمتنا."}}}catch(e){}
+      if(!release)return;latestRelease=release;
+      if(versionIsNewer(release.version,APP_BUILD_VERSION)){const n=$("updateNotes");if(n)n.textContent=(release.notes||"يتوفر إصدار أحدث.")+" · الإصدار "+release.version;show("updateBar",true)}
+      else show("updateBar",false);
+    }catch(e){console.warn("release check:",e)}
+  }
+  // فحص تلقائي دوري؛ لا يقطع جلسة المستخدم ولا يعيد تحميل الصفحة من تلقاء نفسه.
+  let releasePollStarted=false;
+  function startReleasePolling(){if(releasePollStarted)return;releasePollStarted=true;checkRelease();setInterval(checkRelease,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkRelease()});}
+  async function performAppUpdate(){
+    const b=$("applyUpdateBtn");if(!b)return;b.disabled=true;b.textContent="جارٍ تجهيز التحديث...";
+    try{
+      if(!("serviceWorker" in navigator)){show("updateBar",false);location.replace(location.pathname+"?refresh="+Date.now());return}
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg){await reg.update().catch(()=>{});if(reg.waiting){reg.waiting.postMessage({type:"SKIP_WAITING"});await new Promise(resolve=>{const timer=setTimeout(resolve,3500);navigator.serviceWorker.addEventListener("controllerchange",()=>{clearTimeout(timer);resolve()},{once:true})})}}
+      show("updateBar",false);location.replace(location.pathname+"?refresh="+Date.now());
+    }catch(e){toast("تعذر تطبيق التحديث: "+(e.message||e));b.disabled=false;b.textContent="تحديث التطبيق"}
   }
   if($("applyUpdateBtn"))$("applyUpdateBtn").onclick=performAppUpdate;
   if($("laterUpdateBtn"))$("laterUpdateBtn").onclick=()=>{updateDismissed=true;show("updateBar",false)};
@@ -992,7 +1025,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       $("sCountry").innerHTML='<option value="">اختر</option>'+COUNTRIES.map(c=>`<option value="${c[0]}">${c[1]} ${c[2]}</option>`).join("");
       setTheme(localStorage.getItem("theme")||"light");
       show("auth",false);show("app",true);
-      await loadCentralBranding();await checkRelease();
+      await loadCentralBranding();startReleasePolling();
       if(role==="owner"||role==="admin") await ensureOfficialRooms();
       restoreFromHash();
       if(!location.hash||location.hash==="#/") nav("home",null,false);
@@ -1305,6 +1338,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const name=p.display_name||"عضو";
     const rl=uid===me.id?role:((await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member");
     const vip=await readVip(uid);
+    const profileHead=$("p-profile")?.querySelector(".phead");if(profileHead)profileHead.dataset.vipTier=(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()))?vip.tier:"none";
     setAv($("profileAv"),name,p.avatar_url||null);applyVipAvatar($("profileAv"),vip);
     const cover=$("p-profile")?.querySelector(".pcover");if(cover){cover.style.backgroundImage=p.cover_url?`url(${JSON.stringify(p.cover_url)})`:"";cover.style.backgroundSize="cover";cover.style.backgroundPosition="center";}
     const ownerMarks=rl==="owner"?'<span class="lam-owner-mark founder-mark">✦ مؤسس لمتنا</span><span class="lam-owner-mark crown-mark">♛ المالك الأعلى</span>':(rl==="admin"?'<span class="lam-owner-mark admin-mark">🛡️ إدارة</span>':'');
