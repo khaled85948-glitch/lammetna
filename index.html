@@ -810,6 +810,41 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 @media(prefers-reduced-motion:reduce){#p-profile #profileAv,.profile-featured-friends .featured-friend .avatar{animation:none!important}}
 
+
+
+/* ===== LAMMETNA V44 — unmistakable, refined VIP identity ===== */
+/* Keep the member photo perfectly circular; ornaments sit OUTSIDE its edge. */
+.phead[data-vip-tier="gold"],.phead[data-vip-tier="ice"],.phead[data-vip-tier="diamond"],.phead[data-vip-tier="legendary"]{position:relative;isolation:isolate}
+.phead[data-vip-tier="gold"]{--v44-a:#f4c34f;--v44-b:#fff2b8;--v44-c:#98630c}
+.phead[data-vip-tier="ice"]{--v44-a:#83dff6;--v44-b:#f1fdff;--v44-c:#287d9e}
+.phead[data-vip-tier="diamond"]{--v44-a:#b7a5ff;--v44-b:#efffff;--v44-c:#6650c2}
+.phead[data-vip-tier="legendary"]{--v44-a:#ff83cf;--v44-b:#ffd879;--v44-c:#8e287c}
+.phead[data-vip-tier="gold"] .pcover{background-image:radial-gradient(ellipse at 78% 20%,#fff4bf66,transparent 34%),repeating-linear-gradient(125deg,transparent 0 26px,#ffe9a022 27px 29px),linear-gradient(125deg,#4a3000,#c18a17,#ffe9a0)!important}
+.phead[data-vip-tier="ice"] .pcover{background-image:radial-gradient(circle at 78% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 24% 72%,#eaffffbb 0 2px,transparent 3px),repeating-linear-gradient(135deg,transparent 0 30px,#eaffff20 31px 33px),linear-gradient(125deg,#123d59,#58bcd9,#eaffff)!important}
+.phead[data-vip-tier="diamond"] .pcover{background-image:linear-gradient(135deg,transparent 45%,#efffff25 46% 47%,transparent 48%),linear-gradient(45deg,transparent 38%,#d9d0ff30 39% 40%,transparent 41%),radial-gradient(ellipse at 75% 20%,#efffff77,transparent 36%),linear-gradient(125deg,#21164e,#7665c8,#d9faff)!important}
+.phead[data-vip-tier="legendary"] .pcover{background-image:radial-gradient(ellipse at 80% 16%,#ffd87977,transparent 30%),repeating-conic-gradient(from 10deg at 82% 28%,#ffd87920 0 5deg,transparent 6deg 18deg),linear-gradient(125deg,#350b42,#a72d91,#ffcb78)!important}
+/* A visible, tier-specific double orbit around the avatar, not a flat border. */
+.phead[data-vip-tier] #profileAv.vip-avatar{overflow:visible!important;isolation:isolate;border-color:var(--card);z-index:5}
+.phead[data-vip-tier] #profileAv.vip-avatar img{border-radius:50%!important;clip-path:circle(50% at 50% 50%)}
+.phead[data-vip-tier] #profileAv.vip-avatar::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--v44-a);pointer-events:none;z-index:3;animation:v44Orbit 8s linear infinite}
+.phead[data-vip-tier] #profileAv.vip-avatar::after{inset:-4px;border:2px dashed var(--v44-b);border-radius:50%;box-shadow:0 0 0 2px color-mix(in srgb,var(--v44-a) 35%,transparent),0 0 18px color-mix(in srgb,var(--v44-a) 60%,transparent);pointer-events:none;z-index:3;animation:v44Orbit 12s linear infinite reverse}
+.phead[data-vip-tier="gold"] #profileAv::before{border-style:double;border-width:3px;box-shadow:0 0 12px #f4c34f99,0 0 0 3px #f4c34f22}
+.phead[data-vip-tier="ice"] #profileAv::before{border-style:dotted;box-shadow:0 0 15px #83dff699,0 0 0 3px #eaffff44}
+.phead[data-vip-tier="diamond"] #profileAv::before{border-style:solid;border-width:3px;border-image:none;box-shadow:0 0 16px #b7a5ffbb,0 0 0 3px #efffff44}
+.phead[data-vip-tier="legendary"] #profileAv::before{border-style:double;border-width:4px;box-shadow:0 0 17px #ff83cfbb,0 0 0 4px #ffd87933}
+/* Distinct animated light treatment across the cover, without tinting the profile body. */
+.phead[data-vip-tier] .pcover::after{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--v44-b) 48%,transparent);border-radius:16px;pointer-events:none;opacity:.7;animation:v44Frame 4s ease-in-out infinite}
+.phead[data-vip-tier="gold"] .pcover::after{border-style:double;border-width:3px}
+.phead[data-vip-tier="ice"] .pcover::after{border-style:dotted}
+.phead[data-vip-tier="diamond"] .pcover::after{inset:14px;border-width:2px;transform:rotate(0deg);clip-path:polygon(4% 0,96% 0,100% 12%,100% 88%,96% 100%,4% 100%,0 88%,0 12%)}
+.phead[data-vip-tier="legendary"] .pcover::after{border-style:double;border-width:3px;inset:7px}
+.phead[data-vip-tier] #profileTitle .vip-name{filter:drop-shadow(0 1px 5px color-mix(in srgb,var(--v44-a) 40%,transparent))}
+.phead[data-vip-tier] #profileTitle .vip-crown{filter:drop-shadow(0 0 7px var(--v44-a));animation:v44Crest 2.2s ease-in-out infinite}
+@keyframes v44Orbit{to{transform:rotate(360deg)}}
+@keyframes v44Frame{0%,100%{opacity:.35;filter:brightness(.9)}50%{opacity:.9;filter:brightness(1.35)}}
+@keyframes v44Crest{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.phead[data-vip-tier] #profileAv::before,.phead[data-vip-tier] #profileAv::after,.phead[data-vip-tier] .pcover::after,.phead[data-vip-tier] #profileTitle .vip-crown{animation:none!important}}
+
 </style>
 </head>
 <body>
