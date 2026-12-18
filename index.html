@@ -1660,7 +1660,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="66.0.0";
+  const APP_BUILD_VERSION="67.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -2081,8 +2081,14 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     nav(page,id,false);
     if(page==="room"&&id) setTimeout(()=>{if(currentRoute?.page==="room"&&String(currentRoute.id)===String(id))enterRoom(id,{history:false})},200);
   }
-  window.addEventListener("hashchange",restoreFromHash);
-  window.addEventListener("popstate",restoreFromHash);
+  // رجوع المتصفح قد يطلق الحدثين معًا؛ نفّذ استعادة واحدة فقط.
+  let routeRestoreTimer=null;
+  function queueRouteRestore(){
+    if(routeRestoreTimer)clearTimeout(routeRestoreTimer);
+    routeRestoreTimer=setTimeout(()=>{routeRestoreTimer=null;restoreFromHash()},0);
+  }
+  window.addEventListener("hashchange",queueRouteRestore);
+  window.addEventListener("popstate",queueRouteRestore);
 
   document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
     if(b.dataset.nav==="profile") pTarget=null;
@@ -2120,8 +2126,16 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
   }
   document.querySelectorAll(".themeBtn").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
 
+  // إدراج الإيموجي عند موضع المؤشر مع إطلاق حدث الإدخال.
+  function insertAtCursor(field,value){
+    if(!field)return;
+    const start=Number.isInteger(field.selectionStart)?field.selectionStart:field.value.length;
+    const end=Number.isInteger(field.selectionEnd)?field.selectionEnd:field.value.length;
+    field.setRangeText(value,start,end,"end");field.focus();
+    field.dispatchEvent(new Event("input",{bubbles:true}));
+  }
   // ============ FEED ============
-  $("composerEmoji").onclick=e=>emojiPicker(e.target,em=>{$("postText").value+=em});
+  $("composerEmoji").onclick=e=>emojiPicker(e.currentTarget,em=>insertAtCursor($("postText"),em));
   $("composerImg").onclick=()=>{
     const i=document.createElement("input");i.type="file";i.accept="image/*";
     i.onchange=async()=>{
@@ -2166,18 +2180,26 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     playSound("post");
   };
 
-  async function loadFeed(){
-    const box=$("feed");
-    box.innerHTML='<div class="panel empty"><div class="spinner"></div></div>';
+  let feedLoadSeq=0;
+  async function loadFeed(options={}){
+    const seq=++feedLoadSeq,quiet=!!options.quiet;
+    const box=$("feed");if(!box)return;
+    if(!quiet||!box.children.length)box.innerHTML='<div class="panel empty"><div class="spinner"></div></div>';
+    try{
     const r=await db.from("posts").select("id,user_id,content,image_url,video_url,is_pinned,created_at,hashtags,mentions,is_shared,original_post_id").eq("is_deleted",false).order("created_at",{ascending:false}).limit(50);
+    if(seq!==feedLoadSeq||currentRoute?.page!=="home")return;
     if(r.error){box.innerHTML='<div class="panel empty"><h3>خطأ</h3><p>'+esc(r.error.message)+'</p></div>';return}
     if(!r.data.length){box.innerHTML='<div class="panel empty"><div class="ic">📝</div><h3>مفيش منشورات لسه</h3><p>ابدأ أول منشور!</p></div>';return}
     const ids=[...new Set(r.data.map(x=>x.user_id))];
-    const pr=await db.from("profiles").select("id,display_name,serial,level,last_seen").in("id",ids);
+    const postIds=r.data.map(x=>x.id);
+    const [pr,rl,rx]=await Promise.all([
+      db.from("profiles").select("id,display_name,serial,level,last_seen").in("id",ids),
+      db.from("user_roles").select("user_id,role").in("user_id",ids),
+      db.from("post_reactions").select("post_id,user_id,reaction").in("post_id",postIds)
+    ]);
+    if(seq!==feedLoadSeq||currentRoute?.page!=="home")return;
     const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
-    const rl=await db.from("user_roles").select("user_id,role").in("user_id",ids);
     const rm={};(rl.data||[]).forEach(x=>rm[x.user_id]=x.role);
-    const rx=await db.from("post_reactions").select("post_id,user_id,reaction").in("post_id",r.data.map(x=>x.id));
     const myRx={},rxCount={};
     (rx.data||[]).forEach(x=>{if(x.user_id===me.id)myRx[x.post_id]=x.reaction;rxCount[x.post_id]=(rxCount[x.post_id]||0)+1});
     box.innerHTML="";
@@ -2214,10 +2236,23 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       box.appendChild(card);
     }
     box.querySelectorAll("[data-rx]").forEach(el=>el.onclick=async()=>{
-      const pid=el.dataset.pid,rx=el.dataset.rx;
-      if(myRx[pid]===rx)await db.from("post_reactions").delete().eq("post_id",pid).eq("user_id",me.id);
-      else{await db.from("post_reactions").upsert({post_id:pid,user_id:me.id,reaction:rx});const post=r.data.find(x=>x.id===pid);if(post&&post.user_id!==me.id)notify(post.user_id,"reaction",{post_id:pid})}
-      loadFeed();
+      if(el.dataset.busy==="1")return;
+      const pid=el.dataset.pid,next=el.dataset.rx,previous=myRx[pid]||"";
+      const group=el.closest(".reactions"),countEl=group?.querySelector(".muted.tiny");
+      const oldCount=Number((countEl?.textContent||"0").match(/\d+/)?.[0]||0);
+      const chosen=previous===next?"":next;
+      const newCount=Math.max(0,oldCount+(previous===next?-1:previous?0:1));
+      group?.querySelectorAll("[data-rx]").forEach(x=>{x.disabled=true;x.classList.toggle("picked",x.dataset.rx===chosen)});
+      if(countEl)countEl.textContent=newCount+" تفاعل";
+      try{
+        const result=chosen?await db.from("post_reactions").upsert({post_id:pid,user_id:me.id,reaction:chosen}):await db.from("post_reactions").delete().eq("post_id",pid).eq("user_id",me.id);
+        if(result.error)throw result.error;
+        if(chosen){myRx[pid]=chosen;const post=r.data.find(x=>x.id===pid);if(post&&post.user_id!==me.id)notify(post.user_id,"reaction",{post_id:pid})}else delete myRx[pid];
+      }catch(err){
+        if(countEl)countEl.textContent=oldCount+" تفاعل";
+        group?.querySelectorAll("[data-rx]").forEach(x=>x.classList.toggle("picked",x.dataset.rx===previous));
+        toast("تعذر تحديث التفاعل: "+(err.message||"حاول مرة أخرى"));
+      }finally{group?.querySelectorAll("[data-rx]").forEach(x=>x.disabled=false)}
     });
     box.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
       if(!confirm("حذف المنشور؟"))return;
@@ -2241,6 +2276,10 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
     bindPostImages(box);
     box.querySelectorAll(".hashtag").forEach(h=>h.onclick=()=>{ $("peopleSearch").value="#"+h.dataset.tag; nav("discover"); setTimeout(()=>$("searchPeopleBtn").click(),200); });
+    }catch(err){
+      console.error("loadFeed:",err);
+      if(seq===feedLoadSeq)box.innerHTML='<div class="panel empty"><h3>تعذر تحميل المنشورات</h3><p>'+esc(err.message||"حاول تحديث الصفحة")+'</p><button class="soft" onclick="location.reload()">إعادة المحاولة</button></div>';
+    }
   }
 
   async function openComments(pid){
@@ -3273,7 +3312,18 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     if(nearBottom||box.dataset.firstLoad!=="1")box.scrollTop=box.scrollHeight;
     box.dataset.firstLoad="1";
     box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{const d=await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);if(d.error)return toast("تعذر حذف الرسالة: "+d.error.message);loadRoomMsgs(rid)});
-    box.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const path=b.dataset.vpath;const storage=await db.storage.from("voice-notes").remove([path]);const del=await db.from("voice_notes").delete().eq("id",b.dataset.vdel).eq("room_id",rid);if(del.error){b.disabled=false;return toast("تعذر حذف سجل الفويس: "+del.error.message)}toast(storage.error?"تم حذف الفويس من الروم، لكن ملف التخزين لم يُحذف: "+storage.error.message:"تم حذف الفويس");await loadRoomMsgs(rid)});
+    box.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=async()=>{
+      if(b.disabled)return;
+      if(!confirm("حذف الرسالة الصوتية وملفها نهائيًا؟"))return;
+      b.disabled=true;
+      try{
+        const storage=await db.storage.from("voice-notes").remove([b.dataset.vpath]);
+        if(storage.error)throw new Error("تعذر حذف ملف الصوت: "+storage.error.message);
+        const del=await db.from("voice_notes").delete().eq("id",b.dataset.vdel).eq("room_id",rid);
+        if(del.error)throw new Error("تم حذف الملف لكن تعذر حذف سجل الرسالة: "+del.error.message);
+        toast("تم حذف الفويس");await loadRoomMsgs(rid);
+      }catch(err){b.disabled=false;toast(err.message||"تعذر حذف الفويس")}
+    });
     box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
   }
   let roomSending=false;
@@ -3296,7 +3346,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     else if(roomSub?.state==="joined")roomSub.track({user_id:me.id,display_name:prof?.display_name||"عضو",avatar_url:prof?.avatar_url||null,joined_at:new Date().toISOString()}).then(()=>updateRoomPresence(rid)).catch(e=>console.warn("Room resume track:",e));
   });
   $("roomInput").onkeydown=e=>{if(e.key==="Enter")$("roomSend").click()};
-  $("roomEmoji").onclick=e=>emojiPicker(e.target,em=>{$("roomInput").value+=em});
+  $("roomEmoji").onclick=e=>emojiPicker(e.currentTarget,em=>insertAtCursor($("roomInput"),em));
   $("roomClearChatBtn").onclick=async()=>{
     if(!curRoom)return;
     if(!confirm("تأكيد مسح محادثة الروم بالكامل؟ سيتم مسح الرسائل النصية والفويسات من الروم، ولا يمكن التراجع عن العملية من الواجهة."))return;
