@@ -1,5 +1,5 @@
-const CACHE_NAME = 'lammetna-v30.1.0';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './version.json'];
+const CACHE_NAME = 'lammetna-v34.0.0';
+const CORE = ['./', './index.html', './version.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -15,7 +15,6 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   const url = new URL(req.url);
-  // Always ask the network for the app shell and release metadata, preventing stale deployments.
   const isShell = url.pathname.endsWith('/index.html') || url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/');
   if (isShell) {
     event.respondWith(fetch(req, { cache: 'no-store' }).then(response => {
@@ -27,5 +26,5 @@ self.addEventListener('fetch', event => {
   event.respondWith(fetch(req).then(response => {
     if (response && response.ok) caches.open(CACHE_NAME).then(cache => cache.put(req, response.clone()));
     return response;
-  }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html'))));
+  }).catch(() => caches.match(req)));
 });
