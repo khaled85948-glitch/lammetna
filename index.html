@@ -808,7 +808,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="28.0.0";
+  const APP_BUILD_VERSION="30.1.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let pTarget=null,pTab="posts",profileRenderSeq=0; 
@@ -930,8 +930,12 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       try{const r=await db.from("app_releases").select("version,notes,published_at").eq("id","main").maybeSingle();if(!r.error&&r.data)release=r.data}catch(e){}
       try{const vr=await fetch("./version.json?check="+Date.now(),{cache:"no-store"});if(vr.ok){const v=await vr.json();if(v.version&&(!release||versionIsNewer(v.version,release.version)))release={version:v.version,notes:v.notes||"يتوفر تحديث جديد من لمتنا."}}}catch(e){}
       if(!release)return;latestRelease=release;
-      if(versionIsNewer(release.version,APP_BUILD_VERSION)){const n=$("updateNotes");if(n)n.textContent=(release.notes||"يتوفر إصدار أحدث.")+" · الإصدار "+release.version;show("updateBar",true)}
-      else show("updateBar",false);
+      const dismissedKey="lammetna_dismissed_release_version";
+      let dismissedVersion="";try{dismissedVersion=localStorage.getItem(dismissedKey)||""}catch(e){}
+      if(versionIsNewer(release.version,APP_BUILD_VERSION)){
+        if(dismissedVersion===String(release.version)){show("updateBar",false);return}
+        const n=$("updateNotes");if(n)n.textContent=(release.notes||"يتوفر إصدار أحدث.")+" · الإصدار "+release.version;show("updateBar",true)
+      }else{show("updateBar",false);try{localStorage.removeItem(dismissedKey)}catch(e){}}
     }catch(e){console.warn("release check:",e)}
   }
   // فحص تلقائي دوري؛ لا يقطع جلسة المستخدم ولا يعيد تحميل الصفحة من تلقاء نفسه.
@@ -947,7 +951,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     }catch(e){toast("تعذر تطبيق التحديث: "+(e.message||e));b.disabled=false;b.textContent="تحديث التطبيق"}
   }
   if($("applyUpdateBtn"))$("applyUpdateBtn").onclick=performAppUpdate;
-  if($("laterUpdateBtn"))$("laterUpdateBtn").onclick=()=>{updateDismissed=true;show("updateBar",false)};
+  if($("laterUpdateBtn"))$("laterUpdateBtn").onclick=()=>{updateDismissed=true;try{if(latestRelease?.version)localStorage.setItem("lammetna_dismissed_release_version",String(latestRelease.version))}catch(e){}show("updateBar",false)};
 
 
   function extractHashtags(text){
