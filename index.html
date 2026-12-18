@@ -931,6 +931,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   #p-profile #profileTitle{font-size:22px!important}
 }
 
+
+/* V50 — remove the large flashing frame around the profile and cover only. */
+#p-profile .phead[data-vip-tier]::before,
+#p-profile .phead[data-vip-tier]::after,
+#p-profile .phead[data-vip-tier] .pcover::before,
+#p-profile .phead[data-vip-tier] .pcover::after,
+#p-profile .phead .pcover::before,
+#p-profile .phead .pcover::after,
+#p-profile .phead .profile-cover-shimmer{
+  content:none!important;display:none!important;animation:none!important;
+  border:0!important;box-shadow:none!important;filter:none!important;
+}
+#p-profile .phead[data-vip-tier]{outline:0!important;box-shadow:none!important;border:0!important}
 </style>
 </head>
 <body>
