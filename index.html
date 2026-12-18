@@ -1252,6 +1252,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
 
 /* LAMMETNA V69 — polished private-profile state */
+/* LAMMETNA V70 — stable profile routing and stale-render protection */
 .profile-private-state{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:310px;margin:14px 0;padding:30px 20px;border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));border-radius:24px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--brand) 17%,transparent),transparent 58%),linear-gradient(145deg,var(--card),var(--card2));text-align:center;box-shadow:0 14px 38px #15102b0d}
 .profile-private-state:before,.profile-private-state:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;border-radius:50%;filter:blur(2px);pointer-events:none}
 .profile-private-state:before{top:-105px;right:-65px;background:color-mix(in srgb,var(--brand) 12%,transparent)}
@@ -1695,7 +1696,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="67.0.0";
+  const APP_BUILD_VERSION="70.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -1746,7 +1747,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       if(!changed)return;
       vipCache.delete(changed);
       if(currentRoute?.page==="friends")loadFriends();
-      if(currentRoute?.page==="profile"&&pTarget===changed)await renderProfile();
+      if(currentRoute?.page==="profile"&&String(currentRoute.id||me?.id||"")===String(changed))await renderProfile();
       if(currentRoute?.page==="rooms")await loadRooms();
       if(currentRoute?.page==="room")await loadRoomSide(curRoom);
     }).subscribe();
@@ -2074,8 +2075,8 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     currentRoute={page,id};
     document.body.classList.toggle("lam-room-focus",page==="room");
     try{sessionStorage.setItem("lammetna_last_route",JSON.stringify({page,id}))}catch(e){}
-    if(page==="profile"&&id) pTarget=id;
-    else if(page!=="profile") pTarget=null;
+    if(page==="profile") pTarget=id?String(id):null;
+    else pTarget=null;
     profileRenderSeq++;
     if(page==="profile"&&!id) pTarget=null;
     const sw=()=>{
@@ -2383,9 +2384,15 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
   };
   $("peopleSearch").onkeydown=e=>{if(e.key==="Enter")$("searchPeopleBtn").click()};
 
+  // V70: the URL route is the single source of truth for the profile being displayed.
+  // A stale pTarget must never redirect an opened member profile back to the signed-in user.
+  function activeProfileUid(){
+    if(currentRoute?.page!=="profile")return null;
+    return String(currentRoute.id||me?.id||"");
+  }
   // V35: one owner-controlled animated image only; newest active image is shown directly below profile identity.
   async function loadProfileShowcase(uid,vip,expectedRenderSeq=profileRenderSeq){
-    const stillCurrent=()=>expectedRenderSeq===profileRenderSeq&&(pTarget||me.id)===uid;
+    const stillCurrent=()=>expectedRenderSeq===profileRenderSeq&&activeProfileUid()===String(uid);
     const box=$("profileShowcase");if(!box)return;
     const tier=(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()))?vip.tier:"none";
     const rows=await db.from("member_profile_showcase").select("id,media_url,media_type,title,created_at").eq("user_id",uid).eq("active",true).eq("media_type","image").order("created_at",{ascending:false}).limit(1);
@@ -2414,11 +2421,14 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     {key:"angel",label:"الملائكي المقرب",descriptor:"مكانة ملائكية خاصة",hint:"الملائكي المقرب"},
     {key:"close",label:"الصديق المقرب",descriptor:"له مكانة خاصة",hint:"الصديق المقرب"}
   ];
-  async function loadProfileFeaturedFriends(uid,subscribe=true){
+  async function loadProfileFeaturedFriends(uid,subscribe=true,expectedRenderSeq=null){
     const box=$("profileFeaturedFriends");if(!box)return;
-    let rows=[];try{const q=await db.from("profile_featured_friends").select("id,slot_key,friend_id").eq("profile_id",uid);if(q.error)throw q.error;rows=q.data||[]}catch(e){console.warn("Featured friends unavailable:",e.message);box.classList.add("hidden");return}
+    const stillCurrent=()=>activeProfileUid()===String(uid)&&(expectedRenderSeq===null||expectedRenderSeq===profileRenderSeq);
+    let rows=[];try{const q=await db.from("profile_featured_friends").select("id,slot_key,friend_id").eq("profile_id",uid);if(q.error)throw q.error;rows=q.data||[]}catch(e){if(stillCurrent()){console.warn("Featured friends unavailable:",e.message);box.classList.add("hidden")}return}
+    if(!stillCurrent())return;
     const ids=rows.map(x=>x.friend_id);let profiles={},artProfiles={};if(ids.length){const [pr,ar]=await Promise.all([db.from("profiles").select("id,display_name,avatar_url").in("id",ids),db.from("member_profile_art").select("user_id,avatar_url").in("user_id",ids)]);if(pr.error)console.warn("Featured profile refresh:",pr.error.message);(pr.data||[]).forEach(x=>profiles[x.id]=x);(ar.data||[]).forEach(x=>artProfiles[x.user_id]=x)}
-    const isMine=uid===me.id;
+    if(!stillCurrent())return;
+    const isMine=String(uid)===String(me.id);
     box.setAttribute("dir","rtl");
     box.innerHTML=FEATURED_FRIEND_SLOTS.map(slot=>{const row=rows.find(x=>x.slot_key===slot.key),friend=row&&profiles[row.friend_id],currentAvatar=friend?(artProfiles[row.friend_id]?.avatar_url||friend.avatar_url):null;const avatar=currentAvatar?`<img src="${esc(currentAvatar)}" alt="" loading="eager" decoding="async">`:esc((friend?.display_name||"＋").slice(0,1));return `<div class="featured-friend featured-${slot.key}" data-feature-slot="${slot.key}" role="button" tabindex="0" aria-label="${isMine?(friend?"تغيير":"اختيار")+" "+slot.hint:slot.hint}" title="${isMine?(friend?"تغيير الاختيار":"اختيار صديق"):slot.hint}"><div class="featured-friend-label">${slot.label}</div><div class="avatar">${avatar}</div><div class="featured-friend-name">${friend?esc(friend.display_name):isMine?"اختيار صديق":"غير محدد"}</div></div>`}).join("");
     box.classList.remove("hidden");
@@ -2450,13 +2460,14 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
   // ============ PROFILE ============
   function updateProfilePresence(){
     const el=$("profilePresence");if(!el)return;
-    const uid=pTarget||me?.id;const isSelf=uid===me?.id;const text=presenceLabel(isSelf?prof:viewedProfileForPresence,isSelf,viewedVipForPresence);
+    const uid=activeProfileUid()||String(me?.id||"");const isSelf=uid===String(me?.id||"");const text=presenceLabel(isSelf?prof:viewedProfileForPresence,isSelf,viewedVipForPresence);
     el.textContent=text;el.classList.toggle("hidden",!text);el.classList.toggle("online",!!text&&text.includes("متصل الآن"));
   }
   async function renderProfile(){
-    const uid=pTarget||me.id;
+    // Never derive the target from pTarget alone: it can be stale after route transitions.
+    const uid=activeProfileUid()||String(me.id);
     const renderSeq=++profileRenderSeq;
-    const isCurrentProfile=()=>renderSeq===profileRenderSeq&&(pTarget||me.id)===uid;
+    const isCurrentProfile=()=>renderSeq===profileRenderSeq&&activeProfileUid()===String(uid);
     const profilePage=$("p-profile");
     // Hide any previously rendered profile immediately while the next member's privacy is checked.
     if(uid!==me.id){
@@ -2511,7 +2522,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     if(!isCurrentProfile())return;
     await loadProfileShowcase(uid,vip,renderSeq);
     if(!isCurrentProfile())return;
-    await loadProfileFeaturedFriends(uid);
+    await loadProfileFeaturedFriends(uid,true,renderSeq);
     if(!isCurrentProfile())return;
     const profileHead=$("p-profile")?.querySelector(".phead");if(profileHead){profileHead.dataset.vipTier=(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()))?vip.tier:"none";profileHead.dataset.rankRole=rl==="owner"?"owner":rl==="platform_deputy"?"deputy":"member";}
     let profileArt=null;try{const ar=await db.from("member_profile_art").select("avatar_url,cover_url").eq("user_id",uid).maybeSingle();if(!ar.error)profileArt=ar.data}catch(e){console.warn("Profile art unavailable",e)}if(!isCurrentProfile())return;
