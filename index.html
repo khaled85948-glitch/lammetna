@@ -873,6 +873,64 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* No decorative captions or extra labels are inserted for owner/deputy roles. */
 #p-profile .phead[data-rank-role="owner"] .pbar::after,
 #p-profile .phead[data-rank-role="deputy"] .pbar::after{content:none!important;display:none!important}
+
+/* V48: VIP visual polish CSS correctly placed inside stylesheet */
+/* LAMMETNA V47 — VIP visual polish only; preserve profile text/layout and cover */
+.phead[data-vip-tier="gold"],.phead[data-vip-tier="ice"],.phead[data-vip-tier="diamond"],.phead[data-vip-tier="legendary"]{position:relative;isolation:isolate}
+.phead[data-vip-tier="gold"] .pbar{background:linear-gradient(180deg,rgba(255,214,92,.10),transparent 78%)}
+.phead[data-vip-tier="ice"] .pbar{background:linear-gradient(180deg,rgba(103,220,255,.12),transparent 78%)}
+.phead[data-vip-tier="diamond"] .pbar{background:linear-gradient(180deg,rgba(179,194,255,.13),transparent 78%)}
+.phead[data-vip-tier="legendary"] .pbar{background:linear-gradient(180deg,rgba(203,91,255,.13),transparent 78%)}
+.phead[data-vip-tier="gold"] #profileAv{border:3px solid #f4c64e;box-shadow:0 0 0 4px rgba(244,198,78,.20),0 0 18px rgba(244,198,78,.68),inset 0 0 10px rgba(255,238,160,.25)}
+.phead[data-vip-tier="ice"] #profileAv{border:3px solid #9beaff;box-shadow:0 0 0 4px rgba(155,234,255,.20),0 0 20px rgba(87,213,255,.72),inset 0 0 10px rgba(235,252,255,.3)}
+.phead[data-vip-tier="diamond"] #profileAv{border:3px solid #d8e8ff;box-shadow:0 0 0 4px rgba(184,208,255,.24),0 0 22px rgba(147,181,255,.75),inset 0 0 10px rgba(255,255,255,.38)}
+.phead[data-vip-tier="legendary"] #profileAv{border:3px solid #d68cff;box-shadow:0 0 0 4px rgba(214,140,255,.22),0 0 24px rgba(185,79,255,.78),inset 0 0 10px rgba(255,221,255,.28)}
+.phead[data-vip-tier="gold"] #profileAv::before,.phead[data-vip-tier="ice"] #profileAv::before,.phead[data-vip-tier="diamond"] #profileAv::before,.phead[data-vip-tier="legendary"] #profileAv::before{content:"";position:absolute;inset:-8px;border-radius:50%;pointer-events:none;border:1px solid var(--vip-a);opacity:.8;filter:drop-shadow(0 0 5px var(--vip-a))}
+.phead[data-vip-tier="gold"] .pcover,.phead[data-vip-tier="ice"] .pcover,.phead[data-vip-tier="diamond"] .pcover,.phead[data-vip-tier="legendary"] .pcover{background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
+.phead[data-vip-tier="gold"] .profile-cover-shimmer,.phead[data-vip-tier="ice"] .profile-cover-shimmer,.phead[data-vip-tier="diamond"] .profile-cover-shimmer,.phead[data-vip-tier="legendary"] .profile-cover-shimmer{display:none!important}
+@media(prefers-reduced-motion:reduce){.phead[data-vip-tier] #profileAv,.phead[data-vip-tier] #profileAv::before{animation:none!important}}
+
+/* V49 — centered profile portrait, taller full-width cover, tidy profile facts. */
+#p-profile .phead{position:relative!important;overflow:visible!important}
+/* Remove the oversized decorative rectangle that was stretching down both sides. */
+#p-profile .phead[data-vip-tier]::before{content:none!important;display:none!important}
+#p-profile .pcover{
+  display:block!important;position:relative!important;width:100%!important;min-width:100%!important;
+  height:220px!important;min-height:220px!important;box-sizing:border-box!important;
+  background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important;
+  border:0!important;border-radius:0!important;overflow:hidden!important;
+}
+#p-profile .pbar{
+  position:relative!important;box-sizing:border-box!important;
+  margin-top:0!important;padding:76px 18px 20px!important;
+  text-align:center!important;background:var(--card)!important;
+}
+#p-profile #profileAv{
+  position:absolute!important;left:50%!important;right:auto!important;top:-62px!important;
+  transform:translateX(-50%)!important;z-index:6!important;
+  width:112px!important;height:112px!important;min-width:112px!important;min-height:112px!important;
+  max-width:112px!important;max-height:112px!important;flex:0 0 112px!important;
+  margin:0!important;border-radius:50%!important;box-sizing:border-box!important;
+}
+#p-profile #profileTitle{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  width:100%!important;text-align:center!important;margin:0 auto 5px!important;
+}
+#p-profile #profileRoleLine{justify-content:center!important;width:100%!important}
+#p-profile #profileDetails{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:7px!important;width:100%!important;margin:12px auto 0!important;
+}
+#p-profile #profileBio{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+#p-profile #profileActions{justify-content:center!important;width:100%!important}
+#p-profile .phead[data-vip-tier] .pcover::after{pointer-events:none!important}
+@media(max-width:600px){
+  #p-profile .pcover{height:205px!important;min-height:205px!important}
+  #p-profile .pbar{padding:72px 12px 17px!important}
+  #p-profile #profileAv{width:104px!important;height:104px!important;min-width:104px!important;min-height:104px!important;max-width:104px!important;max-height:104px!important;top:-58px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+  #p-profile #profileTitle{font-size:22px!important}
+}
+
 </style>
 </head>
 <body>
@@ -2004,7 +2062,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     let profileArt=null;try{const ar=await db.from("member_profile_art").select("avatar_url,cover_url").eq("user_id",uid).maybeSingle();if(!ar.error)profileArt=ar.data}catch(e){console.warn("Profile art unavailable",e)}if(!isCurrentProfile())return;
     const shownAvatar=profileArt?.avatar_url||p.avatar_url||null;
     setAv($("profileAv"),name,shownAvatar);applyVipAvatar($("profileAv"),vip);
-    const cover=$("p-profile")?.querySelector(".pcover");if(cover){const coverUrl=profileArt?.cover_url||p.cover_url||null;cover.style.setProperty("background-image",coverUrl?`linear-gradient(0deg,#0002,#0000),url(${JSON.stringify(coverUrl)})`:"linear-gradient(125deg,#5e4acb,#a06bd7,#e8a8d3)","important");cover.style.backgroundSize="100% 100%";cover.style.backgroundPosition="center center";cover.style.backgroundRepeat="no-repeat";}
+    const cover=$("p-profile")?.querySelector(".pcover");if(cover){const coverUrl=profileArt?.cover_url||p.cover_url||null;cover.style.setProperty("background-image",coverUrl?`linear-gradient(0deg,#0002,#0000),url(${JSON.stringify(coverUrl)})`:"linear-gradient(125deg,#5e4acb,#a06bd7,#e8a8d3)","important");cover.style.backgroundSize="cover";cover.style.backgroundPosition="center";}
     show("profileCoverControls",uid===me.id);if($("profileChangeCoverBtn"))$("profileChangeCoverBtn").onclick=()=>{$("sCoverFile")?.click()};
     if($("sCoverFile"))$("sCoverFile").onchange=()=>{if($("sCoverFile").files?.[0])$("uploadCoverBtn")?.click()};
     if(uid!==me.id&&!profileVisitLogged.has(uid)){profileVisitLogged.add(uid);db.rpc("lammetna_record_profile_visit",{p_profile_id:uid}).then(r=>{if(r.error)console.warn("Profile visit log:",r.error.message)}).catch(e=>console.warn("Profile visit log:",e))}
@@ -3096,19 +3154,3 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <!-- V31 stability patch: room/profile async race protection; camera code untouched -->
 </body>
 </html>
-
-
-/* LAMMETNA V47 — VIP visual polish only; preserve profile text/layout and cover */
-.phead[data-vip-tier="gold"],.phead[data-vip-tier="ice"],.phead[data-vip-tier="diamond"],.phead[data-vip-tier="legendary"]{position:relative;isolation:isolate}
-.phead[data-vip-tier="gold"] .pbar{background:linear-gradient(180deg,rgba(255,214,92,.10),transparent 78%)}
-.phead[data-vip-tier="ice"] .pbar{background:linear-gradient(180deg,rgba(103,220,255,.12),transparent 78%)}
-.phead[data-vip-tier="diamond"] .pbar{background:linear-gradient(180deg,rgba(179,194,255,.13),transparent 78%)}
-.phead[data-vip-tier="legendary"] .pbar{background:linear-gradient(180deg,rgba(203,91,255,.13),transparent 78%)}
-.phead[data-vip-tier="gold"] #profileAv{border:3px solid #f4c64e;box-shadow:0 0 0 4px rgba(244,198,78,.20),0 0 18px rgba(244,198,78,.68),inset 0 0 10px rgba(255,238,160,.25)}
-.phead[data-vip-tier="ice"] #profileAv{border:3px solid #9beaff;box-shadow:0 0 0 4px rgba(155,234,255,.20),0 0 20px rgba(87,213,255,.72),inset 0 0 10px rgba(235,252,255,.3)}
-.phead[data-vip-tier="diamond"] #profileAv{border:3px solid #d8e8ff;box-shadow:0 0 0 4px rgba(184,208,255,.24),0 0 22px rgba(147,181,255,.75),inset 0 0 10px rgba(255,255,255,.38)}
-.phead[data-vip-tier="legendary"] #profileAv{border:3px solid #d68cff;box-shadow:0 0 0 4px rgba(214,140,255,.22),0 0 24px rgba(185,79,255,.78),inset 0 0 10px rgba(255,221,255,.28)}
-.phead[data-vip-tier="gold"] #profileAv::before,.phead[data-vip-tier="ice"] #profileAv::before,.phead[data-vip-tier="diamond"] #profileAv::before,.phead[data-vip-tier="legendary"] #profileAv::before{content:"";position:absolute;inset:-8px;border-radius:50%;pointer-events:none;border:1px solid var(--vip-a);opacity:.8;filter:drop-shadow(0 0 5px var(--vip-a))}
-.phead[data-vip-tier="gold"] .pcover,.phead[data-vip-tier="ice"] .pcover,.phead[data-vip-tier="diamond"] .pcover,.phead[data-vip-tier="legendary"] .pcover{background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
-.phead[data-vip-tier="gold"] .profile-cover-shimmer,.phead[data-vip-tier="ice"] .profile-cover-shimmer,.phead[data-vip-tier="diamond"] .profile-cover-shimmer,.phead[data-vip-tier="legendary"] .profile-cover-shimmer{display:none!important}
-@media(prefers-reduced-motion:reduce){.phead[data-vip-tier] #profileAv,.phead[data-vip-tier] #profileAv::before{animation:none!important}}
