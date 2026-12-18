@@ -1151,6 +1151,52 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 #roomInfoPanel{position:fixed!important;z-index:9998!important;inset:76px 14px 14px!important;max-height:none!important;overflow:auto!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--card)!important;box-shadow:0 18px 55px #0005!important;padding:16px!important}
 @media(max-width:760px){.room-topbar-v56{height:58px;min-height:58px;flex-basis:58px;padding:6px 9px!important}.room-topbar-v56 .room-identity-v56{max-width:calc(100% - 56px)!important}.room-topbar-v56 .room-thumb-v56{width:40px;height:40px}.room-tools-trigger-v63{width:38px;height:38px;flex-basis:38px}.room-tools-menu-v63{top:51px;left:8px}.room-interior-cover-v62{height:64px!important;min-height:64px;margin:5px 9px 3px!important}.room-desc-strip-v63{max-height:25px;padding:0 10px 3px;font-size:10px}.room-summary-v56{max-height:42px;padding:5px 10px!important}.room-summary-v56 .room-summary-desc{font-size:10px}.room-mics-v56{margin:2px 9px 5px!important;padding:4px!important;gap:4px!important}.room-mics-v56 .room-mic-seat{height:42px!important;min-height:42px!important;flex-direction:row!important;gap:4px!important}.room-mics-v56 .room-mic-seat .mic-icon{width:22px;height:22px;font-size:12px}.room-mics-v56 .room-mic-seat b{font-size:9px!important}.room-mics-v56 .room-mic-seat small{display:none!important}.room-body-grid{padding:0 9px 8px!important}.room-chat-area{border-radius:14px!important}.room-chat-area .cbox{padding:9px!important}.room-chat-area .cinput{padding:7px!important;gap:5px!important}.room-side-v56{inset:5px 9px 8px auto;width:min(330px,calc(100% - 18px))}#roomInfoPanel{inset:66px 8px 8px!important;padding:12px!important}}
 
+
+.room-system-event{align-self:center;max-width:92%;margin:5px auto;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
+.room-system-event small{font-size:10px;opacity:.8}
+
+
+/* LAMMETNA V65 — refined native room workspace */
+.room-page-v56{background:var(--bg,#f5f6fa)!important;color:var(--ink);}
+.room-topbar-v56{background:color-mix(in srgb,var(--card) 94%,var(--brand) 6%)!important;border-bottom:1px solid color-mix(in srgb,var(--brand) 18%,var(--line))!important;box-shadow:0 5px 22px #00000008;}
+.room-identity-v56{gap:11px!important;min-height:48px;border-radius:14px!important;}
+.room-identity-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;}
+.room-identity-text>b{font-size:15px!important;font-weight:950;letter-spacing:-.25px;}
+.room-identity-text>small{font-size:10px!important;color:var(--muted);}
+.room-thumb-v56{box-shadow:0 4px 14px #00000018;border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));}
+.room-tools-trigger-v63{background:var(--card)!important;box-shadow:0 3px 12px #00000009;transition:transform .18s ease,background .18s ease;}
+.room-tools-trigger-v63:active{transform:scale(.94);}
+.room-interior-cover-v62{height:clamp(86px,13vh,124px)!important;min-height:86px!important;margin:9px 14px 6px!important;border-radius:16px!important;box-shadow:inset 0 -35px 50px #00000014,0 8px 24px #0000000d!important;}
+.room-desc-strip-v63{padding:3px 17px 7px!important;font-size:11px!important;letter-spacing:.05px;}
+.room-mics-v56{background:color-mix(in srgb,var(--card2) 80%,var(--brand) 4%)!important;border:1px solid var(--line)!important;border-radius:15px!important;}
+.room-mics-v56 .room-mic-seat{border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:0 2px 8px #00000005;transition:border-color .18s ease,transform .18s ease;}
+.room-mics-v56 .room-mic-seat:active{transform:translateY(1px);}
+.room-body-grid{gap:12px!important;}
+.room-chat-area{border:1px solid color-mix(in srgb,var(--brand) 18%,var(--line))!important;border-radius:18px!important;background-color:var(--card)!important;box-shadow:0 10px 30px #0000000a;}
+.room-chat-area:before{background:color-mix(in srgb,var(--card) 22%,transparent)!important;}
+.room-chat-area .cbox{padding:17px!important;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 38%,var(--line)) transparent;}
+.room-chat-area .msg{gap:9px!important;}
+.room-chat-area .bub{border:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:var(--card)!important;box-shadow:0 3px 12px #00000008!important;font-size:13px;}
+.room-chat-area .msg.me .bub{background:color-mix(in srgb,var(--brand) 10%,var(--card))!important;border-color:color-mix(in srgb,var(--brand) 23%,var(--line));}
+.room-chat-area .cinput{padding:11px!important;gap:8px!important;background:color-mix(in srgb,var(--card) 96%,var(--brand) 4%)!important;}
+.room-chat-area .cinput input{min-height:43px!important;border:1px solid var(--line)!important;background:var(--bg)!important;border-radius:13px!important;padding-inline:13px!important;}
+.room-chat-area .cinput button{min-height:41px;border-radius:12px!important;}
+.room-side-v56{border-color:color-mix(in srgb,var(--brand) 18%,var(--line))!important;box-shadow:0 8px 24px #00000008;}
+.room-side-v56 .mini-chip{box-shadow:0 2px 8px #00000005;}
+.room-event-v56{background:color-mix(in srgb,var(--card) 90%,var(--brand) 10%);border:1px solid var(--line);}
+@media(max-width:760px){
+ .room-topbar-v56{box-shadow:0 3px 14px #00000008!important;}
+ .room-interior-cover-v62{height:82px!important;min-height:82px!important;margin:6px 9px 4px!important;border-radius:13px!important;}
+ .room-desc-strip-v63{padding:2px 11px 5px!important;}
+ .room-mics-v56{margin:3px 9px 7px!important;padding:5px!important;}
+ .room-mics-v56 .room-mic-seat{height:46px!important;min-height:46px!important;border-radius:11px!important;}
+ .room-body-grid{padding:0 9px 9px!important;}
+ .room-chat-area{border-radius:15px!important;box-shadow:0 6px 20px #00000009;}
+ .room-chat-area .cbox{padding:10px!important;}
+ .room-chat-area .cinput{padding:8px!important;}
+ .room-chat-area .cinput input{min-height:40px!important;}
+}
+
 </style>
 </head>
 <body>
@@ -1581,12 +1627,13 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="63.0.0";
+  const APP_BUILD_VERSION="64.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
   let pTarget=null,pTab="posts",profileRenderSeq=0; 
   let curRoom=null,roomSub=null;
+  let roomSyncTimer=null,roomSessionKey=null,roomLeaveRecorded=false,roomResumeBusy=false;
   let curConv=null,convSub=null;
   let voiceRecorder=null,voiceChunks=[],voiceContext=null,voiceStartedAt=0,voiceTimer=null,voiceStream=null,voiceAutoStopped=false;
   let ftab="friends";
@@ -1942,7 +1989,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
   let navTransitionTimer=null;
   function nav(page,id=null,anim=true){
-    if(curRoom && page!=="room" && page!=="room-manage" && roomSub){db.removeChannel(roomSub);roomSub=null;roomPresenceIds=[];curRoom=null;}
+    if(curRoom && page!=="room" && page!=="room-manage"){const leavingRoom=curRoom;if(roomSessionKey&&!roomLeaveRecorded){roomLeaveRecorded=true;recordRoomEvent("leave",leavingRoom,roomSessionKey+":leave").catch(e=>console.warn("room leave event:",e))}if(roomSyncTimer){clearInterval(roomSyncTimer);roomSyncTimer=null}if(roomSub){db.removeChannel(roomSub);roomSub=null}roomPresenceIds=[];curRoom=null;roomSessionKey=null;roomLeaveRecorded=false;}
     const cur=document.querySelector(".page:not(.hidden)");
     const tgt=$("p-"+page);if(!tgt)return;
     let hash="#/"+page;
@@ -2893,12 +2940,19 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
   let roomEntrySeq=0,roomMessagesSeq=0;
   let roomPresenceIds=[];
   function getRoomPresenceIds(){return [...new Set((roomPresenceIds||[]).filter(Boolean))]}
-  function updateRoomPresence(rid){if(curRoom!==rid||!roomSub)return;const state=roomSub.presenceState?.()||{};const ids=[];Object.values(state).forEach(arr=>(arr||[]).forEach(meta=>{if(meta?.user_id)ids.push(meta.user_id)}));roomPresenceIds=[...new Set(ids)];if(!roomPresenceIds.includes(me.id))roomPresenceIds.push(me.id);loadRoomSide(rid);loadRoomStats(rid);}
+  function updateRoomPresence(rid){if(curRoom!==rid||!roomSub)return;const state=roomSub.presenceState?.()||{};const ids=[];Object.values(state).forEach(arr=>(arr||[]).forEach(meta=>{if(meta?.user_id)ids.push(meta.user_id)}));roomPresenceIds=[...new Set(ids)];loadRoomSide(rid);loadRoomStats(rid);}
   async function enterRoom(rid){
+    if(!rid){toast("معرف الروم غير موجود");return}
     const entrySeq=++roomEntrySeq;
     ensureVipRealtime();
-    if(!rid){toast("معرف الروم غير موجود");return}
+    // Re-rendering a room (settings, visual updates, reconnects, or returning from room management)
+    // is not a real member entry. Keep the logical session and its unique event key intact.
+    const sameRoomSession=curRoom===rid&&!!roomSessionKey&&!roomLeaveRecorded;
     curRoom=rid;
+    if(!sameRoomSession){
+      roomSessionKey=me.id+":"+rid+":"+Date.now()+":"+Math.random().toString(36).slice(2,9);
+      roomLeaveRecorded=false;
+    }
     try{history.pushState(null,"","#/room/"+rid)}catch(e){}
     const rm=await db.from("rooms").select("*").eq("id",rid).maybeSingle();
     if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
@@ -2963,7 +3017,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     const readOnly=!!room.is_readonly&&!isAdmin&&!isOwner&&!isMod;
     $("roomInputRow").style.display=(banned||readOnly)?"none":"flex";
     if($("roomStatusLine"))$("roomStatusLine").innerHTML=banned?'<span>🚫 لا يمكنك المشاركة في هذا الروم</span>':(readOnly?'<span>👁️ الروم للقراءة فقط حاليًا</span>':(room.is_locked?'<span>🔒 الروم مغلق لغير الإدارة</span>':''));
-    if(!banned)playRoomEntrance(room.name);
+    if(!banned&&!sameRoomSession)playRoomEntrance(room.name);
     loadRoomStats(rid);
     loadRoomMsgs(rid);
     loadRoomSide(rid);
@@ -2971,28 +3025,55 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     roomPresenceIds=[me.id];
     roomSub=db.channel("rm-"+rid,{config:{presence:{key:me.id}}})
       .on("presence",{event:"sync"},()=>updateRoomPresence(rid))
-      .on("presence",{event:"join"},payload=>{(payload.newPresences||[]).forEach(x=>{if(x.user_id&&x.user_id!==me.id)roomEvent(x.user_id,"دخل الروم")});updateRoomPresence(rid)})
-      .on("presence",{event:"leave"},payload=>{(payload.leftPresences||[]).forEach(x=>{if(x.user_id&&x.user_id!==me.id)roomEvent(x.user_id,"غادر الروم")});updateRoomPresence(rid)})
+      .on("presence",{event:"join"},()=>updateRoomPresence(rid))
+      .on("presence",{event:"leave"},()=>updateRoomPresence(rid))
       .on("postgres_changes",{event:"*",schema:"public",table:"room_messages",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid))
       .on("postgres_changes",{event:"*",schema:"public",table:"voice_notes",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid))
+      .on("postgres_changes",{event:"*",schema:"public",table:"room_events",filter:`room_id=eq.${rid}`},()=>{loadRoomMsgs(rid);loadRoomEvents(rid)})
       .on("postgres_changes",{event:"*",schema:"public",table:"room_visual_settings",filter:`room_id=eq.${rid}`},()=>enterRoom(rid))
       .on("postgres_changes",{event:"*",schema:"public",table:"room_member_roles",filter:`room_id=eq.${rid}`},()=>{loadRoomSide(rid);loadRoomMsgs(rid)})
       .on("postgres_changes",{event:"*",schema:"public",table:"room_staff_assignments",filter:`room_id=eq.${rid}`},()=>loadRoomSide(rid))
-      .on("postgres_changes",{event:"*",schema:"public",table:"room_bans",filter:`room_id=eq.${rid}`},payload=>{if(payload.new?.user_id===me.id&&payload.new?.banned_by!==me.id){toast("تم إخراجك من الروم بواسطة الإدارة");if(roomSub)db.removeChannel(roomSub);roomSub=null;roomPresenceIds=[];curRoom=null;try{history.replaceState(null,"","#/rooms")}catch(e){}nav("rooms",null,false)}})
-      .subscribe(async status=>{if(status==="SUBSCRIBED"&&curRoom===rid){const tracked=await roomSub.track({user_id:me.id,display_name:prof?.display_name||"عضو",avatar_url:prof?.avatar_url||null,joined_at:new Date().toISOString()});if(tracked!=="ok")console.warn("Room presence track failed:",tracked);updateRoomPresence(rid)}else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){toast("تعذر الاتصال بتواجد الروم المباشر؛ حاول تحديث الصفحة")}});
+      .on("postgres_changes",{event:"*",schema:"public",table:"room_bans",filter:`room_id=eq.${rid}`},payload=>{if(payload.new?.user_id===me.id&&payload.new?.banned_by!==me.id){toast("تم إخراجك من الروم بواسطة الإدارة");if(roomSub)db.removeChannel(roomSub);roomSub=null;roomPresenceIds=[];curRoom=null;if(roomSyncTimer){clearInterval(roomSyncTimer);roomSyncTimer=null}try{history.replaceState(null,"","#/rooms")}catch(e){}nav("rooms",null,false)}})
+      .subscribe(async status=>{
+        if(status==="SUBSCRIBED"&&curRoom===rid){
+          const tracked=await roomSub.track({user_id:me.id,display_name:prof?.display_name||"عضو",avatar_url:prof?.avatar_url||null,joined_at:new Date().toISOString()});
+          if(tracked!=="ok")console.warn("Room presence track failed:",tracked);
+          else if(roomSessionKey&&!roomLeaveRecorded){try{await recordRoomEvent("join",rid,roomSessionKey+":join")}catch(e){console.warn("Persist room join event:",e);toast("سجل الدخول والخروج يحتاج تشغيل ملف SQL الخاص بالتحديث")}}
+          updateRoomPresence(rid);loadRoomMsgs(rid);loadRoomEvents(rid);
+        }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+          console.warn("Room realtime status:",status);
+        }
+      });
+    loadRoomEvents(rid);
+    if(roomSyncTimer)clearInterval(roomSyncTimer);
+    roomSyncTimer=setInterval(()=>{if(curRoom!==rid||document.visibilityState!=="visible")return;loadRoomMsgs(rid);loadRoomEvents(rid);if(roomSub?.state!=="joined"&&!roomResumeBusy){roomResumeBusy=true;enterRoom(rid).finally(()=>{roomResumeBusy=false})}},12000);
+
   }
 
   async function loadRoomStats(rid){
     const c=await db.from("room_bans").select("room_id",{count:"exact",head:true}).eq("room_id",rid);
-    const online=getRoomPresenceIds();const live=online.length|| (curRoom===rid?1:0);
+    const online=getRoomPresenceIds();const live=online.length;
     $("rMem").textContent=live;$("rBan").textContent=c.count||0;$("roomLiveCount").textContent=live;if($("roomOnlineBtn"))$("roomOnlineBtn").textContent=`👥 المتواجدون (${live})`;
   }
-  async function roomEvent(uid,label){
-    const feed=$("roomEventFeed");if(!feed)return;
-    const pr=await db.from("profiles").select("id,display_name").eq("id",uid).maybeSingle();
-    const item=document.createElement("button");item.type="button";item.className="room-event-v56";item.textContent=`${pr.data?.display_name||"عضو"} ${label} · ${new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}`;
-    item.onclick=()=>{pTarget=uid;nav("profile",uid)};feed.prepend(item);while(feed.children.length>12)feed.lastElementChild.remove();
+  async function recordRoomEvent(eventType,rid=curRoom,eventKey=null){
+    if(!rid||!me?.id||!['join','leave'].includes(eventType))return;
+    const key=eventKey||(`${me.id}:${rid}:${Date.now()}:${eventType}`);
+    const saved=await db.from("room_events").upsert({room_id:rid,user_id:me.id,event_type:eventType,event_key:key},{onConflict:"event_key",ignoreDuplicates:true});
+    if(saved.error)throw saved.error;
+    if(curRoom===rid){loadRoomEvents(rid);loadRoomMsgs(rid)}
   }
+  async function loadRoomEvents(rid){
+    if(!rid||curRoom!==rid)return;
+    const feed=$("roomEventFeed");if(!feed)return;
+    const r=await db.from("room_events").select("id,user_id,event_type,created_at").eq("room_id",rid).order("created_at",{ascending:false}).limit(30);
+    if(r.error){console.warn("Room events load:",r.error.message);return}
+    const rows=(r.data||[]).reverse();const ids=[...new Set(rows.map(x=>x.user_id))];
+    const p=ids.length?await db.from("profiles").select("id,display_name").in("id",ids):{data:[]};
+    if(p.error){console.warn("Room event profiles:",p.error.message);return}
+    const names=Object.fromEntries((p.data||[]).map(x=>[x.id,x.display_name||"عضو"]));
+    feed.innerHTML=rows.map(x=>`<div class="room-event-v56">${esc(names[x.user_id]||"عضو")} ${x.event_type==="join"?"دخل الروم":"غادر الروم"} · ${fmt(x.created_at)}</div>`).join("")||'<div class="tiny muted">لا توجد أحداث دخول أو مغادرة بعد.</div>';
+  }
+
   function roomStaffCircle(profile,kind,label){
     const name=profile.display_name||"عضو",avatar=profile.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="">`:`<span>${esc(name.slice(0,1))}</span>`;
     return `<div class="room-staff-person-v56 ${kind}" data-prof="${profile.id}" title="${esc(label)}"><div class="room-staff-avatar-v56">${avatar}</div><b>${esc(name)}</b></div>`;
@@ -3070,36 +3151,75 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
   async function loadRoomMsgs(rid){
     const requestSeq=++roomMessagesSeq;
-    const box=$("roomChat");
-    const r=await db.from("room_messages").select("id,user_id,content,created_at").eq("room_id",rid).eq("is_deleted",false).order("created_at").limit(200);
+    const box=$("roomChat");if(!box||!rid)return;
+    const [mr,vr,er]=await Promise.all([
+      db.from("room_messages").select("id,user_id,content,created_at").eq("room_id",rid).eq("is_deleted",false).order("created_at",{ascending:false}).limit(500),
+      db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("room_id",rid).order("created_at",{ascending:false}).limit(100),
+      db.from("room_events").select("id,user_id,event_type,created_at").eq("room_id",rid).order("created_at",{ascending:false}).limit(100)
+    ]);
     if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
-    const ids=[...new Set(r.data.map(x=>x.user_id))];
+    if(mr.error){console.error("Room messages load:",mr.error);return}
+    if(vr.error){console.warn("Room voice notes load:",vr.error.message)}
+    if(er.error){console.warn("Room event messages load:",er.error.message)}
+    const messages=(mr.data||[]).reverse(),voices=(vr.data||[]).reverse(),events=(er.data||[]).reverse();
+    const ids=[...new Set([...messages.map(x=>x.user_id),...voices.map(x=>x.sender_id),...events.map(x=>x.user_id)].filter(Boolean))];
     const p=ids.length?await db.from("profiles").select("id,display_name,level,avatar_url").in("id",ids):{data:[]};
     if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
-    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);
-    const rmods=await db.from("room_moderators").select("user_id").eq("room_id",rid);
+    if(p.error){console.error("Room message profiles:",p.error);return}
+    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
+    const vipMap=await readVipMap(ids);
+    const [rmods,distRes]=await Promise.all([
+      db.from("room_moderators").select("user_id").eq("room_id",rid),
+      db.from("room_member_roles").select("user_id").eq("room_id",rid).eq("role","distinguished")
+    ]);
     if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
-    const modSet=new Set((rmods.data||[]).map(x=>x.user_id));
-    const distRes=await db.from("room_member_roles").select("user_id").eq("room_id",rid).eq("role","distinguished");
+    if(rmods.error)console.warn("Room moderators load:",rmods.error.message);
+    if(distRes.error)console.warn("Room distinguished roles load:",distRes.error.message);
+    const modSet=new Set((rmods.data||[]).map(x=>x.user_id)),distSet=new Set((distRes.data||[]).map(x=>x.user_id));
+    const entries=[...messages.map(x=>({...x,_type:"message",_time:new Date(x.created_at).getTime()})),...voices.map(x=>({...x,_type:"voice",_time:new Date(x.created_at).getTime()})),...events.map(x=>({...x,_type:"event",_time:new Date(x.created_at).getTime()}))].sort((a,b)=>a._time-b._time);
+    const html=[];
+    for(const item of entries){
+      if(item._type==="event"){
+        const nm=pm[item.user_id]?.display_name||"عضو";
+        html.push(`<div class="room-system-event" role="status">${esc(nm)} ${item.event_type==="join"?"دخل الروم":"غادر الروم"} <small>· ${fmt(item.created_at)}</small></div>`);
+      }else if(item._type==="message"){
+        const my=item.user_id===me.id,pp=pm[item.user_id]||{display_name:"عضو",level:1};
+        const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id),vv=vipMap[item.user_id];
+        html.push(`<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable ${vipClass(vv)}" data-prof="${item.user_id}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc((pp.display_name||"ع")[0])}</div>`:""}<div><div class="meta"><span class="clickable ${vv?`vip-name ${vipClass(vv)}`:""}" data-prof="${item.user_id}" style="cursor:pointer">${vipName(pp.display_name,vv)}</span> ${lBadge(pp.level)} ${vipPill(vv)} ${modSet.has(item.user_id)?'<span class="tag mod">مشرف</span>':(distSet.has(item.user_id)?'<span class="room-role-badge">⭐ عضو مميز</span>':"")} · ${fmt(item.created_at)}</div><div class="bub">${renderText(item.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${item.id}">حذف</button></div>`:""}</div></div>`);
+      }else{
+        const signed=await db.storage.from("voice-notes").createSignedUrl(item.storage_path,3600);
+        if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
+        const nm=pm[item.sender_id]||{display_name:"عضو",level:1};
+        html.push(`<div class="msg ${item.sender_id===me.id?"me":""}"><div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(item.created_at)}</div><div class="bub">${signed.data?.signedUrl?voiceNoteMarkup(signed.data.signedUrl,item.duration_seconds):'<span class="muted tiny">تعذر تحميل التسجيل الصوتي.</span>'}</div></div></div>`);
+      }
+    }
     if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
-    const distSet=new Set((distRes.data||[]).map(x=>x.user_id));
-    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);const vv=vipMap[m.user_id];return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable ${vipClass(vv)}" data-prof="${m.user_id}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable ${vv?`vip-name ${vipClass(vv)}`:""}" data-prof="${m.user_id}" style="cursor:pointer">${vipName(pp.display_name,vv)}</span> ${lBadge(pp.level)} ${vipPill(vv)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':(distSet.has(m.user_id)?'<span class="room-role-badge">⭐ عضو مميز</span>':"")} · ${fmt(m.created_at)}</div><div class="bub">${renderText(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("");
-    const vn=await db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("room_id",rid).order("created_at").limit(100);
-    if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
-    const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];const vp=vids.length?await db.from("profiles").select("id,display_name,level").in("id",vids):{data:[]};if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x);
-    for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const nm=vnames[v.sender_id]||{display_name:"عضو",level:1};const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(v.created_at)}</div><div class="bub">${voiceNoteMarkup(signed.data.signedUrl,v.duration_seconds)}</div></div>`;box.appendChild(el)}else{console.warn("Room voice URL error",signed.error);const el=document.createElement("div");el.className="msg";el.innerHTML=`<div class="bub muted tiny">تعذر تحميل التسجيل الصوتي. راجع صلاحيات تخزين voice-notes.</div>`;box.appendChild(el)}}
-    if(!r.data.length&&!(vn.data||[]).length)box.innerHTML='<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
-    box.scrollTop=box.scrollHeight;
-    box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);loadRoomMsgs(rid)});
+    const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<100;
+    box.innerHTML=html.join("")||'<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
+    if(nearBottom||box.dataset.firstLoad!=="1")box.scrollTop=box.scrollHeight;
+    box.dataset.firstLoad="1";
+    box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{const d=await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);if(d.error)return toast("تعذر حذف الرسالة: "+d.error.message);loadRoomMsgs(rid)});
     box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
   }
+  let roomSending=false;
   $("roomSend").onclick=async()=>{
-    const c=$("roomInput").value.trim();if(!c||!curRoom)return;if($("roomInputRow")?.style.display==="none")return toast("الكتابة غير متاحة في هذا الروم حاليًا");
-    const r=await db.from("room_messages").insert({room_id:curRoom,user_id:me.id,content:c});
-    if(r.error)return toast("خطأ: "+r.error.message);
-    $("roomInput").value="";
-    await addXP(me.id,2);
+    const c=$("roomInput").value.trim(),rid=curRoom;if(!c||!rid||roomSending)return;if($("roomInputRow")?.style.display==="none")return toast("الكتابة غير متاحة في هذا الروم حاليًا");
+    roomSending=true;const btn=$("roomSend");btn.disabled=true;
+    try{
+      const r=await db.from("room_messages").insert({room_id:rid,user_id:me.id,content:c});
+      if(r.error)throw r.error;
+      $("roomInput").value="";
+      await loadRoomMsgs(rid);
+      await addXP(me.id,2);
+    }catch(err){console.error("Send room message:",err);toast("تعذر إرسال الرسالة: "+(err.message||"تحقق من الاتصال وحاول مرة أخرى"))}
+    finally{roomSending=false;btn.disabled=false}
   };
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState!=="visible"||!curRoom||currentRoute?.page!=="room")return;
+    const rid=curRoom;loadRoomMsgs(rid);loadRoomEvents(rid);
+    if(roomSub?.state!=="joined"&&!roomResumeBusy){roomResumeBusy=true;enterRoom(rid).finally(()=>{roomResumeBusy=false})}
+    else if(roomSub?.state==="joined")roomSub.track({user_id:me.id,display_name:prof?.display_name||"عضو",avatar_url:prof?.avatar_url||null,joined_at:new Date().toISOString()}).then(()=>updateRoomPresence(rid)).catch(e=>console.warn("Room resume track:",e));
+  });
   $("roomInput").onkeydown=e=>{if(e.key==="Enter")$("roomSend").click()};
   $("roomEmoji").onclick=e=>emojiPicker(e.target,em=>{$("roomInput").value+=em});
   $("roomClearChatBtn").onclick=async()=>{
@@ -3111,7 +3231,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     if(result.error){console.error("Clear room chat:",result.error);return toast("تعذر مسح الشات: "+result.error.message)}
     await loadRoomMsgs(curRoom);toast("تم مسح سجل محادثة الروم");
   };
-  $("roomBackBtn").onclick=()=>{if(roomSub){db.removeChannel(roomSub);roomSub=null}curRoom=null;history.pushState(null,"","#/rooms");nav("rooms")};
+  $("roomBackBtn").onclick=()=>{history.pushState(null,"","#/rooms");nav("rooms")};
 
   // ============ ROOM MANAGEMENT ============
   async function openRoomManage(){
