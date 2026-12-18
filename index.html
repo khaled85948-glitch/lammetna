@@ -270,6 +270,38 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 .permission-guide{border-color:#c8b5f2;background:linear-gradient(145deg,var(--card),var(--soft))}.permission-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.permission-grid>div{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:13px;background:var(--card);border:1px solid var(--line)}.permission-grid b{font-size:12px}.permission-grid span{font-size:11px;line-height:1.6;color:var(--muted)}
 @media(max-width:600px){.owner-console-head{padding:17px}.owner-console-head h2{font-size:19px}.owner-console-seal{width:52px;height:52px;font-size:30px}.permission-grid{grid-template-columns:1fr}}
 
+
+/* LAMMETNA V22 VIP animated identities */
+.vip-avatar{position:relative;isolation:isolate;overflow:visible!important;border:2px solid transparent;animation:vipPulse 2.8s ease-in-out infinite}
+.vip-avatar img{border-radius:50%}.vip-gold{border-color:#f5c542;box-shadow:0 0 0 3px #f5c54235,0 0 19px #f5c542aa}.vip-ice{border-color:#8cecff;box-shadow:0 0 0 3px #8cecff35,0 0 19px #8cecffaa}.vip-diamond{border-color:#b9a0ff;box-shadow:0 0 0 3px #b9a0ff45,0 0 22px #9c7bffaa}.vip-legendary{border-color:#ff77c8;box-shadow:0 0 0 3px #ff77c845,0 0 25px #ff77c8aa}
+.vip-name{font-weight:950;animation:vipText 2.4s ease-in-out infinite}.vip-name.gold{background:linear-gradient(90deg,#9b6500,#ffe58a,#b87900);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vipShine 3s linear infinite}.vip-name.ice{color:#65cde8;text-shadow:0 0 9px #8cecff}.vip-name.diamond{background:linear-gradient(90deg,#8c70d8,#fff,#9a7be8);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vipShine 2.5s linear infinite}.vip-name.legendary{background:linear-gradient(90deg,#e34d9f,#ffd66e,#9e75ff,#e34d9f);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vipShine 2s linear infinite}.vip-crown{display:inline-block;margin-inline-start:4px;filter:drop-shadow(0 0 5px currentColor);animation:vipFloat 1.8s ease-in-out infinite}.vip-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:900;border:1px solid currentColor;margin:4px}.vip-pill.gold{color:#b27a08;background:#ffd95a20}.vip-pill.ice{color:#1599b8;background:#8cecff20}.vip-pill.diamond{color:#9274e8;background:#b9a0ff20}.vip-pill.legendary{color:#d64c9c;background:#ff77c820}
+@keyframes vipPulse{50%{filter:brightness(1.18)}}@keyframes vipFloat{50%{transform:translateY(-3px) rotate(5deg)}}@keyframes vipShine{to{background-position:200% center}}@keyframes vipText{50%{text-shadow:0 0 10px currentColor}}
+
+
+/* ===== LAMMETNA V23: VIP presence, room entrances & gift theatre ===== */
+.gift-art-premium{background:radial-gradient(circle at 35% 25%,#fff,#ffe4a8 36%,#edc6ff 72%,#c5eaff)!important;box-shadow:inset 0 0 0 2px #ffffffaa,0 8px 22px #b887d455!important}.gift-art-premium span{font-size:34px!important;filter:drop-shadow(0 5px 7px #8e5caa55)}.gift-art-premium b{position:absolute;bottom:4px;left:7px;color:#fff;font-size:14px;text-shadow:0 1px 5px #b078d8;animation:giftTwinkle 1.3s infinite}
+
+.vip-avatar{position:relative;isolation:isolate;overflow:visible!important;border-radius:50%;}
+.vip-avatar img{border-radius:50%;}
+.vip-gold{box-shadow:0 0 0 2px #f6c64a,0 0 13px #f6c64ab8,0 0 25px #e8a72d66!important;animation:vipGoldPulse 2.8s ease-in-out infinite}
+.vip-ice{box-shadow:0 0 0 2px #aeeaff,0 0 13px #7cddffb8,0 0 25px #c8f4ff88!important;animation:vipIcePulse 2.6s ease-in-out infinite}
+.vip-diamond{box-shadow:0 0 0 2px #b7a8ff,0 0 14px #9a83ffb8,0 0 27px #74eaff77!important;animation:vipDiamondPulse 2.3s ease-in-out infinite}
+.vip-legendary{box-shadow:0 0 0 2px #ffb1e9,0 0 15px #ff65d5c2,0 0 30px #ffcf5c88!important;animation:vipLegendPulse 1.9s ease-in-out infinite}
+.vip-name.gold{background:linear-gradient(90deg,#9b6500,#ffd95a,#fff1b0,#b87900);background-size:220% auto;color:transparent!important;background-clip:text;-webkit-background-clip:text;animation:vipShine 3s linear infinite;font-weight:1000}
+.vip-name.ice{background:linear-gradient(90deg,#3995bd,#d9f8ff,#71d9f7,#fff);background-size:220% auto;color:transparent!important;background-clip:text;-webkit-background-clip:text;animation:vipShine 3s linear infinite;font-weight:1000}
+.vip-name.diamond{background:linear-gradient(90deg,#6955cb,#c4baff,#67e4ed,#fff);background-size:220% auto;color:transparent!important;background-clip:text;-webkit-background-clip:text;animation:vipShine 2.5s linear infinite;font-weight:1000}
+.vip-name.legendary{background:linear-gradient(90deg,#a53b93,#ffb1e9,#ffd66a,#fff);background-size:220% auto;color:transparent!important;background-clip:text;-webkit-background-clip:text;animation:vipShine 2s linear infinite;font-weight:1000}
+.vip-pill{display:inline-flex;align-items:center;gap:3px;border-radius:99px;padding:2px 7px;font-size:9px;font-weight:950;vertical-align:middle;border:1px solid currentColor}
+.vip-pill.gold{color:#946000;background:#fff0b8}.vip-pill.ice{color:#287c9f;background:#e4f9ff}.vip-pill.diamond{color:#6551bd;background:#eeeaff}.vip-pill.legendary{color:#a43c8c;background:#ffe6f7}
+@keyframes vipShine{to{background-position:220% center}}@keyframes vipGoldPulse{50%{box-shadow:0 0 0 3px #f6c64a,0 0 22px #f6c64a}}@keyframes vipIcePulse{50%{box-shadow:0 0 0 3px #aeeaff,0 0 22px #7cddff}}@keyframes vipDiamondPulse{50%{box-shadow:0 0 0 3px #b7a8ff,0 0 24px #9a83ff}}@keyframes vipLegendPulse{50%{box-shadow:0 0 0 3px #ffb1e9,0 0 27px #ff65d5}}
+.lam-entry{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#090818eF;backdrop-filter:blur(9px);opacity:0;pointer-events:none;transition:opacity .35s ease;overflow:hidden}.lam-entry.show{opacity:1}.lam-entry-rays{position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:conic-gradient(from 0deg,transparent,#ffffff18,transparent,#ffffff28,transparent);animation:entrySpin 9s linear infinite}.lam-entry-card{position:relative;width:min(88vw,370px);padding:30px 22px 25px;text-align:center;border-radius:30px;border:1px solid #ffffff55;background:linear-gradient(145deg,#25213a,#111020);box-shadow:0 25px 90px #0009;color:#fff;transform:translateY(35px) scale(.82);transition:transform .55s cubic-bezier(.16,1,.3,1)}.lam-entry.show .lam-entry-card{transform:translateY(0) scale(1)}.lam-entry-kicker{font-size:9px;letter-spacing:3px;opacity:.7;font-weight:900}.lam-entry-avatar{width:112px;height:112px;margin:19px auto 10px;border-radius:50%;display:grid;place-items:center;border:3px solid #e9c65e;box-shadow:0 0 0 8px #ffffff12,0 0 35px #e9c65e99;overflow:hidden;background:#ffffff18;font-size:44px}.lam-entry-avatar img{width:100%;height:100%;object-fit:cover}.lam-entry-icon{font-size:35px;filter:drop-shadow(0 5px 12px #fff6);animation:entryFloat 1.7s ease-in-out infinite}.lam-entry-name{font-size:25px;font-weight:1000;margin-top:5px}.lam-entry-tier{font-size:12px;color:#f4d77d;font-weight:900;margin-top:5px}.lam-entry-room{font-size:12px;opacity:.75;margin-top:8px}.lam-entry-line{height:2px;width:80px;margin:17px auto 0;background:linear-gradient(90deg,transparent,#f7d879,transparent)}
+.lam-entry-ice .lam-entry-card{border-color:#9feaff;box-shadow:0 25px 90px #0009,0 0 45px #71ddff55}.lam-entry-ice .lam-entry-avatar{border-color:#aeeaff;box-shadow:0 0 0 8px #ffffff12,0 0 35px #7cddff99}.lam-entry-ice .lam-entry-tier{color:#aeeaff}.lam-entry-diamond_gate .lam-entry-card{border-color:#b7a8ff;box-shadow:0 25px 90px #0009,0 0 50px #9a83ff77}.lam-entry-diamond_gate .lam-entry-tier{color:#c9bdff}.lam-entry-legendary_portal .lam-entry-card{border-color:#ff9be2;box-shadow:0 25px 90px #0009,0 0 60px #ff65d577}.lam-entry-legendary_portal .lam-entry-tier{color:#ffb8eb}.lam-entry-royal_curtain .lam-entry-card{border-color:#e5c0ff;box-shadow:0 25px 90px #0009,0 0 50px #b98bff66}
+@keyframes entrySpin{to{transform:rotate(360deg)}}@keyframes entryFloat{50%{transform:translateY(-8px) scale(1.08)}}
+.gift-modal-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.gift-modal-head h3{margin:0}.gift-modal-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#fff0c2,#ffd4ef);font-size:29px;box-shadow:0 7px 20px #b78ac044}.gift-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.gift-picker-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--card),var(--soft));color:var(--text);cursor:pointer;transition:transform .2s,box-shadow .2s}.gift-picker-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px #8f65c52b}.gift-picker-art{width:58px;height:58px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(145deg,#fff0c2,#f6d8ff);font-size:33px;animation:giftFloat 2s ease-in-out infinite;box-shadow:inset 0 0 0 1px #ffffffaa,0 7px 17px #8c5da533}.gift-picker-card b{font-size:12px}.gift-picker-card small{font-size:10px;color:var(--brand);font-weight:900}
+.lam-gift-celebrate{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#090818c9;backdrop-filter:blur(7px);opacity:0;transition:opacity .25s}.lam-gift-celebrate.show{opacity:1}.lam-gift-celebrate-card{position:relative;min-width:220px;padding:27px 35px;border-radius:27px;text-align:center;color:#fff;background:linear-gradient(145deg,#34234d,#151126);border:1px solid #ffffff55;box-shadow:0 20px 70px #0009;transform:scale(.65);transition:transform .45s cubic-bezier(.16,1,.3,1)}.lam-gift-celebrate.show .lam-gift-celebrate-card{transform:scale(1)}.lam-gift-big{font-size:76px;filter:drop-shadow(0 8px 16px #ffca6c88);animation:giftFloat 1.2s ease-in-out infinite}.lam-gift-celebrate-card b,.lam-gift-celebrate-card small{display:block;margin-top:8px}.lam-gift-celebrate-card small{opacity:.7}.lam-gift-sparkles{color:#ffe28a;letter-spacing:15px;font-size:20px;animation:giftTwinkle 1s infinite}
+@media(max-width:420px){.gift-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lam-entry-card{padding:24px 16px}.lam-entry-name{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.vip-avatar,.vip-name,.lam-entry-rays,.lam-entry-icon,.gift-picker-art,.lam-gift-big{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -690,7 +722,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="21.0.0";
+  const APP_BUILD_VERSION="22.0.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let pTarget=null,pTab="posts";
@@ -711,6 +743,42 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
   const setAv=(el,name,url=null)=>{if(!el)return;if(url){el.innerHTML=`<img src="${esc(url)}" alt="" loading="lazy">`;el.classList.add("has-image")}else{el.textContent=(name||"ل").trim().slice(0,1);el.classList.remove("has-image")}};
   const rBadge=r=>r==="owner"?'<span class="badge owner">مالك</span>':r==="admin"?'<span class="badge admin">مشرف</span>':r==="moderator"?'<span class="badge mod">مشرف روم</span>':"";
   const lBadge=l=>`<span class="badge level">Lv.${l||1}</span>`;
+  const VIP_INFO={gold:{label:"ذهبي",icon:"👑",cls:"gold"},ice:{label:"ثلجي",icon:"❄️",cls:"ice"},diamond:{label:"ماسي",icon:"💎",cls:"diamond"},legendary:{label:"أسطوري",icon:"🌟",cls:"legendary"}};
+  function vipPill(v){const x=VIP_INFO[v?.tier];return x?`<span class="vip-pill ${x.cls}">${x.icon} VIP ${x.label}</span>`:""}
+  function vipName(name,v){const x=VIP_INFO[v?.tier];return x?`<span class="vip-name ${x.cls}">${esc(name)}</span><span class="vip-crown">${x.icon}</span>`:esc(name)}
+  function applyVipAvatar(el,v){if(!el)return;el.classList.remove("vip-avatar","vip-gold","vip-ice","vip-diamond","vip-legendary");const x=VIP_INFO[v?.tier];if(x&&(!v.expires_at||new Date(v.expires_at)>new Date()))el.classList.add("vip-avatar","vip-"+x.cls)}
+  async function readVip(uid){const r=await db.rpc("lammetna_get_member_vip",{p_user_id:uid});if(r.error){console.warn("VIP read:",r.error.message);return null}return r.data||null}
+  async function openVipManager(uid,name,current){if(role!=="owner")return toast("إدارة VIP للمالك الأعلى فقط");const tier=current?.tier||"";openModal(`<h3>✨ إدارة عضوية VIP</h3><p class="tiny muted">العضو: ${esc(name)}</p><label class="tiny muted">نوع العضوية</label><select id="vipTierModal" style="width:100%;padding:11px;border-radius:10px"><option value="">بدون عضوية / سحب</option><option value="gold">👑 ذهبي GOLD</option><option value="ice">❄️ ثلجي ICE</option><option value="diamond">💎 ماسي DIAMOND</option><option value="legendary">🌟 أسطوري LEGENDARY</option></select><label class="tiny muted">المدة بالأيام (اتركها 0 للدائمة)</label><input id="vipDaysModal" type="number" min="0" max="36500" value="30" placeholder="30"><div class="row" style="margin-top:12px"><button id="vipSaveModal">حفظ العضوية</button><button class="outline" id="vipCancelModal">إلغاء</button></div>`);$("vipTierModal").value=tier;$("vipCancelModal").onclick=closeModal;$("vipSaveModal").onclick=async()=>{const t=$("vipTierModal").value,d=Number($("vipDaysModal").value);if(!Number.isInteger(d)||d<0||d>36500)return toast("المدة لازم تكون رقم من 0 إلى 36500");const b=$("vipSaveModal");b.disabled=true;b.textContent="جارٍ الحفظ…";const r=await db.rpc("lammetna_set_member_vip",{p_user_id:uid,p_tier:t||null,p_days:d});if(r.error){b.disabled=false;b.textContent="حفظ العضوية";return toast("تعذر الحفظ: "+r.error.message)}closeModal();toast(t?"تم تحديث عضوية VIP ✨":"تم سحب عضوية VIP");await renderProfile()}}
+
+  // V23: account-wide VIP rendering + personalized room entrance effects
+  const ENTRANCE_INFO={none:{label:"بدون دخولية",icon:""},gold_burst:{label:"انفجار ذهبي",icon:"👑"},ice_frost:{label:"بوابة ثلجية",icon:"❄️"},diamond_gate:{label:"بوابة الماس",icon:"💎"},legendary_portal:{label:"بوابة أسطورية",icon:"🌟"},royal_curtain:{label:"ستارة ملكية",icon:"♛"}};
+  const vipCache=new Map();
+  async function readVipMap(ids){const out={};await Promise.all([...new Set(ids||[])].map(async id=>{if(!id)return; if(vipCache.has(id)){out[id]=vipCache.get(id);return}const v=await readVip(id);vipCache.set(id,v);out[id]=v}));return out}
+  function vipClass(v){const x=VIP_INFO[v?.tier];return x&&(!v.expires_at||new Date(v.expires_at)>new Date())?`vip-${x.cls}`:""}
+  function entranceForVip(v){return ({gold:"gold_burst",ice:"ice_frost",diamond:"diamond_gate",legendary:"legendary_portal"})[v?.tier]||"none"}
+  async function readMemberEntrance(uid){try{const r=await db.rpc("lammetna_get_member_entrance",{p_user_id:uid});if(r.error)throw r.error;return r.data||"none"}catch(e){console.warn("Entrance effect unavailable",e.message);return "none"}}
+  function showEntranceOverlay(name,avatar,tier,effect,roomName){
+    const vip=VIP_INFO[tier];const chosen=effect&&effect!=="none"?effect:entranceForVip({tier});
+    if(!vip&&chosen==="none")return;
+    const labels={gold_burst:"دخول ذهبي",ice_frost:"دخول ثلجي",diamond_gate:"دخول ماسي",legendary_portal:"دخول أسطوري",royal_curtain:"دخول ملكي"};
+    const icons={gold_burst:"👑",ice_frost:"❄️",diamond_gate:"💎",legendary_portal:"🌟",royal_curtain:"♛"};
+    const layer=document.createElement("div");layer.className=`lam-entry lam-entry-${chosen}`;
+    layer.innerHTML=`<div class="lam-entry-rays"></div><div class="lam-entry-card"><div class="lam-entry-kicker">LAMMETNA • ROOM ENTRY</div><div class="lam-entry-avatar">${avatar?`<img src="${esc(avatar)}" alt="">`:`<span>${esc((name||"ل").slice(0,1))}</span>`}</div><div class="lam-entry-icon">${icons[chosen]||vip?.icon||"✨"}</div><div class="lam-entry-name">${esc(name||"عضو لمتنا")}</div><div class="lam-entry-tier">${labels[chosen]||"عضو مميز"}${vip?` · VIP ${vip.label}`:""}</div><div class="lam-entry-room">انضم إلى ${esc(roomName||"الروم")}</div><div class="lam-entry-line"></div></div>`;
+    document.body.appendChild(layer);requestAnimationFrame(()=>layer.classList.add("show"));setTimeout(()=>{layer.classList.remove("show");setTimeout(()=>layer.remove(),500)},2600);
+  }
+  async function playRoomEntrance(roomName){
+    const v=await readVip(me.id);const effect=await readMemberEntrance(me.id);
+    if(v||effect&&effect!=="none")showEntranceOverlay(prof?.display_name||"عضو",prof?.avatar_url||"",v?.tier,effect,roomName);
+  }
+  async function openEntranceManager(uid,name,current){
+    if(role!=="owner")return toast("تخصيص الدخوليات للمالك الأعلى فقط");
+    const now=await readMemberEntrance(uid);
+    openModal(`<h3>🎬 تخصيص دخولية العضو</h3><p class="tiny muted">${esc(name)} — تظهر عند دخوله أي روم</p><label class="tiny muted">اختار مؤثر الدخول</label><select id="entryEffectChoice" style="width:100%;padding:12px;border-radius:12px">${Object.entries(ENTRANCE_INFO).map(([k,v])=>`<option value="${k}">${v.icon} ${v.label}</option>`).join("")}</select><div class="tiny muted" style="margin-top:8px">لو اخترت بدون دخولية، هيتطبق تأثير فئة VIP تلقائيًا إن وجدت.</div><div class="row" style="margin-top:14px"><button id="entryEffectSave">حفظ الدخولية</button><button class="outline" id="entryEffectCancel">إلغاء</button></div>`);
+    $("entryEffectChoice").value=now;$("entryEffectCancel").onclick=closeModal;
+    $("entryEffectSave").onclick=async()=>{const effect=$("entryEffectChoice").value;const b=$("entryEffectSave");b.disabled=true;b.textContent="جارٍ الحفظ…";const r=await db.rpc("lammetna_set_member_entrance",{p_user_id:uid,p_effect:effect});if(r.error){b.disabled=false;b.textContent="حفظ الدخولية";return toast("تعذر الحفظ: "+r.error.message)}closeModal();toast("تم حفظ دخولية العضو 🎬");};
+  }
+  function showGiftCelebration(emoji,name){const layer=document.createElement("div");layer.className="lam-gift-celebrate";layer.innerHTML=`<div class="lam-gift-celebrate-card"><div class="lam-gift-sparkles">✦ ✧ ✦</div><div class="lam-gift-big">${esc(emoji||"🎁")}</div><b>${esc(name||"هدية جميلة")}</b><small>هدية من لمتنا بمحبة 💜</small></div>`;document.body.appendChild(layer);requestAnimationFrame(()=>layer.classList.add("show"));setTimeout(()=>{layer.classList.remove("show");setTimeout(()=>layer.remove(),400)},2100)}
+
   const xpReq=l=>Math.ceil(Math.pow(l-1,2)*50);
 
   // هوية مركزية وإصدارات: إعداد واحد يظهر لجميع الأعضاء.
@@ -1236,10 +1304,11 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     if(!p){$("profileContent").innerHTML='<div class="empty"><h3>لا يوجد مستخدم</h3></div>';return}
     const name=p.display_name||"عضو";
     const rl=uid===me.id?role:((await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member");
-    setAv($("profileAv"),name,p.avatar_url||null);
+    const vip=await readVip(uid);
+    setAv($("profileAv"),name,p.avatar_url||null);applyVipAvatar($("profileAv"),vip);
     const cover=$("p-profile")?.querySelector(".pcover");if(cover){cover.style.backgroundImage=p.cover_url?`url(${JSON.stringify(p.cover_url)})`:"";cover.style.backgroundSize="cover";cover.style.backgroundPosition="center";}
     const ownerMarks=rl==="owner"?'<span class="lam-owner-mark founder-mark">✦ مؤسس لمتنا</span><span class="lam-owner-mark crown-mark">♛ المالك الأعلى</span>':(rl==="admin"?'<span class="lam-owner-mark admin-mark">🛡️ إدارة</span>':'');
-    $("profileTitle").innerHTML=esc(name)+" "+rBadge(rl)+" "+lBadge(p.level)+ownerMarks+' <span class="muted tiny">#'+p.serial+'</span>';
+    $("profileTitle").innerHTML=vipName(name,vip)+" "+rBadge(rl)+" "+lBadge(p.level)+ownerMarks+vipPill(vip)+' <span class="muted tiny">#'+p.serial+'</span>';
     $("profileMeta").textContent=uid===me.id?"ملفك الشخصي":"عضو في لمتنا";
     $("profileBio").textContent=p.bio||"لسه مفيش نبذة.";
     let det="";
@@ -1247,7 +1316,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     if(p.birth_date){const age=Math.floor((Date.now()-new Date(p.birth_date).getTime())/(365.25*24*3600*1000));det+=`<span>🎂 ${age} سنة</span>`}
     const mL={single:"أعزب",married:"متزوج",engaged:"مخطوب",divorced:"مطلق",widowed:"أرمل"};
     if(p.marital_status)det+=`<span>💍 ${mL[p.marital_status]||""}</span>`;
-    $("profileDetails").innerHTML=det;
+    $("profileDetails").innerHTML=det+vipPill(vip);
     const act=$("profileActions");
     if(uid!==me.id){
       const fr=await db.from("friendships").select("*").or(`and(requester.eq.${me.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${me.id})`).maybeSingle();
@@ -1273,11 +1342,13 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
         html += ` <button class="outline" id="blockBtn">🚫 حظر</button>`;
       }
       html += ` <button class="soft" id="sendGiftProfileBtn">🎁 هدية</button> <button class="outline" id="sendCoinsProfileBtn">🪙 تحويل عملات</button>`;
-      if(role==="owner") html += ` <button class="outline" id="ownerGrantProfileBtn">👑 توزيع عملات</button>`;
+      if(role==="owner") html += ` <button class="outline" id="ownerGrantProfileBtn">👑 توزيع عملات</button> <button class="outline" id="ownerVipProfileBtn">✨ إدارة VIP</button> <button class="outline" id="ownerEntranceProfileBtn">🎬 دخولية خاصة</button>`;
       act.innerHTML = html;
       if($("sendGiftProfileBtn"))$("sendGiftProfileBtn").onclick=()=>openGiftDialog(uid);
       if($("sendCoinsProfileBtn"))$("sendCoinsProfileBtn").onclick=()=>openTransferDialog(uid);
       if($("ownerGrantProfileBtn"))$("ownerGrantProfileBtn").onclick=()=>openOwnerGrantDialog(uid);
+      if($("ownerVipProfileBtn"))$("ownerVipProfileBtn").onclick=()=>openVipManager(uid,name,vip);
+      if($("ownerEntranceProfileBtn"))$("ownerEntranceProfileBtn").onclick=()=>openEntranceManager(uid,name,vip);
       if($("addFrBtn"))$("addFrBtn").onclick=()=>sendFriendReq(uid);
       if($("accFrBtn"))$("accFrBtn").onclick=async()=>{await db.from("friendships").update({status:"accepted"}).eq("id",f.id);notify(uid,"friend_accept",{});renderProfile()};
       if($("msgFrBtn"))$("msgFrBtn").onclick=()=>openConvWith(uid);
@@ -1285,7 +1356,9 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       if($("blockBtn"))$("blockBtn").onclick=async()=>{const targetRole=(await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member";if(targetRole==="owner"||targetRole==="admin")return toast("هذا الحساب الإداري محمي من الحظر الشخصي 🛡️");if(!confirm("حظر هذا المستخدم؟")) return;const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});if(r.error) return toast("خطأ: "+r.error.message);toast("تم الحظر 🚫"); renderProfile()};
       if($("unblockBtn"))$("unblockBtn").onclick=async()=>{await db.from("user_blocks").delete().eq("blocker",me.id).eq("blocked",uid);toast("تم فك الحظر"); renderProfile()};
     }else{
-      act.innerHTML='<button class="soft" onclick="document.querySelector(\'[data-nav=settings]\').click()">✏️ تعديل</button>';
+      act.innerHTML='<button class="soft" onclick="document.querySelector(\'[data-nav=settings]\').click()">✏️ تعديل</button>'+(role==="owner"?' <button class="outline" id="ownerVipProfileBtn">✨ إدارة VIP</button> <button class="outline" id="ownerEntranceProfileBtn">🎬 دخولية خاصة</button>':'');
+      if($("ownerVipProfileBtn"))$("ownerVipProfileBtn").onclick=()=>openVipManager(uid,name,vip);
+      if($("ownerEntranceProfileBtn"))$("ownerEntranceProfileBtn").onclick=()=>openEntranceManager(uid,name,vip);
     }
     document.querySelectorAll("[data-pt]").forEach(b=>{b.classList.toggle("active",b.dataset.pt===pTab);b.onclick=()=>{pTab=b.dataset.pt;renderProfile()}});
     const cc=$("profileContent");
@@ -1302,7 +1375,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       const senders=[...new Set(rows.map(x=>x.from_user_id).filter(Boolean))];
       let senderMap={};
       if(senders.length){const sr=await db.from("profiles").select("id,display_name,avatar_url").in("id",senders);(sr.data||[]).forEach(x=>senderMap[x.id]=x)}
-      cc.innerHTML=`<div class="panel gift-wall-head"><div class="gift-wall-icon">🎁</div><div><h3>جدار الهدايا</h3><p class="tiny muted">الهدايا اللي وصلت ${uid===me.id?"لك":"لـ "+esc(name)} في لمتنا</p></div><span class="gift-count">${rows.length} هدية</span></div>${rows.length?`<div class="gift-wall">${rows.map((g,i)=>{const sender=senderMap[g.from_user_id]||{display_name:"عضو من لمتنا"};const detail=String(g.note||"");const emoji=(detail.match(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/u)||["🎁"])[0];return `<article class="received-gift" style="--gift-delay:${Math.min(i,12)*45}ms"><div class="received-gift-art"><span>${esc(emoji)}</span><i>✦</i></div><div class="received-gift-info"><b>${esc(detail.replace(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/gu,"").trim()||"هدية جميلة")}</b><span>من ${esc(sender.display_name||"عضو")}</span><small>${fmt(g.created_at)}</small></div><strong>+${Number(g.amount||0)} 🪙</strong></article>`}).join("")}</div>`:'<div class="panel empty"><div class="ic">🎁</div><h3>لسه مفيش هدايا</h3><p>الهدايا اللي توصلك هتظهر هنا بشكل مرتب ومتحرك.</p></div>'}`;
+      cc.innerHTML=`<div class="panel gift-wall-head"><div class="gift-wall-icon">🎁</div><div><h3>جدار الهدايا</h3><p class="tiny muted">الهدايا اللي وصلت ${uid===me.id?"لك":"لـ "+esc(name)} في لمتنا</p></div><span class="gift-count">${rows.length} هدية</span></div>${rows.length?`<div class="gift-wall">${rows.map((g,i)=>{const sender=senderMap[g.from_user_id]||{display_name:"عضو من لمتنا"};const detail=String(g.note||"");const emoji=(detail.match(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/u)||["🎁"])[0];return `<article class="received-gift" style="--gift-delay:${Math.min(i,12)*45}ms"><div class="received-gift-art gift-art-premium"><span>${esc(emoji)}</span><i>✦</i><b>✧</b></div><div class="received-gift-info"><b>${esc(detail.replace(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/gu,"").trim()||"هدية جميلة")}</b><span>من ${esc(sender.display_name||"عضو")}</span><small>${fmt(g.created_at)}</small></div><strong>+${Number(g.amount||0)} 🪙</strong></article>`}).join("")}</div>`:'<div class="panel empty"><div class="ic">🎁</div><h3>لسه مفيش هدايا</h3><p>الهدايا اللي توصلك هتظهر هنا بشكل مرتب ومتحرك.</p></div>'}`;
     }else if(pTab==="stats"){
       const pc=await db.from("posts").select("id",{count:"exact",head:true}).eq("user_id",uid).eq("is_deleted",false);
       const fc=await db.from("friendships").select("id",{count:"exact",head:true}).eq("status","accepted").or(`requester.eq.${uid},addressee.eq.${uid}`);
@@ -1359,14 +1432,14 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     if(uid===me.id)return toast("مينفعش تبعت هدية لنفسك");
     const g=await db.from("coin_gifts").select("id,name,emoji,cost").eq("is_active",true).order("cost");
     if(g.error||!g.data?.length)return toast("الهدايا غير متاحة حاليًا");
-    openModal(`<h3>🎁 إرسال هدية</h3><p class="tiny muted">اختار الهدية لإرسالها إلى العضو من داخل لمتنا.</p><div class="row wrap">${g.data.map(x=>`<button class="soft" data-send-gift="${x.id}" data-gift-name="${esc(x.name)}" data-gift-cost="${x.cost}" style="min-width:112px;min-height:76px"> <span style="font-size:23px">${esc(x.emoji)}</span><br>${esc(x.name)}<br><small>${x.cost} 🪙</small></button>`).join("")}</div><button class="outline" id="cancelGiftModal" style="margin-top:12px">إلغاء</button>`);
+    openModal(`<div class="gift-modal-head"><div class="gift-modal-icon">🎁</div><div><h3>إرسال هدية مميزة</h3><p class="tiny muted">اختار هدية تظهر بتأثير متحرك في جدار العضو.</p></div></div><div class="gift-picker-grid">${g.data.map(x=>`<button class="gift-picker-card" data-send-gift="${x.id}" data-gift-name="${esc(x.name)}" data-gift-emoji="${esc(x.emoji)}" data-gift-cost="${x.cost}"><span class="gift-picker-art">${esc(x.emoji)}</span><b>${esc(x.name)}</b><small>${x.cost} 🪙</small></button>`).join("")}</div><button class="outline" id="cancelGiftModal" style="margin-top:12px">إلغاء</button>`);
     $("cancelGiftModal").onclick=closeModal;
     document.querySelectorAll("[data-send-gift]").forEach(b=>b.onclick=async()=>{
       if(b.disabled)return;b.disabled=true;b.textContent="جارٍ الإرسال…";
       const r=await db.rpc("lammetna_send_gift",{p_to_user:uid,p_gift_id:b.dataset.sendGift});
       if(r.error){b.disabled=false;b.innerHTML=`${esc(b.dataset.giftName||"🎁")}<br><small>${b.dataset.giftCost} 🪙</small>`;return toast("تعذر إرسال الهدية: "+r.error.message)}
       await notify(uid,"gift_received",{text:`وصلتك هدية ${b.dataset.giftName||"🎁"} بقيمة ${b.dataset.giftCost||0} عملة`});
-      closeModal();toast("تم إرسال الهدية بنجاح 🎁");
+      const giftName=b.dataset.giftName||"هدية جميلة",giftEmoji=b.dataset.giftEmoji||"🎁";closeModal();showGiftCelebration(giftEmoji,giftName);toast("تم إرسال الهدية بنجاح 🎁");
     });
   }
 
@@ -1537,9 +1610,9 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const r=await db.from("private_conversations").select("*").or(`user1.eq.${me.id},user2.eq.${me.id}`).order("created_at",{ascending:false});
     if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">✉️</div><h3>لا توجد محادثات</h3></div>';return}
     const ids=r.data.map(c=>c.user1===me.id?c.user2:c.user1);
-    const p=await db.from("profiles").select("id,display_name,serial,level,last_seen").in("id",ids);
-    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
-    box.innerHTML=r.data.map(c=>{const o=c.user1===me.id?c.user2:c.user1;const pp=pm[o]||{display_name:"عضو",level:1};return `<div class="convitem" data-cv="${c.id}" data-oth="${o}"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><b>${esc(pp.display_name)}</b> <span class="muted tiny">${lBadge(pp.level)}</span></div></div>`}).join("");
+    const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);
+    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);
+    box.innerHTML=r.data.map(c=>{const o=c.user1===me.id?c.user2:c.user1;const pp=pm[o]||{display_name:"عضو",level:1},vv=vipMap[o];return `<div class="convitem" data-cv="${c.id}" data-oth="${o}"><div class="avatar sm ${vipClass(vv)}">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div><div class="grow"><b>${vipName(pp.display_name,vv)} ${vipPill(vv)}</b> <span class="muted tiny">${lBadge(pp.level)}</span></div></div>`}).join("");
     box.querySelectorAll("[data-cv]").forEach(el=>el.onclick=()=>openConv(el.dataset.cv,el.dataset.oth));
   }
   async function openConvWith(oth){
@@ -1555,12 +1628,12 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     curConv=cid;
     history.pushState(null,"","#/chat/"+cid);
     if(!oth){const c=await db.from("private_conversations").select("*").eq("id",cid).maybeSingle();oth=c.data.user1===me.id?c.data.user2:c.data.user1}
-    const p=await db.from("profiles").select("display_name,serial,level").eq("id",oth).maybeSingle();
-    const pp=p.data||{display_name:"عضو"};
-    $("pHeadName").innerHTML=`<span class="clickable" data-prof="${oth}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)}`;
+    const p=await db.from("profiles").select("display_name,serial,level,avatar_url").eq("id",oth).maybeSingle();
+    const pp=p.data||{display_name:"عضو"};const headerVip=await readVip(oth);
+    $("pHeadName").innerHTML=`<span class="clickable" data-prof="${oth}" style="cursor:pointer">${vipName(pp.display_name,headerVip)}</span> ${lBadge(pp.level)} ${vipPill(headerVip)}`;
     $("pHeadName").querySelector("[data-prof]").onclick=()=>{pTarget=oth;nav("profile",oth)};
     $("pHeadStatus").textContent="محادثة خاصة";
-    setAv($("pHeadAv"),pp.display_name);
+    setAv($("pHeadAv"),pp.display_name,pp.avatar_url||null);applyVipAvatar($("pHeadAv"),headerVip);
     show("pEmpty",false);show("pchatWrap",true);
     await db.from("private_messages").update({read_at:new Date().toISOString()}).eq("conversation_id",cid).neq("sender_id",me.id).is("read_at",null);
     loadPM(cid);
@@ -1570,9 +1643,9 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const box=$("pChat");
     const r=await db.from("private_messages").select("*").eq("conversation_id",cid).eq("is_deleted",false).order("created_at").limit(200);
     const ids=[...new Set(r.data.map(x=>x.sender_id))];
-    const p=ids.length?await db.from("profiles").select("id,display_name").in("id",ids):{data:[]};
-    const names={};(p.data||[]).forEach(x=>names[x.id]=x.display_name);
-    box.innerHTML=r.data.map(m=>{const my=m.sender_id===me.id;return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.sender_id}" style="cursor:pointer">${esc((names[m.sender_id]||"ع")[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.sender_id}" style="cursor:pointer">${esc(names[m.sender_id]||"عضو")}</span> · ${fmt(m.created_at)} ${my?(m.read_at?"✓✓":"✓"):""}</div><div class="bub">${esc(m.content)}</div></div></div>`}).join("");
+    const p=ids.length?await db.from("profiles").select("id,display_name,avatar_url").in("id",ids):{data:[]};
+    const names={};(p.data||[]).forEach(x=>names[x.id]=x);const vipMap=await readVipMap(ids);
+    box.innerHTML=r.data.map(m=>{const my=m.sender_id===me.id,pp=names[m.sender_id]||{display_name:"عضو"},vv=vipMap[m.sender_id];return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable ${vipClass(vv)}" data-prof="${m.sender_id}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc((pp.display_name||"ع")[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.sender_id}" style="cursor:pointer">${vipName(pp.display_name,vv)}</span> ${vipPill(vv)} · ${fmt(m.created_at)} ${my?(m.read_at?"✓✓":"✓"):""}</div><div class="bub">${esc(m.content)}</div></div></div>`}).join("");
     const vn=await db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("conversation_id",cid).order("created_at").limit(100);
     const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];
     const vp=vids.length?await db.from("profiles").select("id,display_name").in("id",vids):{data:[]};const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x.display_name);
@@ -1690,6 +1763,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const muted=mute.data&&(!mute.data.until||new Date(mute.data.until)>new Date());
     show("roomMuteNotice",muted&&!banned);
     $("roomInputRow").style.display=banned?"none":"flex";
+    if(!banned)playRoomEntrance(room.name);
     loadRoomStats(rid);
     loadRoomMsgs(rid);
     loadRoomSide(rid);
@@ -1709,15 +1783,15 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const mem=await db.from("room_members").select("user_id").eq("room_id",rid);
     const ids=[...new Set([...(mods.data||[]).map(x=>x.user_id),...(mem.data||[]).map(x=>x.user_id)])];
     if(!ids.length){$("roomSideMods").innerHTML='<div class="tiny muted">لا يوجد</div>';$("roomSideMembers").innerHTML='<div class="tiny muted">لا يوجد</div>';return}
-    const p=await db.from("profiles").select("id,display_name,serial,level,last_seen").in("id",ids);
-    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
+    const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);
+    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);
     $("roomSideMods").innerHTML=(mods.data||[]).map(x=>{
-      const pp=pm[x.user_id]||{display_name:"عضو"};
-      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm">${esc(pp.display_name[0])}</div><span>${esc(pp.display_name)}<small class="presence ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</small></span> <span class="tag mod">مشرف</span></div>`;
+      const pp=pm[x.user_id]||{display_name:"عضو"},vv=vipMap[x.user_id];
+      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm ${vipClass(vv)}">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div><span>${vipName(pp.display_name,vv)} ${vipPill(vv)}<small class="presence ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</small></span> <span class="tag mod">مشرف</span></div>`;
     }).join("")||'<div class="tiny muted">لا يوجد</div>';
     $("roomSideMembers").innerHTML=(mem.data||[]).filter(x=>!(mods.data||[]).some(m=>m.user_id===x.user_id)).slice(0,50).map(x=>{
-      const pp=pm[x.user_id]||{display_name:"عضو"};
-      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm">${esc(pp.display_name[0])}</div><span>${esc(pp.display_name)}<small class="presence ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</small></span></div>`;
+      const pp=pm[x.user_id]||{display_name:"عضو"},vv=vipMap[x.user_id];
+      return `<div class="mini-chip clickable" data-prof="${x.user_id}"><div class="avatar sm ${vipClass(vv)}">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div><span>${vipName(pp.display_name,vv)} ${vipPill(vv)}<small class="presence ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</small></span></div>`;
     }).join("")||'<div class="tiny muted">لا يوجد</div>';
     document.querySelectorAll("#roomSideMods [data-prof], #roomSideMembers [data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
   }
@@ -1726,11 +1800,11 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const box=$("roomChat");
     const r=await db.from("room_messages").select("id,user_id,content,created_at").eq("room_id",rid).eq("is_deleted",false).order("created_at").limit(200);
     const ids=[...new Set(r.data.map(x=>x.user_id))];
-    const p=ids.length?await db.from("profiles").select("id,display_name,level").in("id",ids):{data:[]};
-    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
+    const p=ids.length?await db.from("profiles").select("id,display_name,level,avatar_url").in("id",ids):{data:[]};
+    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);
     const rmods=await db.from("room_moderators").select("user_id").eq("room_id",rid);
     const modSet=new Set((rmods.data||[]).map(x=>x.user_id));
-    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable" data-prof="${m.user_id}" style="cursor:pointer">${esc(pp.display_name)}</span> ${lBadge(pp.level)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':""} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("");
+    box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);const vv=vipMap[m.user_id];return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable ${vipClass(vv)}" data-prof="${m.user_id}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable ${vv?`vip-name ${vipClass(vv)}`:""}" data-prof="${m.user_id}" style="cursor:pointer">${vipName(pp.display_name,vv)}</span> ${lBadge(pp.level)} ${vipPill(vv)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':""} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("");
     const vn=await db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("room_id",rid).order("created_at").limit(100);
     const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];const vp=vids.length?await db.from("profiles").select("id,display_name,level").in("id",vids):{data:[]};const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x);
     for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const nm=vnames[v.sender_id]||{display_name:"عضو",level:1};const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(v.created_at)}</div><div class="bub">${voiceNoteMarkup(signed.data.signedUrl,v.duration_seconds)}</div></div>`;box.appendChild(el)}else{console.warn("Room voice URL error",signed.error);const el=document.createElement("div");el.className="msg";el.innerHTML=`<div class="bub muted tiny">تعذر تحميل التسجيل الصوتي. راجع صلاحيات تخزين voice-notes.</div>`;box.appendChild(el)}}
