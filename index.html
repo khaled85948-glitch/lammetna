@@ -1248,7 +1248,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
 
 /* LAMMETNA V69 — polished private-profile state */
-/* LAMMETNA V71 — direct member-profile navigation and private-profile access rules */
+/* LAMMETNA V72 — capture-phase member routing and stable profile target */
 .profile-private-state{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:310px;margin:14px 0;padding:30px 20px;border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));border-radius:24px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--brand) 17%,transparent),transparent 58%),linear-gradient(145deg,var(--card),var(--card2));text-align:center;box-shadow:0 14px 38px #15102b0d}
 .profile-private-state:before,.profile-private-state:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;border-radius:50%;filter:blur(2px);pointer-events:none}
 .profile-private-state:before{top:-105px;right:-65px;background:color-mix(in srgb,var(--brand) 12%,transparent)}
@@ -1696,7 +1696,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="71.0.0";
+  const APP_BUILD_VERSION="72.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -2092,7 +2092,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       if(page==="notifications")loadNotifs();
       if(page==="saved")loadSaved();
       if(page==="leaderboard")loadLeaderboard();
-      if(page==="profile"){pTab="posts";renderProfile()}
+      if(page==="profile"){pTab="posts";renderProfile(id?String(id):String(me?.id||""))}
       if(page==="admin")loadAdmin();
       if(page==="settings")loadSettings();
     };
@@ -2463,15 +2463,16 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     const uid=activeProfileUid()||String(me?.id||"");const isSelf=uid===String(me?.id||"");const text=presenceLabel(isSelf?prof:viewedProfileForPresence,isSelf,viewedVipForPresence);
     el.textContent=text;el.classList.toggle("hidden",!text);el.classList.toggle("online",!!text&&text.includes("متصل الآن"));
   }
-  async function renderProfile(){
-    // Never derive the target from pTarget alone: it can be stale after route transitions.
-    const uid=activeProfileUid()||String(me.id);
+  async function renderProfile(requestedUid=null){
+    // V72: capture the requested member ID at invocation time. Never let a later
+    // click, stale pTarget, or another route render silently substitute the signed-in user.
+    const uid=String(requestedUid||activeProfileUid()||me.id);
     const renderSeq=++profileRenderSeq;
-    const isCurrentProfile=()=>renderSeq===profileRenderSeq&&activeProfileUid()===String(uid);
+    const isCurrentProfile=()=>renderSeq===profileRenderSeq&&currentRoute?.page==="profile"&&activeProfileUid()===uid;
     const profilePage=$("p-profile");
     // Reset stale profile UI before any async request; never leave the previous member visible.
     document.querySelectorAll("#p-profile [data-pt]").forEach(tab=>tab.classList.remove("hidden"));
-    if(uid!==me.id){
+    if(uid!==String(me.id)){
       if(profilePage)profilePage.classList.add("private-profile-locked");
       $("profileTitle").textContent="ملف عضو";$("profileRoleLine").innerHTML="";$("profileDetails").innerHTML="";
       $("profileMeta").textContent="";$("profileActions").innerHTML="";$("profileBio").textContent="";$("profileBio").classList.add("hidden");
@@ -2482,7 +2483,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     }else if(profilePage){profilePage.classList.remove("private-profile-locked")}
     // Privacy is checked BEFORE fetching or rendering another member's profile data.
     // The database function also verifies accepted friendship, blocks, and staff override.
-    if(uid!==me.id){
+    if(uid!==String(me.id)){
       let access;
       try{access=await db.rpc("lammetna_can_view_profile",{p_profile_id:uid})}catch(e){access={error:e}}
       if(!isCurrentProfile())return;
@@ -2541,11 +2542,11 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         $("profileActions").innerHTML=requestAction;
         $("profileContent").innerHTML=`<div class="profile-private-state"><div class="profile-private-lock">🔒</div><h3>هذا الملف الشخصي خاص</h3><p>تقدر تشوف الاسم والعمر والمستوى فقط. المنشورات والتفاصيل والرسائل خاصة بصاحب الحساب، ومش هتظهر إلا بعد قبول طلب الصداقة.</p><span class="private-note">✦ المحتوى والرسائل محميان بالخصوصية</span></div>`;
         if($("privateProfileFriendBtn"))$("privateProfileFriendBtn").onclick=()=>sendFriendReq(uid);
-        if($("privateProfileAcceptBtn"))$("privateProfileAcceptBtn").onclick=async()=>{const relation=await db.from("friendships").select("id").or(`and(requester.eq.${me.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${me.id})`).maybeSingle();if(relation.error||!relation.data)return toast("تعذر العثور على طلب الصداقة");const accepted=await db.from("friendships").update({status:"accepted"}).eq("id",relation.data.id);if(accepted.error)return toast("تعذر قبول طلب الصداقة: "+accepted.error.message);toast("تم قبول طلب الصداقة");renderProfile();loadCounts()};
+        if($("privateProfileAcceptBtn"))$("privateProfileAcceptBtn").onclick=async()=>{const relation=await db.from("friendships").select("id").or(`and(requester.eq.${me.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${me.id})`).maybeSingle();if(relation.error||!relation.data)return toast("تعذر العثور على طلب الصداقة");const accepted=await db.from("friendships").update({status:"accepted"}).eq("id",relation.data.id);if(accepted.error)return toast("تعذر قبول طلب الصداقة: "+accepted.error.message);toast("تم قبول طلب الصداقة");renderProfile(uid);loadCounts()};
         return;
       }
     }
-    const p=uid===me.id?prof:(await db.from("profiles").select("*").eq("id",uid).maybeSingle()).data;
+    const p=uid===String(me.id)?prof:(await db.from("profiles").select("*").eq("id",uid).maybeSingle()).data;
     if(!isCurrentProfile())return;
     if(!p){
       $("profileContent").innerHTML='<div class="empty"><h3>تعذر تحميل الملف الشخصي</h3><p>الملف غير متاح حاليًا. حاول تحديث الصفحة.</p></div>';
@@ -2553,7 +2554,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     }
     viewedProfileForPresence=p;
     const name=p.display_name||"مستخدم";
-    let rl=uid===me.id?role:((await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member");
+    let rl=uid===String(me.id)?role:((await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member");
     if(!isCurrentProfile())return;
     if(uid===platformDeputyId)rl="platform_deputy";
     const vip=await readVip(uid);
@@ -3926,18 +3927,23 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     toast("تم إرسال الإشعار للجميع ✅");
   };
 
-  // V71: every member identity click opens the FULL profile directly.
-  // This listener runs in bubble phase so component actions can handle their own clicks first.
+  // V72: capture member clicks before row/card/parent handlers can hijack navigation.
+  // This is the single routing path for member identities across rooms, chats, friends and feed.
   document.addEventListener("click",e=>{
-    const target=e.target.closest("[data-prof],[data-view]");
+    const target=e.target?.closest?.("[data-prof],[data-view]");
     if(!target)return;
-    if(e.target.closest("button[data-msg],button[data-uf],button[data-role],button[data-ban],button[data-room-member-more],button[data-acc],button[data-rej],button[data-can],button[data-gift-edit],button[data-send-gift]"))return;
-    const uid=target.dataset.prof||target.dataset.view;
-    if(!uid||!me)return;
-    if(currentRoute?.page==="profile"&&String(currentRoute.id||me.id)===String(uid))return;
+    if(e.target.closest("button[data-msg],button[data-uf],button[data-role],button[data-ban],button[data-room-member-more],button[data-acc],button[data-rej],button[data-can],button[data-gift-edit],button[data-send-gift],button[data-dm],button[data-del],button[data-mute],button[data-kick]"))return;
+    if(!me)return;
+    const uid=String(target.dataset.prof||target.dataset.view||"").trim();
+    if(!uid)return;
+    // Prevent the clicked identity from also triggering its parent row/card action.
     e.preventDefault();
-    nav("profile",String(uid));
-  },false);
+    e.stopPropagation();
+    if(typeof e.stopImmediatePropagation==="function")e.stopImmediatePropagation();
+    if(currentRoute?.page==="profile"&&String(currentRoute.id||me.id)===uid)return;
+    pTarget=uid;
+    nav("profile",uid);
+  },true);
 
   // ============ BOOT ============
   (async()=>{
