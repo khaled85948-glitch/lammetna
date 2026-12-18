@@ -845,6 +845,25 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @keyframes v44Crest{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.phead[data-vip-tier] #profileAv::before,.phead[data-vip-tier] #profileAv::after,.phead[data-vip-tier] .pcover::after,.phead[data-vip-tier] #profileTitle .vip-crown{animation:none!important}}
 
+/* V45 — separate platform identity realms: owner and deputy are not ordinary VIP tiers. */
+#p-profile .phead[data-rank-role="owner"]{--v44-a:#d8b45d;--v44-b:#fff0b5;--v44-c:#72521b;border-color:#b89545!important;box-shadow:0 0 0 1px #d8b45d55,0 14px 38px #b8954528!important}
+#p-profile .phead[data-rank-role="deputy"]{--v44-a:#bd91e8;--v44-b:#f4e5ff;--v44-c:#70429a;border-color:#a77bcf!important;box-shadow:0 0 0 1px #bd91e855,0 14px 38px #9b70c52b!important}
+#p-profile .phead[data-rank-role="owner"] #profileAv{border:3px solid #d8b45d!important;box-shadow:0 0 0 3px var(--card),0 0 0 7px #d8b45d,0 0 22px #e8c96b99!important}
+#p-profile .phead[data-rank-role="deputy"] #profileAv{border:3px solid #bd91e8!important;box-shadow:0 0 0 3px var(--card),0 0 0 7px #bd91e8,0 0 22px #c99aef99!important}
+#p-profile .phead[data-rank-role="owner"] #profileAv::before{content:"";position:absolute;inset:-12px;border:3px double #e5c777;border-radius:50%;pointer-events:none;animation:v45Royal 14s linear infinite}
+#p-profile .phead[data-rank-role="deputy"] #profileAv::before{content:"";position:absolute;inset:-11px;border:2px dotted #d9b7f4;border-radius:50%;pointer-events:none;animation:v45Royal 18s linear infinite reverse}
+#p-profile .phead[data-rank-role="owner"] #profileTitle{color:#9b7428!important;text-shadow:0 1px 0 #fff0bd,0 0 12px #d8b45d55}
+#p-profile .phead[data-rank-role="deputy"] #profileTitle{color:#8754ad!important;text-shadow:0 1px 0 #f8edff,0 0 12px #bd91e855}
+#p-profile .phead[data-rank-role="owner"] .profile-role-line .lam-owner-mark,
+#p-profile .phead[data-rank-role="deputy"] .profile-role-line .lam-owner-mark{border-color:var(--v44-a)!important;color:var(--v44-c)!important;background:color-mix(in srgb,var(--v44-a) 12%,var(--card))!important}
+#p-profile .phead[data-rank-role="owner"] .pbar,
+#p-profile .phead[data-rank-role="deputy"] .pbar{border-top:1px solid color-mix(in srgb,var(--v44-a) 30%,var(--line))}
+#p-profile .phead[data-rank-role="owner"] .pbar::after{content:"✦  هوية المالك  ✦";display:block;width:max-content;max-width:100%;margin:8px 0 0;padding:4px 11px;border:1px solid #d8b45d66;border-radius:999px;color:#9b7428;background:color-mix(in srgb,#d8b45d 9%,var(--card));font-size:10px;font-weight:900;letter-spacing:.3px}
+#p-profile .phead[data-rank-role="deputy"] .pbar::after{content:"✧  أميرة الشات  ✧";display:block;width:max-content;max-width:100%;margin:8px 0 0;padding:4px 11px;border:1px solid #bd91e866;border-radius:999px;color:#8754ad;background:color-mix(in srgb,#bd91e8 10%,var(--card));font-size:10px;font-weight:900}
+@keyframes v45Royal{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#p-profile .phead[data-rank-role] #profileAv::before{animation:none!important}}
+
+
 </style>
 </head>
 <body>
@@ -1972,7 +1991,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     if(!isCurrentProfile())return;
     await loadProfileFeaturedFriends(uid);
     if(!isCurrentProfile())return;
-    const profileHead=$("p-profile")?.querySelector(".phead");if(profileHead)profileHead.dataset.vipTier=(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()))?vip.tier:"none";
+    const profileHead=$("p-profile")?.querySelector(".phead");if(profileHead){profileHead.dataset.vipTier=(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()))?vip.tier:"none";profileHead.dataset.rankRole=rl==="owner"?"owner":rl==="platform_deputy"?"deputy":"member";}
     let profileArt=null;try{const ar=await db.from("member_profile_art").select("avatar_url,cover_url").eq("user_id",uid).maybeSingle();if(!ar.error)profileArt=ar.data}catch(e){console.warn("Profile art unavailable",e)}if(!isCurrentProfile())return;
     const shownAvatar=profileArt?.avatar_url||p.avatar_url||null;
     setAv($("profileAv"),name,shownAvatar);applyVipAvatar($("profileAv"),vip);
