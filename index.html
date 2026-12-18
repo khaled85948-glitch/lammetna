@@ -424,6 +424,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 #profileRoleLine{display:flex;align-items:center;flex-wrap:wrap;gap:6px!important;margin:7px 0 0!important}
 #profileRoleLine>*{display:inline-flex;align-items:center;min-height:25px;border-radius:999px!important;padding:4px 9px!important;font-size:10px!important;font-weight:900!important;line-height:1.2}
 #profileRoleLine .vip-pill{border-width:1px;box-shadow:0 2px 8px #0000000a}
+#profileRoleLine .profile-member-id{font-size:10px!important;font-weight:900!important;letter-spacing:.2px;color:var(--muted)!important;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 8px!important;white-space:nowrap}
 #profileDetails{display:flex;flex-wrap:wrap;gap:6px!important;margin:9px 0 0!important}
 #profileDetails>span{display:inline-flex;align-items:center;padding:5px 9px!important;border-radius:10px!important;background:var(--card2);border:1px solid var(--line);font-size:11px!important}
 #profileBio{margin:10px 0 0!important;padding:9px 11px;border:1px solid var(--line);border-radius:13px;background:var(--card2);font-size:12px!important;line-height:1.65!important;color:var(--ink2)}
@@ -626,6 +627,105 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
 
 #p-profile .profile-bio-detail p{margin:0;color:var(--ink)!important;font-size:14px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* V43.3 — legible VIP identity and profile action overflow; profile-only changes */
+#p-profile #profileTitle{color:var(--ink)!important;text-shadow:none!important;font-weight:1000!important}
+#p-profile #profileTitle .vip-name{font-weight:1000!important;-webkit-text-fill-color:initial}
+#p-profile #profileTitle .vip-name.gold{color:#805000!important;background:linear-gradient(90deg,#704300,#a96e00,#704300);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 1px 0 #fff4d0}
+#p-profile #profileTitle .vip-name.ice{color:#075b78!important;background:linear-gradient(90deg,#07516f,#087fa5,#07516f);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 1px 0 #e7fbff}
+#p-profile #profileTitle .vip-name.diamond{color:#49358f!important;background:linear-gradient(90deg,#49358f,#6650bd,#315f91);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 1px 0 #f2edff}
+#p-profile #profileTitle .vip-name.legendary{color:#8d236f!important;background:linear-gradient(90deg,#8d236f,#bd347f,#8d236f);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 1px 0 #fff0fa}
+#p-profile #profileRoleLine,#p-profile #profileDetails{color:var(--ink)!important}
+#p-profile #profileDetails>span{color:var(--ink)!important;background:color-mix(in srgb,var(--card2) 88%,var(--brand) 12%)!important;border-color:var(--line)!important;font-weight:800}
+#p-profile #profileDetails>span b,#p-profile #profileDetails>span strong{color:var(--ink)!important}
+#p-profile #profileActions .profile-more-trigger{min-width:42px;font-size:13px;font-weight:950}
+.profile-more-menu{display:grid;grid-template-columns:1fr;gap:9px;margin-top:15px}
+.profile-more-menu .profile-menu-action{width:100%;min-height:44px;text-align:right;border-radius:12px;font-size:14px;font-weight:850}
+
+
+/* V43.4 — precise profile facts, compact actions, two themes and balanced navigation */
+#p-profile #profileTitle{font-size:clamp(18px,2.8vw,23px)!important;line-height:1.4!important;overflow-wrap:anywhere}
+#p-profile #profileRoleLine{gap:5px!important;align-items:center}
+#p-profile #profileRoleLine>*{font-size:10px!important;min-height:24px!important;padding:4px 8px!important;font-weight:850!important;white-space:nowrap}
+#p-profile #profileRoleLine .badge.deputy{font-size:10px!important;padding:4px 9px!important}
+#p-profile #profileDetails{display:flex;flex-wrap:wrap;gap:7px!important;margin-top:9px}
+#p-profile #profileDetails>span{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 10px!important;border-radius:10px!important;font-size:11px!important;font-weight:800!important;color:var(--ink)!important;background:var(--card2)!important;border:1px solid var(--line)!important}
+#p-profile #profileDetails .profile-fact-marital strong{font-weight:850}
+#p-profile #profileActions{display:flex;align-items:center;flex-wrap:wrap;gap:7px!important}
+#p-profile #profileActions button{min-height:33px!important;padding:6px 10px!important;font-size:11px!important;border-radius:10px!important;line-height:1.25}
+#p-profile #profileActions #addFrBtn{background:var(--soft)!important;color:var(--brand)!important;border:1px solid color-mix(in srgb,var(--brand) 25%,var(--line))!important}
+#p-profile #profileActions #sendGiftProfileBtn{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+#p-profile #profileActions .profile-more-trigger{min-width:34px!important;padding:5px 9px!important;font-size:17px!important}
+#p-profile .profile-more-menu .profile-menu-action{min-height:40px!important;font-size:13px!important}
+/* Navigation keeps its original transparent icon buttons in both themes. */
+.mobnav{background:var(--card)!important;border-top:1px solid var(--line)!important}
+.mobnav button{background:transparent!important;color:var(--muted)!important;box-shadow:none!important}
+.mobnav button .ic{background:transparent!important;color:inherit!important}
+.mobnav button.active{background:var(--soft)!important;color:var(--brand)!important}
+.mobnav button.active .ic{background:var(--brand)!important;color:#fff!important;box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 28%,transparent)!important}
+[data-theme="dark"] .mobnav button{color:#aeb8d0!important}
+[data-theme="dark"] .mobnav button.active{color:#c4bcff!important;background:#292448!important}
+[data-theme="dark"] .mobnav button.active .ic{background:#7568df!important;color:#fff!important}
+[data-theme="dark"] #p-profile #profileDetails>span{background:#1b2438!important;border-color:#35415b!important;color:#edf1fb!important}
+[data-theme="dark"] #p-profile #profileActions #sendGiftProfileBtn{background:#1b2438!important;border-color:#35415b!important;color:#edf1fb!important}
+[data-theme="dark"] #p-profile #profileTitle .vip-name.gold{background-image:linear-gradient(90deg,#ffe08a,#fff1bd,#e9b94f)!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 8px #e9b94f55!important}
+[data-theme="dark"] #p-profile #profileTitle .vip-name.ice{background-image:linear-gradient(90deg,#8ce5ff,#e2faff,#72c9f4)!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 8px #72c9f455!important}
+[data-theme="dark"] #p-profile #profileTitle .vip-name.diamond{background-image:linear-gradient(90deg,#c4b6ff,#eee8ff,#91b8ff)!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 8px #a99aff55!important}
+[data-theme="dark"] #p-profile #profileTitle .vip-name.legendary{background-image:linear-gradient(90deg,#ff9ee0,#ffe0f3,#ff75c9)!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 8px #ff75c955!important}
+[data-theme="dark"] #p-profile #profileRoleLine .badge.deputy{background:#3a315f!important;color:#e6ddff!important;border-color:#8272d8!important}
+[data-theme="dark"] #p-profile #profileRoleLine .vip-pill{filter:brightness(1.16);border-color:#6b668a!important}
+@media(max-width:600px){#p-profile #profileActions{gap:6px!important}#p-profile #profileActions button{min-height:32px!important;padding:6px 9px!important;font-size:10.5px!important}#p-profile #profileRoleLine>*{font-size:9.5px!important;padding:4px 7px!important}}
+
+
+
+/* V43.6 — premium avatar frames by VIP tier + relationship showcase rings */
+#p-profile #profileAv{
+  overflow:visible!important; isolation:isolate; border:0!important;
+  background:var(--card); outline:0!important;
+}
+#p-profile #profileAv img{
+  position:relative;z-index:1;width:100%!important;height:100%!important;
+  object-fit:cover!important;border-radius:50%!important;
+  border:3px solid var(--card)!important;
+}
+#p-profile #profileAv::before{
+  content:"";position:absolute;inset:-8px;border-radius:50%;padding:4px;
+  pointer-events:none;z-index:2;
+  background:conic-gradient(from 0deg,var(--frame-a,#c7a5ff),transparent 13%,var(--frame-b,#fff) 25%,transparent 39%,var(--frame-a,#c7a5ff) 53%,transparent 68%,var(--frame-b,#fff) 82%,var(--frame-a,#c7a5ff));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  filter:drop-shadow(0 0 5px var(--frame-glow,#a78bfa));
+  animation:v436-frame-turn 7s linear infinite;
+}
+#p-profile #profileAv::after{
+  content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--frame-b,#fff);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--frame-a,#c7a5ff) 48%,transparent),
+             0 0 13px var(--frame-glow,#a78bfa),inset 0 0 9px color-mix(in srgb,var(--frame-glow,#a78bfa) 45%,transparent);
+  pointer-events:none;z-index:3;animation:v436-frame-pulse 2.8s ease-in-out infinite;
+}
+#p-profile .phead[data-vip-tier="gold"] #profileAv{--frame-a:#f4bd35;--frame-b:#fff2b2;--frame-glow:#e7a91e}
+#p-profile .phead[data-vip-tier="ice"] #profileAv{--frame-a:#62d8ff;--frame-b:#effdff;--frame-glow:#69dfff}
+#p-profile .phead[data-vip-tier="diamond"] #profileAv{--frame-a:#8f82ff;--frame-b:#d7fbff;--frame-glow:#8d83ff}
+#p-profile .phead[data-vip-tier="legendary"] #profileAv{--frame-a:#ff65c8;--frame-b:#ffe08a;--frame-glow:#ff55c8}
+#p-profile .phead[data-vip-tier="none"] #profileAv::before,#p-profile .phead[data-vip-tier="none"] #profileAv::after{display:none!important}
+@keyframes v436-frame-turn{to{transform:rotate(360deg)}}
+@keyframes v436-frame-pulse{0%,100%{opacity:.72;filter:brightness(.95)}50%{opacity:1;filter:brightness(1.35)}}
+
+/* Three featured relationship circles: distinct double-ring craftsmanship */
+.profile-featured-friends .featured-friend .avatar{overflow:visible!important;isolation:isolate}
+.profile-featured-friends .featured-friend .avatar img{overflow:hidden;border-radius:50%!important}
+.profile-featured-friends .featured-friend .avatar::after{
+  content:"";position:absolute;inset:-8px;border-radius:50%;pointer-events:none;z-index:3;
+  border:1px dashed color-mix(in srgb,var(--slot-glow) 78%,transparent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--slot-main) 20%,transparent),0 0 16px color-mix(in srgb,var(--slot-glow) 45%,transparent);
+  animation:v436-slot-pulse 3.4s ease-in-out infinite;
+}
+.profile-featured-friends .featured-eternal .avatar{--slot-main:#b58a35;--slot-glow:#f4d477;box-shadow:0 0 0 3px #b58a3540,0 0 19px #f4d47788!important}
+.profile-featured-friends .featured-angel .avatar{--slot-main:#4c9ac4;--slot-glow:#a4e4ff;box-shadow:0 0 0 3px #4c9ac440,0 0 19px #a4e4ff88!important}
+.profile-featured-friends .featured-close .avatar{--slot-main:#bd6f98;--slot-glow:#ffc0df;box-shadow:0 0 0 3px #bd6f9840,0 0 19px #ffc0df88!important}
+@keyframes v436-slot-pulse{0%,100%{opacity:.5;transform:scale(.985)}50%{opacity:1;transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#p-profile #profileAv::before,#p-profile #profileAv::after,.profile-featured-friends .featured-friend .avatar::after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -941,7 +1041,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
           <div class="row wrap">
             <button class="outline themeBtn" data-t="light">فاتح</button>
             <button class="outline themeBtn" data-t="dark">داكن</button>
-            <button class="outline themeBtn" data-t="deep">غامق عميق</button>
           </div>
         </div>
         <div class="panel">
@@ -1485,6 +1584,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMore()});
 
   function setTheme(t){
+    t=(t==="dark"||t==="deep")?"dark":"light";
     document.documentElement.setAttribute("data-theme",t);
     localStorage.setItem("theme",t);
     document.querySelectorAll(".themeBtn").forEach(b=>{
@@ -1763,9 +1863,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     show("profileCoverControls",uid===me.id);if($("profileChangeCoverBtn"))$("profileChangeCoverBtn").onclick=()=>{$("sCoverFile")?.click()};
     if($("sCoverFile"))$("sCoverFile").onchange=()=>{if($("sCoverFile").files?.[0])$("uploadCoverBtn")?.click()};
     if(uid!==me.id&&!profileVisitLogged.has(uid)){profileVisitLogged.add(uid);db.rpc("lammetna_record_profile_visit",{p_profile_id:uid}).then(r=>{if(r.error)console.warn("Profile visit log:",r.error.message)}).catch(e=>console.warn("Profile visit log:",e))}
-    const ownerMarks=rl==="owner"?'<span class="lam-owner-mark founder-mark">✦ مؤسس لمتنا</span><span class="lam-owner-mark crown-mark">♛ المالك الأعلى</span>':(rl==="platform_deputy"?'<span class="lam-owner-mark crown-mark">👑 منصب قيادي</span>':(rl==="admin"?'<span class="lam-owner-mark admin-mark">🛡️ إدارة</span>':''));
+    const ownerMarks=rl==="owner"?'<span class="lam-owner-mark founder-mark">✦ مؤسس لمتنا</span><span class="lam-owner-mark crown-mark">♛ المالك الأعلى</span>':(rl==="platform_deputy"?'':(rl==="admin"?'<span class="lam-owner-mark admin-mark">🛡️ إدارة</span>':''));
     $("profileTitle").innerHTML=vipName(name,vip);
-    $("profileRoleLine").innerHTML=rBadge(rl)+lBadge(p.level)+ownerMarks+vipPill(vip)+`<span class="muted tiny">#${esc(p.serial??"")}</span>`;
+    $("profileRoleLine").innerHTML=rBadge(rl)+lBadge(p.level)+ownerMarks+vipPill(vip)+`<span class="profile-member-id">ID ${esc(p.serial??"")}</span>`;
     $("profileMeta").textContent=uid===me.id?"ملفك الشخصي":"";
     const profileBio=String(p.bio||"").trim();
     $("profileBio").textContent=profileBio;
@@ -1773,19 +1873,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     $("profileAboutTab").classList.toggle("hidden",!profileBio);
     // V38: keep age and relationship status visible as compact, clearly-labelled profile facts.
     let det="";
-    const c=cByCode(p.country);if(c)det+=`<span class="profile-fact profile-fact-country">${c[1]} ${c[2]}</span>`;
+    const c=cByCode(p.country);if(c)det+=`<span class="profile-fact profile-fact-country">${esc(c[2])}</span>`;
     if(p.birth_date){
       const birthParts=String(p.birth_date).slice(0,10).split("-").map(Number);
       if(birthParts.length===3&&birthParts.every(Number.isFinite)){
         const [by,bm,bd]=birthParts,now=new Date();let age=now.getUTCFullYear()-by;
         const todayMonth=now.getUTCMonth()+1,todayDay=now.getUTCDate();
         if(todayMonth<bm||(todayMonth===bm&&todayDay<bd))age--;
-        if(age>=0&&age<=120)det+=`<span class="profile-fact profile-fact-age"><i>🎂</i><b>العمر</b><strong>${age} سنة</strong></span>`;
+        if(age>=0&&age<=120)det+=`<span class="profile-fact profile-fact-age"><strong>${age} سنة</strong></span>`;
       }
     }
     const mL={single:"أعزب",married:"متزوج",engaged:"مخطوب",divorced:"مطلق",widowed:"أرمل"};
     const maritalLabel=mL[p.marital_status];
-    if(maritalLabel)det+=`<span class="profile-fact profile-fact-marital"><i>💍</i><b>الحالة</b><strong>${maritalLabel}</strong></span>`;
+    if(maritalLabel)det+=`<span class="profile-fact profile-fact-marital"><strong>${maritalLabel}</strong></span>`;
     $("profileDetails").innerHTML=det;
     $("profileDetails").classList.toggle("hidden",!det);
     const act=$("profileActions");
@@ -1820,17 +1920,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         else if(f.status==="pending"&&f.requester===me.id) html += `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
         else if(f.status==="pending"&&f.addressee===me.id) html += `<button class="soft" id="accFrBtn">✅ قبول الصداقة</button>`;
         else if(f.status==="accepted") html += `<button class="soft" id="msgFrBtn">💬 مراسلة</button>`;
-        html += ` <button class="outline" id="followBtn">${fo.data?"إلغاء المتابعة":"متابعة"}</button>`;
-      }else if(bl.data){html += `<button class="outline" id="unblockBtn">🔓 فك الحظر</button>`}
+
+      }else if(bl.data){ /* block controls are available from the three-dot menu */ }
       else {
         if(!f) html += `<button class="soft" id="addFrBtn">➕ إضافة صديق</button>`;
         else if(f.status==="pending"&&f.requester===me.id) html += `<span class="muted tiny">طلب صداقة مرسل ⏳</span>`;
         else if(f.status==="pending"&&f.addressee===me.id) html += `<button class="soft" id="accFrBtn">✅ قبول الصداقة</button>`;
         else if(f.status==="accepted") html += `<button class="soft" id="msgFrBtn">💬 مراسلة</button>`;
-        html += ` <button class="outline" id="followBtn">${fo.data?"إلغاء المتابعة":"متابعة"}</button>`;
-        html += ` <button class="outline" id="blockBtn">🚫 حظر</button>`;
+
       }
-      html += ` <button class="soft" id="sendGiftProfileBtn">🎁 هدية</button> <button class="outline" id="sendCoinsProfileBtn">🪙 تحويل عملات</button>`;
+      html += ` <button class="soft" id="sendGiftProfileBtn">🎁 هدية</button> <button class="outline profile-more-trigger" id="profileMoreBtn" aria-label="المزيد من الخيارات" title="المزيد">⋯ المزيد</button>`;
       if(role==="owner") html += ` <button class="outline" id="ownerGrantProfileBtn">👑 توزيع عملات</button> <button class="outline" id="ownerVipProfileBtn">✨ إدارة VIP</button> <button class="outline" id="ownerEntranceProfileBtn">🎬 دخولية خاصة</button> <button class="outline" id="ownerProfileArtBtn">🎨 مظهر متحرك</button> <button class="outline" id="ownerShowcaseProfileBtn">🖼️ إدارة صورة الملف</button>`;
       act.innerHTML = html;
       if($("sendGiftProfileBtn"))$("sendGiftProfileBtn").onclick=()=>openGiftDialog(uid);
@@ -1843,9 +1942,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       if($("addFrBtn"))$("addFrBtn").onclick=()=>sendFriendReq(uid);
       if($("accFrBtn"))$("accFrBtn").onclick=async()=>{await db.from("friendships").update({status:"accepted"}).eq("id",f.id);notify(uid,"friend_accept",{});renderProfile()};
       if($("msgFrBtn"))$("msgFrBtn").onclick=()=>openConvWith(uid);
-      if($("followBtn"))$("followBtn").onclick=async()=>{if(fo.data)await db.from("follows").delete().eq("follower",me.id).eq("following",uid);else await db.from("follows").insert({follower:me.id,following:uid});renderProfile()};
-      if($("blockBtn"))$("blockBtn").onclick=async()=>{const targetRole=(await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member";if(targetRole==="owner"||targetRole==="admin")return toast("هذا الحساب الإداري محمي من الحظر الشخصي 🛡️");if(!confirm("حظر هذا المستخدم؟")) return;const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});if(r.error) return toast("خطأ: "+r.error.message);toast("تم الحظر 🚫"); renderProfile()};
-      if($("unblockBtn"))$("unblockBtn").onclick=async()=>{await db.from("user_blocks").delete().eq("blocker",me.id).eq("blocked",uid);toast("تم فك الحظر"); renderProfile()};
+      if($("profileMoreBtn"))$("profileMoreBtn").onclick=()=>{
+        const menuItems=[];
+        if(!bl.data)menuItems.push(`<button class="soft profile-menu-action" id="profileMenuFollow">${fo.data?"➖ إلغاء المتابعة":"➕ متابعة"}</button>`);
+        if(!protectedTarget&&!bl.data)menuItems.push(`<button class="outline profile-menu-action" id="profileMenuBlock">🚫 حظر</button>`);
+        if(bl.data)menuItems.push(`<button class="outline profile-menu-action" id="profileMenuUnblock">🔓 فك الحظر</button>`);
+        menuItems.push(`<button class="outline profile-menu-action" id="profileMenuCoins">🪙 تحويل عملات</button>`);
+        openModal(`<div class="row between"><h3 style="margin:0">المزيد من الخيارات</h3><button class="ghost" id="closeProfileMore">✕</button></div><div class="profile-more-menu">${menuItems.join("")}</div>`);
+        $("closeProfileMore").onclick=closeModal;
+        if($("profileMenuFollow"))$("profileMenuFollow").onclick=async()=>{if(fo.data)await db.from("follows").delete().eq("follower",me.id).eq("following",uid);else await db.from("follows").insert({follower:me.id,following:uid});closeModal();renderProfile()};
+        if($("profileMenuBlock"))$("profileMenuBlock").onclick=async()=>{if(!confirm("حظر هذا المستخدم؟"))return;const targetRole=(await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member";if(targetRole==="owner"||targetRole==="admin")return toast("هذا الحساب الإداري محمي من الحظر الشخصي 🛡️");const r=await db.from("user_blocks").insert({blocker:me.id,blocked:uid});if(r.error)return toast("خطأ: "+r.error.message);closeModal();toast("تم الحظر 🚫");renderProfile()};
+        if($("profileMenuUnblock"))$("profileMenuUnblock").onclick=async()=>{const r=await db.from("user_blocks").delete().eq("blocker",me.id).eq("blocked",uid);if(r.error)return toast("تعذر فك الحظر: "+r.error.message);closeModal();toast("تم فك الحظر");renderProfile()};
+        if($("profileMenuCoins"))$("profileMenuCoins").onclick=()=>{closeModal();openTransferDialog(uid)};
+      };
     }else{
       act.innerHTML='<button class="soft" onclick="document.querySelector(\'[data-nav=settings]\').click()">✏️ تعديل</button>'+(role==="owner"?' <button class="outline" id="ownerVipProfileBtn">✨ إدارة VIP</button> <button class="outline" id="ownerEntranceProfileBtn">🎬 دخولية خاصة</button> <button class="outline" id="ownerShowcaseProfileBtn">🖼️ إدارة صورة الملف</button>':'');
       if($("ownerVipProfileBtn"))$("ownerVipProfileBtn").onclick=()=>openVipManager(uid,name,vip);
