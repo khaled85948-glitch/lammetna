@@ -1258,13 +1258,31 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 .profile-private-state p{max-width:390px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.9}
 .profile-private-state .private-note{display:inline-flex;align-items:center;gap:7px;margin-top:17px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:11px;font-weight:800}
 #p-profile.private-profile-locked .phead{display:block!important}
-#p-profile.private-profile-locked .pcover{display:none!important}
+#p-profile.private-profile-locked .pcover{display:block!important;visibility:visible!important;min-height:150px}
 #p-profile.private-profile-locked .ptabs{display:none!important}
-#p-profile.private-profile-locked #profileContent{margin-top:0}
-#p-profile.private-profile-locked #profileActions{display:flex;justify-content:center}
+#p-profile.private-profile-locked #profileContent{margin:16px 0 0!important}
+#p-profile.private-profile-locked #profileActions{display:flex;justify-content:flex-start;flex-wrap:wrap}
 #p-profile.private-profile-locked #profileActions button{min-width:190px;border-radius:14px;font-weight:900}
+#p-profile.private-profile-locked .profile-private-feed{position:relative;display:flex;align-items:center;gap:14px;min-height:104px;margin:0;padding:20px 22px;border:1px solid color-mix(in srgb,var(--brand) 34%,var(--line));border-radius:20px;background:linear-gradient(115deg,color-mix(in srgb,var(--brand) 10%,var(--card)),var(--card) 58%,color-mix(in srgb,#a855f7 9%,var(--card)));box-shadow:0 12px 30px #15102b0b;overflow:hidden}
+#p-profile.private-profile-locked .profile-private-feed:after{content:"";position:absolute;inset-inline-end:-35px;top:-55px;width:150px;height:150px;border-radius:50%;background:color-mix(in srgb,var(--brand) 10%,transparent);pointer-events:none}
+#p-profile.private-profile-locked .private-feed-icon{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--brand) 18%,var(--card)),var(--card));font-size:25px;box-shadow:0 7px 20px color-mix(in srgb,var(--brand) 12%,transparent)}
+#p-profile.private-profile-locked .private-feed-copy{position:relative;z-index:1;min-width:0}
+#p-profile.private-profile-locked .private-feed-copy strong{display:block;color:var(--ink);font-size:16px;font-weight:950;margin-bottom:4px}
+#p-profile.private-profile-locked .private-feed-copy span{display:block;color:var(--muted);font-size:12px;line-height:1.8}
+#p-profile.private-profile-locked .private-feed-tag{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--brand) 10%,var(--card));border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));font-size:10px;font-weight:900;color:var(--brand)}
+@media(max-width:600px){#p-profile.private-profile-locked .pcover{min-height:145px}#p-profile.private-profile-locked .profile-private-feed{padding:16px;gap:11px;border-radius:17px}#p-profile.private-profile-locked .private-feed-icon{width:50px;height:50px;border-radius:15px}}
 @media(max-width:600px){.profile-private-state{min-height:270px;margin:8px 0;padding:25px 16px;border-radius:19px}.profile-private-lock{width:68px;height:68px;border-radius:22px;font-size:30px}.profile-private-state h3{font-size:19px}}
 
+
+/* V75 — polished friends tab and account security panels */
+.profile-friends-wrap{padding:16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,var(--card),var(--card2));box-shadow:0 12px 32px #15102b0b}
+.profile-friends-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.profile-friends-heading div{display:grid;gap:4px}.profile-friends-heading strong{font-size:16px;font-weight:950;color:var(--ink)}.profile-friends-heading span{font-size:11px;color:var(--muted)}.profile-friends-heading>b{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 18%,var(--card)),color-mix(in srgb,#b56be8 14%,var(--card)));font-size:21px}
+.profile-friends-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:11px}
+.profile-friend-card{display:flex;min-width:0;align-items:center;flex-direction:column;gap:7px;padding:13px 8px;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.profile-friend-card:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 8px 20px #15102b10}.profile-friend-card .avatar{width:58px;height:58px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-weight:900}.profile-friend-card .avatar img{width:100%;height:100%;object-fit:cover}.profile-friend-card strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.profile-friend-card small{font-size:10px;color:var(--muted)}
+#accountSecurityPanel input[readonly]{opacity:.82;cursor:not-allowed}
+@media(max-width:520px){.profile-friends-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.profile-friend-card{padding:10px 4px}.profile-friend-card .avatar{width:48px;height:48px}}
 </style>
 </head>
 <body>
@@ -1523,6 +1541,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
             <button data-pt="stats">الإحصائيات</button>
             <button data-pt="about" id="profileAboutTab" class="hidden">حول</button>
             <button data-pt="gifts">🎁 الهدايا</button>
+            <button data-pt="friends" id="profileFriendsTab" class="hidden">👥 الأصدقاء</button>
             <button data-pt="wallet">🪙 المحفظة</button>
           </div>
         </div>
@@ -1566,6 +1585,28 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
             <span class="tiny muted" id="saveMsg"></span>
           </div>
         </div>
+        <div class="panel" id="accountSecurityPanel">
+          <h3>🔐 أمان الحساب والبريد الإلكتروني</h3>
+          <label class="label">البريد المرتبط بالحساب</label>
+          <div class="row wrap"><input id="accountCurrentEmail" type="email" readonly style="flex:1;min-width:180px"><span id="accountEmailStatus" class="tiny muted"></span></div>
+          <label class="label">تغيير البريد الإلكتروني</label>
+          <input id="accountNewEmail" type="email" autocomplete="email" placeholder="اكتب البريد الجديد">
+          <button id="changeAccountEmailBtn" type="button" class="soft" style="margin-top:8px">تحديث البريد وإرسال رسالة تأكيد</button>
+          <p class="tiny muted">قد يطلب Supabase تأكيد البريد الجديد من رسالة تصل إليه قبل اعتماد التغيير.</p>
+          <div class="divider" style="margin:14px 0;border-top:1px solid var(--line)"></div>
+          <label class="label">كلمة المرور الجديدة</label>
+          <input id="accountNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 أحرف على الأقل">
+          <label class="label">تأكيد كلمة المرور</label>
+          <input id="accountConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور">
+          <button id="changeAccountPasswordBtn" type="button" class="soft" style="margin-top:8px">تحديث كلمة المرور</button>
+          <p id="accountSecurityMsg" class="tiny muted" aria-live="polite"></p>
+        </div>
+        <div class="panel hidden" id="ownerSettingsPanel">
+          <h3>👑 مركز إعدادات المالك</h3>
+          <p class="tiny muted">إعدادات حساب المالك مستقلة عن إعدادات الأعضاء، ولا تمنح أي حساب آخر صلاحية تعديل المالك الأساسي.</p>
+          <div class="row wrap"><button type="button" class="soft" id="ownerOpenAdminBtn">فتح لوحة إدارة المنصة</button><button type="button" class="outline" id="ownerOpenDeputyBtn">إدارة أميرة الشات</button></div>
+          <p class="tiny muted">تظل صلاحية المالك الأعلى حصرية لحسابك. أميرة الشات تحصل على صلاحيات العرض الخاصة المحددة دون القدرة على تغيير المالك أو سحب صلاحياته.</p>
+        </div>
         <div class="panel">
           <h3>المظهر</h3>
           <div class="row wrap">
@@ -1587,6 +1628,9 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
           <select id="privFr"><option value="everyone">الكل</option><option value="friends">الأصدقاء</option><option value="nobody">لا أحد</option></select>
           <label class="label">من يقدر يراسلك؟</label>
           <select id="privMsg"><option value="everyone">الكل</option><option value="friends">الأصدقاء</option><option value="nobody">لا أحد</option></select>
+          <label class="label">إظهار قائمة الأصدقاء في ملفك</label>
+          <select id="showFriends"><option value="true">إظهار الأصدقاء</option><option value="false">إخفاء الأصدقاء</option></select>
+          <p class="tiny muted">الإعداد ده يعمل على كل أنواع الحسابات، العادي والمميز. ولو ملفك خاص، قائمة الأصدقاء تفضل مخفية.</p>
           <div class="row" style="margin-top:10px">
             <button id="savePrivacyBtn">حفظ الخصوصية</button>
             <span class="tiny muted" id="privMsgOut"></span>
@@ -1696,7 +1740,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="73.0.0";
+  const APP_BUILD_VERSION="76.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -2076,6 +2120,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     let hash="#/"+page;
     if(id) hash+="/"+id;
     if(location.hash!==hash) history.pushState(null,"",hash);
+    lastRestoredHash=location.hash;
     currentRoute={page,id};
     document.body.classList.toggle("lam-room-focus",page==="room");
     try{sessionStorage.setItem("lammetna_last_route",JSON.stringify({page,id}))}catch(e){}
@@ -2088,7 +2133,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       tgt.classList.remove("hidden");
       document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===page));
       if(anim){tgt.classList.add("page-entering");setTimeout(()=>tgt.classList.remove("page-entering"),320)}
-      window.scrollTo({top:0,behavior:anim?"smooth":"auto"});
+      window.scrollTo({top:0,behavior:"auto"});
       if(page==="home")loadFeed();
       if(page==="rooms")loadRooms();
       if(page==="messages")loadConvs();
@@ -2122,10 +2167,15 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     if(page==="room"&&id) setTimeout(()=>{if(currentRoute?.page==="room"&&String(currentRoute.id)===String(id))enterRoom(id,{history:false})},200);
   }
   // رجوع المتصفح قد يطلق الحدثين معًا؛ نفّذ استعادة واحدة فقط.
-  let routeRestoreTimer=null;
+  let routeRestoreTimer=null,lastRestoredHash=location.hash;
   function queueRouteRestore(){
     if(routeRestoreTimer)clearTimeout(routeRestoreTimer);
-    routeRestoreTimer=setTimeout(()=>{routeRestoreTimer=null;restoreFromHash()},0);
+    routeRestoreTimer=setTimeout(()=>{
+      routeRestoreTimer=null;
+      if(location.hash===lastRestoredHash)return;
+      lastRestoredHash=location.hash;
+      restoreFromHash();
+    },0);
   }
   window.addEventListener("hashchange",queueRouteRestore);
   window.addEventListener("popstate",queueRouteRestore);
@@ -2341,50 +2391,73 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     };
   }
 
-  // ============ SEARCH ============
-  $("gsearch").onkeydown=e=>{if(e.key==="Enter"){$("peopleSearch").value=$("gsearch").value;nav("discover");setTimeout(()=>$("searchPeopleBtn").click(),200)}};
+  // ============ SEARCH (V76: resilient member/name/ID search) ============
+  const runGlobalSearch=()=>{
+    const value=($("gsearch")?.value||"").trim();
+    if(!value)return;
+    $("peopleSearch").value=value;
+    nav("discover");
+    setTimeout(()=>$("searchPeopleBtn")?.click(),250);
+  };
+  $("gsearch").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();runGlobalSearch()}};
   $("searchPeopleBtn").onclick=async()=>{
-    const q=$("peopleSearch").value.trim();const box=$("peopleResults");
-    box.innerHTML='<div class="empty"><div class="spinner"></div></div>';
-    if(!q){box.innerHTML='<div class="empty"><div class="ic">🔍</div><h3>اكتب للبحث</h3></div>';return}
-    const isTag=q.startsWith("#");
-    const isId=/^\d+$/.test(q)||q.startsWith("#")&&/^\d+$/.test(q.slice(1));
+    const q=($("peopleSearch")?.value||"").trim();const box=$("peopleResults");
+    if(!box)return;
+    box.innerHTML='<div class="empty"><div class="spinner"></div><p>جاري البحث...</p></div>';
+    if(!q){box.innerHTML='<div class="empty"><div class="ic">🔍</div><h3>اكتب الاسم أو رقم ID</h3></div>';return}
+    const isTag=q.startsWith("#")&&!/^#\d+$/.test(q);
+    const idText=q.replace(/^#/,"").trim();
+    const isId=/^\d+$/.test(idText);
     let html="";
-    if(isTag&&!isId){
+    if(isTag){
       const tag=q.slice(1).toLowerCase();
       const r=await db.from("posts").select("id,user_id,content,image_url,created_at").contains("hashtags",[tag]).eq("is_deleted",false).order("created_at",{ascending:false}).limit(30);
-      if(r.data.length){
+      if(r.error){console.error("Hashtag search:",r.error);box.innerHTML='<div class="empty"><h3>تعذر البحث عن الهاشتاج</h3><p>جرّب مرة تانية.</p></div>';return}
+      if((r.data||[]).length){
         const uids=[...new Set(r.data.map(x=>x.user_id))];
         const pr=await db.from("profiles").select("id,display_name,serial,level").in("id",uids);
         const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
         html+=`<h3 style="margin-bottom:10px">#${esc(tag)}</h3>`;
-        html+=r.data.map(p=>{const pp=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><div class="postname">${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
+        html+=r.data.map(p=>{const pp=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${esc((pp.display_name||"ع").slice(0,1))}</div><div class="grow"><div class="postname clickable" data-view="${esc(p.user_id)}">${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${esc(pp.serial??0)}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
       } else html='<div class="empty"><div class="ic">🔍</div><h3>لا نتائج لهذا الهاشتاج</h3></div>';
-      box.innerHTML=html;return;
+      box.innerHTML=html;
+      box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>nav("profile",b.dataset.view));
+      return;
     }
-    let r=db.from("profiles").select("id,display_name,serial,bio,level,country,last_seen").limit(30);
-    if(isId) r=r.eq("serial",parseInt(q.replace("#","")));
-    else r=r.ilike("display_name","%"+q+"%");
-    const res=await r;
-    if(res.data.length){
-      const ids=res.data.map(x=>x.id);
+    // Member lookup is kept separate from post-content lookup so a numeric ID
+    // is never mistaken for a text search, and database errors are visible.
+    let memberQuery=db.from("profiles").select("id,display_name,serial,bio,level,country,last_seen").limit(30);
+    if(isId) memberQuery=memberQuery.eq("serial",Number(idText));
+    else memberQuery=memberQuery.ilike("display_name",`%${q.replace(/[%,]/g," ")}%`);
+    const res=await memberQuery;
+    if(res.error){
+      console.error("Member search:",res.error);
+      box.innerHTML='<div class="empty"><div class="ic">⚠️</div><h3>البحث عن الأعضاء لم يكتمل</h3><p>حصل خطأ في قراءة بيانات الأعضاء. جرّب تاني، ولو استمرت المشكلة ابعتلي صورة رسالة الخطأ من وحدة التحكم.</p></div>';
+      return;
+    }
+    const members=res.data||[];
+    if(members.length){
+      const ids=members.map(x=>x.id);
       const rl=await db.from("user_roles").select("user_id,role").in("user_id",ids);
       const rmap={};(rl.data||[]).forEach(x=>rmap[x.user_id]=x.role);
       html+='<h3 style="margin-bottom:10px">👥 أعضاء</h3>';
-      html+=res.data.map(p=>{const c=cByCode(p.country);return `<div class="chip clickable" data-view="${p.id}"><div class="avatar sm">${esc(p.display_name[0])}</div><div class="grow"><b>${esc(p.display_name)} ${rBadge(rmap[p.id]||"member")} ${lBadge(p.level)} <span class="muted tiny">#${p.serial}</span></b><div class="tiny muted">${c?c[1]+" "+c[2]:""}</div></div><button class="soft">عرض</button></div>`}).join("");
+      html+=members.map(p=>{const c=cByCode(p.country);return `<div class="chip clickable" data-view="${esc(p.id)}"><div class="avatar sm">${esc((p.display_name||"ع").slice(0,1))}</div><div class="grow"><b>${esc(p.display_name||"عضو")} ${rBadge(rmap[p.id]||"member")} ${lBadge(p.level)} <span class="muted tiny">#${esc(p.serial??"")}</span></b><div class="tiny muted">${c?c[1]+" "+c[2]:""}</div></div><button class="soft" type="button">عرض</button></div>`}).join("");
     }
-    const pr=await db.from("posts").select("id,user_id,content,image_url,created_at").ilike("content","%"+q+"%").eq("is_deleted",false).order("created_at",{ascending:false}).limit(15);
-    if(pr.data.length){
-      const uids=[...new Set(pr.data.map(x=>x.user_id))];
-      const pp=await db.from("profiles").select("id,display_name,serial,level").in("id",uids);
-      const pm={};(pp.data||[]).forEach(x=>pm[x.id]=x);
-      html+='<h3 style="margin:16px 0 10px">📝 منشورات</h3>';
-      html+=pr.data.map(p=>{const p2=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${esc(p2.display_name[0])}</div><div class="grow"><div class="postname">${esc(p2.display_name)} <span class="muted tiny">#${p2.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
+    // Search posts only for ordinary text, not numeric member IDs.
+    if(!isId){
+      const pr=await db.from("posts").select("id,user_id,content,image_url,created_at").ilike("content",`%${q.replace(/[%,]/g," ")}%`).eq("is_deleted",false).order("created_at",{ascending:false}).limit(15);
+      if(!pr.error&&(pr.data||[]).length){
+        const uids=[...new Set(pr.data.map(x=>x.user_id))];
+        const pp=await db.from("profiles").select("id,display_name,serial,level").in("id",uids);
+        const pm={};(pp.data||[]).forEach(x=>pm[x.id]=x);
+        html+='<h3 style="margin:16px 0 10px">📝 منشورات</h3>';
+        html+=pr.data.map(p=>{const p2=pm[p.user_id]||{display_name:"عضو",level:1,serial:0};return `<div class="post"><div class="posthead"><div class="avatar sm">${esc((p2.display_name||"ع").slice(0,1))}</div><div class="grow"><div class="postname clickable" data-view="${esc(p.user_id)}">${esc(p2.display_name)} <span class="muted tiny">#${esc(p2.serial??0)}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div></div><div class="postbody">${renderText(p.content)}</div></div>`}).join("");
+      }
     }
-    if(!html) html='<div class="empty"><div class="ic">🔍</div><h3>لا نتائج</h3></div>';
+    if(!html) html=isId?'<div class="empty"><div class="ic">🔍</div><h3>مش لاقي عضو برقم ID ده</h3><p>اتأكد من الرقم وجرب من غير علامة # كمان.</p></div>':'<div class="empty"><div class="ic">🔍</div><h3>لا توجد نتائج</h3><p>جرّب جزءًا أوضح من الاسم.</p></div>';
     box.innerHTML=html;
-    box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.view;nav("profile",b.dataset.view)});
-    box.querySelectorAll(".hashtag").forEach(h=>h.onclick=()=>{ $("peopleSearch").value="#"+h.dataset.tag; $("searchPeopleBtn").click(); });
+    box.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>nav("profile",b.dataset.view));
+    box.querySelectorAll(".hashtag").forEach(h=>h.onclick=()=>{$("peopleSearch").value="#"+h.dataset.tag;$("searchPeopleBtn").click()});
   };
   $("peopleSearch").onkeydown=e=>{if(e.key==="Enter")$("searchPeopleBtn").click()};
 
@@ -2474,6 +2547,12 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     const renderSeq=++profileRenderSeq;
     const isCurrentProfile=()=>renderSeq===profileRenderSeq&&currentRoute?.page==="profile"&&String(currentRoute.id||me?.id||"")===uid&&activeProfileUid()===uid;
     const profilePage=$("p-profile");
+    let targetPrivacy=uid===String(me.id)?(priv||{}):{};
+    if(uid!==String(me.id)){
+      try{const ps=await db.from("privacy_settings").select("profile_visibility,show_friends").eq("user_id",uid).maybeSingle();if(!isCurrentProfile())return;if(!ps.error&&ps.data)targetPrivacy=ps.data;}
+      catch(e){console.warn("Profile visibility preferences:",e)}
+    }
+    if(!isCurrentProfile())return;
     // Reset stale profile UI before any async request; never leave the previous member visible.
     document.querySelectorAll("#p-profile [data-pt]").forEach(tab=>tab.classList.remove("hidden"));
     if(uid!==String(me.id)){
@@ -2516,7 +2595,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         // bio, cover, showcase, featured friends, gifts, wallet, or messaging actions.
         let publicIdentity=null;
         try{
-          const basic=await db.from("profiles").select("id,display_name,level,birth_date,avatar_url").eq("id",uid).maybeSingle();
+          const basic=await db.from("profiles").select("id,display_name,level,birth_date,avatar_url,cover_url,country,marital_status").eq("id",uid).maybeSingle();
           if(!basic.error)publicIdentity=basic.data;
         }catch(e){console.warn("Private profile public identity unavailable:",e)}
         if(!isCurrentProfile())return;
@@ -2525,7 +2604,13 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         setAv($("profileAv"),publicName,publicIdentity?.avatar_url||null);
         $("profileTitle").textContent=publicName;
         $("profileRoleLine").innerHTML=lBadge(publicLevel);
+        const privateHead=$("p-profile")?.querySelector(".phead");
+        if(privateHead){privateHead.dataset.vipTier="none";privateHead.dataset.rankRole="member"}
+        const privateCover=$("p-profile")?.querySelector(".pcover");
+        if(privateCover){const coverUrl=publicIdentity?.cover_url||null;privateCover.style.setProperty("background-image",coverUrl?`linear-gradient(0deg,#0002,#0000),url(${JSON.stringify(coverUrl)})`:"linear-gradient(125deg,#5e4acb,#a06bd7,#e8a8d3)","important");privateCover.style.backgroundSize="cover";privateCover.style.backgroundPosition="center"}
+        show("profileCoverControls",false);
         let publicFacts="";
+        const publicCountry=cByCode(publicIdentity?.country);if(publicCountry)publicFacts+=`<span class="profile-fact profile-fact-country">${esc(publicCountry[2])}</span>`;
         if(publicIdentity?.birth_date){
           const bp=String(publicIdentity.birth_date).slice(0,10).split("-").map(Number);
           if(bp.length===3&&bp.every(Number.isFinite)){
@@ -2534,17 +2619,20 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
             if(age>=0&&age<=120)publicFacts=`<span class="profile-fact profile-fact-age"><strong>${age} سنة</strong></span>`;
           }
         }
+        const publicMarital={single:"أعزب",married:"متزوج",engaged:"مخطوب",divorced:"مطلق",widowed:"أرمل"}[publicIdentity?.marital_status];
+        if(publicMarital)publicFacts+=`<span class="profile-fact profile-fact-marital"><strong>${publicMarital}</strong></span>`;
         $("profileDetails").innerHTML=publicFacts;
         $("profileDetails").classList.toggle("hidden",!publicFacts);
-        $("profileMeta").textContent="ملف شخصي خاص";
+        $("profileMeta").textContent="الملف الشخصي · خصوصية مفعّلة";
         $("profileBio").textContent="";$("profileBio").classList.add("hidden");
         $("profileAboutTab").classList.add("hidden");
         $("profileFeaturedFriends").innerHTML="";$("profileFeaturedFriends").classList.add("hidden");
         $("profileShowcase").innerHTML="";$("profileShowcase").classList.add("hidden");
-        const cover=$("p-profile")?.querySelector(".pcover");if(cover)cover.style.backgroundImage="none";
-        document.querySelectorAll("#p-profile [data-pt]").forEach(tab=>tab.classList.add("hidden"));
+        // Keep the member's public cover visible on private profiles; only private content is withheld.
+        document.querySelectorAll("#p-profile [data-pt]").forEach(tab=>tab.classList.toggle("hidden",tab.dataset.pt!=="posts"));
+        $("profileFriendsTab")?.classList.add("hidden");
         $("profileActions").innerHTML=requestAction;
-        $("profileContent").innerHTML=`<div class="profile-private-state"><div class="profile-private-lock">🔒</div><h3>هذا الملف الشخصي خاص</h3><p>تقدر تشوف الاسم والعمر والمستوى فقط. المنشورات والتفاصيل والرسائل خاصة بصاحب الحساب، ومش هتظهر إلا بعد قبول طلب الصداقة.</p><span class="private-note">✦ المحتوى والرسائل محميان بالخصوصية</span></div>`;
+        $("profileContent").innerHTML=`<section class="profile-private-feed" aria-label="المنشورات محمية بالخصوصية"><div class="private-feed-icon">🔒</div><div class="private-feed-copy"><strong>حساب خاص</strong><span>المنشورات والمحتوى الشخصي للأصدقاء المقبولين فقط. ابعت طلب صداقة عشان تقدر تشوف المحتوى بعد القبول.</span><span class="private-feed-tag">✦ الخصوصية مفعّلة</span></div></section>`;
         if($("privateProfileFriendBtn"))$("privateProfileFriendBtn").onclick=()=>sendFriendReq(uid);
         if($("privateProfileAcceptBtn"))$("privateProfileAcceptBtn").onclick=async()=>{const relation=await db.from("friendships").select("id").or(`and(requester.eq.${me.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${me.id})`).maybeSingle();if(relation.error||!relation.data)return toast("تعذر العثور على طلب الصداقة");const accepted=await db.from("friendships").update({status:"accepted"}).eq("id",relation.data.id);if(accepted.error)return toast("تعذر قبول طلب الصداقة: "+accepted.error.message);toast("تم قبول طلب الصداقة");renderProfile(uid);loadCounts()};
         return;
@@ -2672,7 +2760,10 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       if($("ownerEntranceProfileBtn"))$("ownerEntranceProfileBtn").onclick=()=>openEntranceManager(uid,name,vip);
       if($("ownerShowcaseProfileBtn"))$("ownerShowcaseProfileBtn").onclick=()=>openShowcaseManager(uid);
     }
-    document.querySelectorAll("[data-pt]").forEach(b=>{b.classList.toggle("active",b.dataset.pt===pTab);b.onclick=()=>{pTab=b.dataset.pt;renderProfile()}});
+    const showFriendsTab=targetPrivacy.profile_visibility!=="private"&&targetPrivacy.show_friends!==false;
+    if($("profileFriendsTab"))$("profileFriendsTab").classList.toggle("hidden",!showFriendsTab);
+    document.querySelectorAll("[data-pt]").forEach(b=>{if(b.dataset.pt==="friends"&&!showFriendsTab)return;b.classList.toggle("active",b.dataset.pt===pTab);b.onclick=()=>{pTab=b.dataset.pt;renderProfile()}});
+    if(pTab==="friends"&&!showFriendsTab)pTab="posts";
     const cc=$("profileContent");
     if(pTab==="wallet"){await renderWallet(uid);return}
     if(pTab==="posts"){
@@ -2690,6 +2781,16 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       let senderMap={};
       if(senders.length){const sr=await db.from("profiles").select("id,display_name,avatar_url").in("id",senders);if(!isCurrentProfile())return;(sr.data||[]).forEach(x=>senderMap[x.id]=x)}
       cc.innerHTML=`<div class="panel gift-wall-head"><div class="gift-wall-icon">🎁</div><div><h3>جدار الهدايا</h3><p class="tiny muted">الهدايا اللي وصلت ${uid===me.id?"لك":"لـ "+esc(name)} في لمتنا</p></div><span class="gift-count">${rows.length} هدية</span></div>${rows.length?`<div class="gift-wall">${rows.map((g,i)=>{const sender=senderMap[g.from_user_id]||{display_name:"عضو من لمتنا"};const detail=String(g.note||"");const emoji=(detail.match(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/u)||["🎁"])[0];return `<article class="received-gift" style="--gift-delay:${Math.min(i,12)*45}ms"><div class="received-gift-art gift-art-premium"><span>${esc(emoji)}</span><i>✦</i><b>✧</b></div><div class="received-gift-info"><b>${esc(detail.replace(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/gu,"").trim()||"هدية جميلة")}</b><span>من ${esc(sender.display_name||"عضو")}</span><small>${fmt(g.created_at)}</small></div><strong>+${Number(g.amount||0)} 🪙</strong></article>`}).join("")}</div>`:'<div class="panel empty"><div class="ic">🎁</div><h3>لسه مفيش هدايا</h3><p>الهدايا اللي توصلك هتظهر هنا بشكل مرتب ومتحرك.</p></div>'}`;
+    }else if(pTab==="friends"){
+      if(!showFriendsTab){cc.innerHTML="";return}
+      const fr=await db.from("friendships").select("requester,addressee").eq("status","accepted").or(`requester.eq.${uid},addressee.eq.${uid}`);
+      if(!isCurrentProfile())return;
+      if(fr.error){cc.innerHTML='<div class="panel empty"><h3>تعذر تحميل الأصدقاء</h3><p>حاول مرة أخرى بعد قليل.</p></div>';return}
+      const friendIds=[...new Set((fr.data||[]).map(x=>x.requester===uid?x.addressee:x.requester))];
+      let friendProfiles=[];
+      if(friendIds.length){const fp=await db.from("profiles").select("id,display_name,avatar_url,level,serial").in("id",friendIds).order("display_name");if(!isCurrentProfile())return;if(fp.error){cc.innerHTML='<div class="panel empty">تعذر تحميل قائمة الأصدقاء.</div>';return}friendProfiles=fp.data||[]}
+      cc.innerHTML=`<section class="profile-friends-wrap"><header class="profile-friends-heading"><div><strong>أصدقاء ${esc(name)}</strong><span>${friendProfiles.length} صديق</span></div><b>👥</b></header>${friendProfiles.length?`<div class="profile-friends-grid">${friendProfiles.map(f=>`<button type="button" class="profile-friend-card" data-friend-id="${esc(f.id)}"><span class="avatar">${f.avatar_url?`<img src="${esc(f.avatar_url)}" alt="" loading="lazy">`:esc((f.display_name||"ع").slice(0,1))}</span><strong>${esc(f.display_name||"عضو")}</strong><small>المستوى ${Number(f.level||1)} · #${esc(f.serial??"")}</small></button>`).join("")}</div>`:'<div class="empty"><div class="ic">👥</div><h3>لسه مفيش أصدقاء ظاهرين</h3></div>'}</section>`;
+      cc.querySelectorAll("[data-friend-id]").forEach(btn=>btn.onclick=()=>{pTarget=btn.dataset.friendId;nav("profile",btn.dataset.friendId)});
     }else if(pTab==="stats"){
       const pc=await db.from("posts").select("id",{count:"exact",head:true}).eq("user_id",uid).eq("is_deleted",false);
       if(!isCurrentProfile())return;
@@ -3763,7 +3864,9 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     $("sCountry").value=prof.country||"";
     $("sMarital").value=prof.marital_status||"";
     $("sBirth").value=prof.birth_date||"";
-    if(priv){$("privFr").value=priv.allow_friend_requests;$("privMsg").value=priv.allow_messages}
+    if(priv){$("privFr").value=priv.allow_friend_requests||"everyone";$("privMsg").value=priv.allow_messages||"everyone";if($("showFriends"))$("showFriends").value=String(priv.show_friends!==false)}
+    const authEmail=me?.email||"";if($("accountCurrentEmail"))$("accountCurrentEmail").value=authEmail;if($("accountEmailStatus"))$("accountEmailStatus").textContent=me?.email_confirmed_at?"✓ البريد مؤكد":"قد يحتاج البريد إلى تأكيد";
+    show("ownerSettingsPanel",role==="owner");
     document.querySelectorAll(".themeBtn").forEach(b=>{b.classList.toggle("soft",b.dataset.t===localStorage.getItem("theme"));b.classList.toggle("outline",b.dataset.t!==localStorage.getItem("theme"))});
   }
   $("uploadAvatarBtn").onclick=async()=>{
@@ -3795,8 +3898,29 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     prof=r.data;$("saveMsg").textContent="تم الحفظ ✅";setAv($("composerAv"),dn);
     setTimeout(()=>$("saveMsg").textContent="",2000);
   };
+  $("changeAccountEmailBtn").onclick=async()=>{
+    const email=$("accountNewEmail").value.trim().toLowerCase(),msg=$("accountSecurityMsg"),btn=$("changeAccountEmailBtn");
+    if(!email||!/^\S+@\S+\.\S+$/.test(email)){msg.textContent="اكتب بريدًا إلكترونيًا صحيحًا.";return}
+    if(email===(me?.email||"").toLowerCase()){msg.textContent="ده نفس البريد الحالي.";return}
+    btn.disabled=true;msg.textContent="جارٍ إرسال طلب تغيير البريد…";
+    try{const {data,error}=await db.auth.updateUser({email});if(error)throw error;msg.textContent="تم إرسال طلب تغيير البريد. افتح رسالة التأكيد في البريد الجديد، وقد تحتاج أيضًا لتأكيد البريد القديم حسب إعدادات Supabase.";if(data?.user)me={...me,...data.user};$("accountNewEmail").value="";}
+    catch(e){msg.textContent="تعذر تغيير البريد: "+(e.message||"خطأ غير معروف")}
+    finally{btn.disabled=false}
+  };
+  $("changeAccountPasswordBtn").onclick=async()=>{
+    const pass=$("accountNewPassword").value,confirmPass=$("accountConfirmPassword").value,msg=$("accountSecurityMsg"),btn=$("changeAccountPasswordBtn");
+    if(pass.length<8){msg.textContent="كلمة المرور لازم تكون 8 أحرف على الأقل.";return}
+    if(pass!==confirmPass){msg.textContent="تأكيد كلمة المرور غير مطابق.";return}
+    btn.disabled=true;msg.textContent="جارٍ تحديث كلمة المرور…";
+    try{const {error}=await db.auth.updateUser({password:pass});if(error)throw error;$("accountNewPassword").value="";$("accountConfirmPassword").value="";msg.textContent="تم تحديث كلمة المرور بنجاح.";toast("تم تغيير كلمة المرور بنجاح")}
+    catch(e){msg.textContent="تعذر تحديث كلمة المرور: "+(e.message||"خطأ غير معروف")}
+    finally{btn.disabled=false}
+  };
+  $("ownerOpenAdminBtn")?.addEventListener("click",()=>nav("admin"));
+  $("ownerOpenDeputyBtn")?.addEventListener("click",()=>{nav("admin");setTimeout(()=>$("seniorOfficePanel")?.scrollIntoView({behavior:"smooth",block:"start"}),180)});
+
   $("savePrivacyBtn").onclick=async()=>{
-    const payload={profile_visibility:$("profileVisibility")?.value||"public",allow_friend_requests:$("privFr").value,allow_messages:$("privMsg").value,updated_at:new Date().toISOString()};
+    const payload={profile_visibility:$("profileVisibility")?.value||"public",allow_friend_requests:$("privFr").value,allow_messages:$("privMsg").value,show_friends:$("showFriends")?.value!=="false",updated_at:new Date().toISOString()};
     const status=$("privMsgOut");const button=$("savePrivacyBtn");
     button.disabled=true;if(status)status.textContent="جارٍ حفظ إعدادات الخصوصية…";
     try{
