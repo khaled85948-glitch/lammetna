@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lammetna-v57.0';
+const CACHE_NAME = 'lammetna-v59.0';
 const CORE = ['./', './index.html', './version.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -13,9 +13,12 @@ self.addEventListener('message', event => {
 });
 self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  const url = new URL(req.url);
-  const isShell = url.pathname.endsWith('/index.html') || url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/');
+  if (req.method !== 'GET') return;
+  const requestUrl = req.url;
+  const originPrefix = self.location.origin + '/';
+  if (requestUrl !== self.location.origin && !requestUrl.startsWith(originPrefix)) return;
+  const path = requestUrl.split('?')[0].split('#')[0];
+  const isShell = path.endsWith('/index.html') || path.endsWith('/version.json') || path.endsWith('/sw.js') || path.endsWith('/');
   if (isShell) {
     event.respondWith(fetch(req, { cache: 'no-store' }).then(response => {
       if (response && response.ok) caches.open(CACHE_NAME).then(cache => cache.put(req, response.clone()));
