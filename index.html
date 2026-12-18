@@ -1740,7 +1740,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="76.0.0";
+  const APP_BUILD_VERSION="77.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -2058,6 +2058,8 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       try{const own=await db.rpc("is_owner",{uid:me.id});if(own.data===true)role="owner";}catch(ownerCheckError){console.error("فشل فحص is_owner:",ownerCheckError)}
       try{const deputyInfo=await db.rpc("lammetna_get_public_deputy_badge");if(!deputyInfo.error&&deputyInfo.data){platformDeputyId=deputyInfo.data.deputy_id||null;deputyDisplayTitle=deputyInfo.data.display_title||"أميرة الشات"}}catch(deputyInfoError){console.warn("تعذر تحميل علامة أميرة الشات:",deputyInfoError)}
       try{const office=await db.rpc("lammetna_get_platform_deputy");if(!office.error&&office.data){primaryOwnerId=office.data.primary_owner_id||null;isPrimaryOwner=primaryOwnerId===me.id;platformDeputyId=office.data.deputy_id||platformDeputyId;deputyDisplayTitle=office.data.display_title||deputyDisplayTitle}}catch(_officeError){}
+      // The appointed deputy receives admin UI access, never the primary-owner role.
+      if(platformDeputyId===me.id&&role!=="owner")role="admin";
       const isAdmin=role==="owner"||role==="admin";
       show("navAdmin",isAdmin);
       let pr=await db.from("privacy_settings").select("*").eq("user_id",me.id).maybeSingle();
@@ -2426,10 +2428,10 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     }
     // Member lookup is kept separate from post-content lookup so a numeric ID
     // is never mistaken for a text search, and database errors are visible.
-    let memberQuery=db.from("profiles").select("id,display_name,serial,bio,level,country,last_seen").limit(30);
-    if(isId) memberQuery=memberQuery.eq("serial",Number(idText));
-    else memberQuery=memberQuery.ilike("display_name",`%${q.replace(/[%,]/g," ")}%`);
-    const res=await memberQuery;
+    const res=await db.rpc("lammetna_search_members",{
+      p_query:isId?null:q.replace(/[%,]/g," "),
+      p_serial:isId?Number(idText):null
+    });
     if(res.error){
       console.error("Member search:",res.error);
       box.innerHTML='<div class="empty"><div class="ic">⚠️</div><h3>البحث عن الأعضاء لم يكتمل</h3><p>حصل خطأ في قراءة بيانات الأعضاء. جرّب تاني، ولو استمرت المشكلة ابعتلي صورة رسالة الخطأ من وحدة التحكم.</p></div>';
@@ -2595,7 +2597,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         // bio, cover, showcase, featured friends, gifts, wallet, or messaging actions.
         let publicIdentity=null;
         try{
-          const basic=await db.from("profiles").select("id,display_name,level,birth_date,avatar_url,cover_url,country,marital_status").eq("id",uid).maybeSingle();
+          const basic=await db.rpc("lammetna_get_public_profile_card",{p_profile_id:uid});
           if(!basic.error)publicIdentity=basic.data;
         }catch(e){console.warn("Private profile public identity unavailable:",e)}
         if(!isCurrentProfile())return;
@@ -3055,10 +3057,9 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       const conversations=r.data||[];
       if(!conversations.length){box.innerHTML='<div class="empty"><div class="ic">✉️</div><h3>لا توجد محادثات</h3><p>ابدأ محادثة من ملف أحد الأعضاء.</p></div>';return}
       const ids=[...new Set(conversations.map(c=>c.user1===me.id?c.user2:c.user1).filter(Boolean))];
-      let profiles={data:[]};
-      if(ids.length){profiles=await db.from("profiles").select("id,display_name,serial,level,last_seen,presence_hidden,avatar_url").in("id",ids);if(profiles.error)throw profiles.error;}
+      const profileCards=await Promise.all(ids.map(async id=>{const card=await db.rpc("lammetna_get_chat_member_card",{p_user_id:id});if(card.error)throw card.error;return card.data;}));
       if(seq!==privateListSeq||currentRoute?.page!=="messages")return;
-      const pm={};(profiles.data||[]).forEach(x=>pm[x.id]=x);
+      const pm={};profileCards.filter(Boolean).forEach(x=>pm[x.id]=x);
       const convIds=conversations.map(c=>c.id);
       let unreadByConv={};
       if(convIds.length){
@@ -3113,14 +3114,8 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         if(!c.data)throw new Error("المحادثة غير موجودة أو لا تملك صلاحية الوصول إليها.");
         oth=c.data.user1===me.id?c.data.user2:c.data.user1;
       }
-      if(!await canAccessMemberContent(oth)){
-        if(seq!==privateOpenSeq)return;
-        if(convSub){db.removeChannel(convSub);convSub=null}curConv=null;privateMessageSeq++;
-        nav("profile",oth);
-        toast("هذا الحساب خاص. الرسائل متاحة بعد قبول طلب الصداقة فقط.");
-        return;
-      }
-      const p=await db.from("profiles").select("display_name,serial,level,avatar_url").eq("id",oth).maybeSingle();
+      // Existing conversation access is participant-based, not profile-visibility-based.
+      const p=await db.rpc("lammetna_get_chat_member_card",{p_user_id:oth});
       if(p.error)throw p.error;
       if(seq!==privateOpenSeq||curConv!==cid)return;
       const pp=p.data||{display_name:"عضو"};
@@ -3160,10 +3155,9 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       if(seq!==privateMessageSeq||curConv!==cid)return;
       const messages=r.data||[];
       const ids=[...new Set(messages.map(x=>x.sender_id).filter(Boolean))];
-      const p=ids.length?await db.from("profiles").select("id,display_name,avatar_url").in("id",ids):{data:[],error:null};
-      if(p.error)throw p.error;
+      const senderCards=await Promise.all(ids.map(async id=>{const card=await db.rpc("lammetna_get_chat_member_card",{p_user_id:id});if(card.error)throw card.error;return card.data;}));
       if(seq!==privateMessageSeq||curConv!==cid)return;
-      const names={};(p.data||[]).forEach(x=>names[x.id]=x);
+      const names={};senderCards.filter(Boolean).forEach(x=>names[x.id]=x);if(prof)names[me.id]={id:me.id,display_name:prof.display_name||"أنت",avatar_url:prof.avatar_url||null};
       const vipMap=await readVipMap(ids);
       if(seq!==privateMessageSeq||curConv!==cid)return;
       box.innerHTML=messages.map(m=>{
@@ -3203,7 +3197,6 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     const cv=await db.from("private_conversations").select("*").eq("id",curConv).maybeSingle();
     if(cv.error||!cv.data)return toast("تعذر التحقق من المحادثة");
     const recipient=cv.data.user1===me.id?cv.data.user2:cv.data.user1;
-    if(!await canAccessMemberContent(recipient))return toast("هذا الحساب خاص. لا يمكن إرسال رسائل قبل قبول طلب الصداقة.");
     const r=await db.from("private_messages").insert({conversation_id:curConv,sender_id:me.id,content:c});
     if(r.error)return toast("خطأ: "+r.error.message);
     if(cv.data){const o=cv.data.user1===me.id?cv.data.user2:cv.data.user1;loadCounts()}
