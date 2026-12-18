@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lammetna-v61.0';
+const CACHE_NAME = 'lammetna-v62.0';
 const CORE = ['./', './index.html', './version.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
