@@ -107,10 +107,7 @@ textarea{min-height:80px;resize:vertical}
 @media(max-width:600px){.rooms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.room-cover{height:104px}.room-cover .flag{font-size:48px}.room-body{padding:10px}.room-body .rname{font-size:15px}.room-body .rdesc{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.room-body .rstats-mini{gap:6px;flex-wrap:wrap;font-size:10px}.room-body .row{gap:4px}.room-body .row button{padding:8px 5px;font-size:11px;min-width:0}}
 .room-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);cursor:pointer;transition:.2s;position:relative}
 .room-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,26,45,.15)}
-.room-cover{height:140px;background:var(--grad);display:grid;place-items:center;position:relative;overflow:hidden}.room-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.room-cover:has(>img)::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0001,#0007);z-index:1}.room-cover .flag{position:relative;z-index:2}.room-cover.pinned::after,.room-cover.locked::after{z-index:3}
-.room-cover .flag{font-size:70px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
-.room-cover.pinned::after{content:'📌';position:absolute;top:10px;right:10px;font-size:20px;background:rgba(255,255,255,.9);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
-.room-cover.locked::after{content:'🔒';position:absolute;top:10px;left:10px;font-size:20px;background:rgba(255,255,255,.9);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.room-cover{height:156px;background:var(--grad);display:block;position:relative;overflow:hidden}.room-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.room-cover .flag,.room-cover::before,.room-cover::after{display:none!important}
 .room-body{padding:14px 16px 16px}
 .room-body .rname{font-weight:900;font-size:18px;margin-bottom:4px;letter-spacing:-.3px}
 .room-body .rdesc{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
@@ -123,6 +120,7 @@ textarea{min-height:80px;resize:vertical}
 .room-page-cover .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 100%)}
 .room-page-cover .back-btn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.95);color:#171b2d;border-radius:12px;padding:8px 14px;font-weight:800;z-index:3;cursor:pointer}
 .room-page-cover .manage-btn{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);color:#171b2d;border-radius:12px;padding:8px 14px;font-weight:800;z-index:3;cursor:pointer}
+.room-page-cover .flag,.room-page-cover .overlay{display:none!important}.room-page-cover{background-size:cover!important;background-position:center!important}.room-page-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;padding:12px 18px 0}.room-page-actions .back-btn,.room-page-actions .manage-btn{position:static;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer}.room-page-actions .manage-btn.hidden{display:none!important}
 .room-page-head{padding:16px 20px;border-bottom:1px solid var(--line)}
 .room-page-head .rn{font-size:24px;font-weight:900;margin-bottom:6px}
 .room-page-head .rd{color:var(--muted);font-size:13px}
@@ -366,6 +364,21 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 @keyframes avatarLegend{50%{box-shadow:0 0 0 4px #ffb1e9,0 0 32px #ff65d5,0 0 55px #ffcf5caa}}
 @media(prefers-reduced-motion:reduce){.phead[data-vip-tier]::before,.phead[data-vip-tier] .pcover::before,#profileAv{animation:none!important}}
 
+
+/* V29 — VIP showcase wall and media gallery */
+.profile-showcase{margin:14px 0 16px;padding:14px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,var(--card),var(--soft));box-shadow:var(--sh);position:relative;overflow:hidden}
+.profile-showcase[data-vip-tier="gold"]{border:1px solid #e5b83f;background:linear-gradient(135deg,#fff6d9,#f4d47b22,#fffdf5)}
+.profile-showcase[data-vip-tier="ice"]{border:1px solid #8bdcf2;background:linear-gradient(135deg,#e6faff,#a8eaff22,#fff)}
+.profile-showcase[data-vip-tier="diamond"]{border:1px solid #b9a0ff;background:linear-gradient(135deg,#f1edff,#c9c0ff33,#fff)}
+.profile-showcase[data-vip-tier="legendary"]{border:1px solid #ed91d0;background:linear-gradient(135deg,#ffe8f7,#ffd66e22,#fff)}
+.profile-showcase-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.profile-showcase-title{font-weight:950}.profile-showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.profile-showcase-item{min-width:0;border-radius:15px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.profile-showcase-item img,.profile-showcase-item video{display:block;width:100%;max-height:340px;object-fit:cover;background:#111}.profile-showcase-item audio{display:block;width:calc(100% - 16px);margin:8px}.profile-showcase-caption{padding:8px 10px;font-size:12px;color:var(--muted)}.profile-showcase-empty{padding:12px;color:var(--muted);font-size:12px;text-align:center}
+
+
+/* ===== V30 ROOMS REDESIGN ===== */
+.rooms-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:25px 24px;margin:0 0 16px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle at 8% 12%,#8b5cf622,transparent 34%),radial-gradient(circle at 90% 90%,#06b6d422,transparent 34%),var(--card);box-shadow:0 12px 34px #0000000a}
+.rooms-hero-copy{min-width:0}.rooms-kicker{display:inline-block;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--brand);margin-bottom:7px}.rooms-hero h2{font-size:clamp(24px,4vw,34px)!important;font-weight:950!important;letter-spacing:-.7px}.rooms-hero p{font-size:13px;color:var(--muted);margin-top:5px}.rooms-hero-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.rooms-live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px #22c55e1c}.rooms-toolbar{display:flex;gap:10px;margin:0 0 16px}.rooms-search{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:0 14px;border:1px solid var(--line);border-radius:15px;background:var(--card)}.rooms-search span{font-size:23px;color:var(--muted)}.rooms-search input{border:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;min-width:0}.rooms-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:18px}.room-card{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 8px 26px #0000000a;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;cursor:pointer}.room-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px #00000014;border-color:var(--brand)}.room-card .room-cover{height:164px!important;border-radius:0!important;position:relative;overflow:hidden;background-color:var(--card2);background-image:linear-gradient(135deg,#7c3aed22,#06b6d422)}.room-card .room-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}.room-card:hover .room-cover img{transform:scale(1.045)}.room-body{padding:15px 16px 16px!important}.room-body .rname{font-size:18px!important;font-weight:900!important;letter-spacing:-.3px}.room-body .rdesc{font-size:12px!important;line-height:1.7;color:var(--muted);min-height:36px}.room-card-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 13px}.room-card-meta span{font-size:10px;padding:5px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}.room-card-meta .room-card-state{color:#16a34a;background:#16a34a12;border-color:#16a34a30}.room-card .row{gap:8px}.room-card .row button{border-radius:12px;min-height:40px}.room-card .row [data-open]{font-weight:850}.room-card .room-delete-btn{width:42px;flex:none}.room-page{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 16px 45px #0000000b}.room-page-cover{height:220px!important;border-radius:0!important;background-size:cover!important;background-position:center!important;position:relative}.room-page-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000000 45%,#00000038)}.room-page-actions{position:relative;z-index:1;margin-top:-56px;padding:0 18px 12px;display:flex;justify-content:space-between;align-items:center}.room-page-actions .back-btn,.room-page-actions .manage-btn{border-radius:12px;padding:9px 14px;background:#111827c9;color:#fff;backdrop-filter:blur(10px);border:1px solid #ffffff35;cursor:pointer}.room-page-head{padding:10px 22px 18px}.room-page-head .rn{font-size:clamp(23px,4vw,30px);font-weight:950;letter-spacing:-.6px}.room-page-head .rd{font-size:13px;color:var(--muted);margin-top:4px}.room-status-line{font-size:11px;color:var(--muted);margin-top:9px}.room-status-line span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card2)}.room-page-head .rstats{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.room-page-head .rstats span{padding:7px 11px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:11px}.room-mics{margin:0 18px 16px;padding:13px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--card2),var(--card))}.room-mic-seat{border-radius:14px!important;border:1px dashed var(--line)!important;background:var(--card)!important;min-height:84px}.room-body-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;padding:0 18px 18px}.room-chat-area{min-width:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background-color:var(--card2);background-size:cover;background-position:center}.room-chat-area .cbox{min-height:350px;max-height:62vh;padding:16px;background:linear-gradient(180deg,#ffffffa8,#ffffffd8)}[data-theme="dark"] .room-chat-area .cbox{background:linear-gradient(180deg,#111827aa,#111827e8)}.room-chat-area .cinput{padding:12px;border-top:1px solid var(--line);background:var(--card)}.room-chat-area .cinput input{border-radius:12px!important}.room-side{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card2);min-width:0}.room-side h4{font-size:13px;font-weight:900;margin-bottom:10px}.room-side .mini-chip{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:8px;margin-bottom:7px}.room-chat-area .msg{margin-bottom:13px}.room-chat-area .bub{border-radius:15px!important;box-shadow:0 3px 12px #0000000a}.room-chat-area .msg.me .bub{border-bottom-left-radius:5px!important}.room-chat-area .msg:not(.me) .bub{border-bottom-right-radius:5px!important}
+@media(max-width:760px){.rooms-hero{padding:18px;display:block;border-radius:19px}.rooms-hero-actions{margin-top:14px}.rooms-toolbar{gap:7px}.rooms-toolbar .outline{padding:8px 10px}.rooms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.room-card .room-cover{height:112px!important}.room-body{padding:10px!important}.room-body .rname{font-size:14px!important}.room-body .rdesc{font-size:10px!important;min-height:34px}.room-card-meta{gap:4px;margin:8px 0}.room-card-meta span{font-size:9px;padding:4px 6px}.room-card .row button{font-size:10px;padding:8px 5px;min-height:36px}.room-card .room-delete-btn{width:34px}.room-page{border-radius:18px}.room-page-cover{height:150px!important}.room-page-actions{padding:0 11px 8px;margin-top:-48px}.room-page-head{padding:8px 13px 14px}.room-body-grid{grid-template-columns:1fr;padding:0 10px 12px}.room-side{order:2}.room-chat-area .cbox{min-height:300px;max-height:55vh;padding:10px}.room-mics{margin:0 10px 12px;padding:8px}.room-mic-seat{min-height:72px!important}.room-page-head .rstats span{font-size:10px;padding:6px 8px}}
+
 </style>
 </head>
 <body>
@@ -468,13 +481,11 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       </section>
 
       <section id="p-rooms" class="page hidden">
-        <div class="row between" style="margin-bottom:16px">
-          <div>
-            <h2 style="font-size:22px;font-weight:900">الرومات</h2>
-            <p class="tiny muted" style="margin-top:4px">اختر روم وابدأ الدردشة</p>
-          </div>
-          <button class="soft hidden" id="newRoomBtn">+ روم</button>
+        <div class="rooms-hero">
+          <div class="rooms-hero-copy"><span class="rooms-kicker">LAMMETNA · COMMUNITY</span><h2>مساحات لمتنا</h2><p>اختار مجتمعك، ادخل وشارك الناس الكلام واللحظات.</p></div>
+          <div class="rooms-hero-actions"><span class="rooms-live-dot"></span><span id="roomsCount">تحميل الرومات…</span><button class="soft hidden" id="newRoomBtn">＋ إنشاء روم</button></div>
         </div>
+        <div class="rooms-toolbar"><div class="rooms-search"><span>⌕</span><input id="roomsSearch" type="search" placeholder="ابحث عن روم بالاسم أو الوصف…" autocomplete="off"></div><button class="outline" id="roomsRefreshBtn" type="button">↻ تحديث</button></div>
         <div id="roomCreateBox" class="panel hidden">
           <h3>إنشاء روم جديد</h3>
           <div class="row wrap">
@@ -495,15 +506,15 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 
       <section id="p-room" class="page hidden">
         <div class="room-page">
-          <div class="room-page-cover" id="roomPageCover">
-            <div class="overlay"></div>
-            <div class="flag" id="roomPageFlag">#</div>
+          <div class="room-page-cover" id="roomPageCover" aria-label="صورة الغرفة"></div>
+          <div class="room-page-actions">
             <div class="back-btn" id="roomBackBtn">← رجوع</div>
-            <div class="manage-btn hidden" id="roomManageBtn">⚙️ إدارة</div>
+            <div class="manage-btn hidden" id="roomManageBtn">إدارة الروم</div>
           </div>
           <div class="room-page-head">
             <div class="rn" id="roomPageName">اسم الروم</div>
             <div class="rd" id="roomPageDesc">الوصف</div>
+            <div class="room-status-line" id="roomStatusLine"><span>● مساحة مفتوحة للنقاش</span></div>
             <div class="rstats">
               <span>👥 <b id="rMem">0</b> عضو</span>
               <span>🛡️ <b id="rMod">0</b> مشرف</span>
@@ -635,6 +646,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
             <button data-pt="wallet">🪙 المحفظة</button>
           </div>
         </div>
+        <div id="profileShowcase" class="profile-showcase hidden"></div>
         <div id="profileContent"></div>
       </section>
 
@@ -730,7 +742,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
           <label class="label">رقم الإصدار الجديد</label><input id="releaseVersion" placeholder="مثال: 19.0.1" value="21.0.0">
           <label class="label">ملاحظات التحديث التي ستظهر للأعضاء</label><textarea id="releaseNotes" rows="3" placeholder="اكتب أهم التغييرات..."></textarea>
           <div class="row wrap" style="margin-top:10px"><button id="publishReleaseBtn">نشر الإصدار وإبلاغ الأعضاء</button><span id="releaseStatus" class="tiny muted"></span></div>
-          <div class="tiny muted">النشر هنا يعلن رقم الإصدار فقط. يجب رفع ملفات الإصدار الجديدة إلى GitHub Pages أولًا أو بالتزامن؛ لوحة المالك لا تستطيع وحدها استبدال ملفات الاستضافة.</div>
+          <div class="tiny muted">بعد رفع الملفات إلى GitHub Pages، ينشر هذا الخيار إعلان التحديث ويرسل إشعارًا داخل لمتنا للأعضاء. لا يرسل إشعار هاتف خارج التطبيق.</div>
         </div>
         <div class="stats">
           <div class="stat"><div class="ic">👥</div><b id="aMem">—</b><span>الأعضاء</span></div>
@@ -796,10 +808,10 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="27.0.0";
+  const APP_BUILD_VERSION="28.0.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
-  let pTarget=null,pTab="posts";
+  let pTarget=null,pTab="posts",profileRenderSeq=0; 
   let curRoom=null,roomSub=null;
   let curConv=null,convSub=null;
   let voiceRecorder=null,voiceChunks=[],voiceContext=null,voiceStartedAt=0,voiceTimer=null,voiceStream=null,voiceAutoStopped=false;
@@ -828,6 +840,8 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     vipRealtimeChannel=db.channel("lammetna-vip-live").on("postgres_changes",{event:"*",schema:"public",table:"member_vip"},async(payload)=>{
       const changed=payload.new?.user_id||payload.old?.user_id;
       if(!changed)return;
+      vipCache.delete(changed);
+      if(currentRoute?.page==="friends")loadFriends();
       if(currentRoute?.page==="profile"&&pTarget===changed)await renderProfile();
       if(currentRoute?.page==="rooms")await loadRooms();
       if(currentRoute?.page==="room")await loadRoomSide(curRoom);
@@ -835,7 +849,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
   }
   window.addEventListener("lammetna:vip-updated",()=>{if(currentRoute?.page==="profile")renderProfile();if(currentRoute?.page==="rooms")loadRooms();if(currentRoute?.page==="room"&&curRoom)loadRoomSide(curRoom)});
   async function readVip(uid){const r=await db.rpc("lammetna_get_member_vip",{p_user_id:uid});if(r.error){console.warn("VIP read:",r.error.message);return null}return r.data||null}
-  async function openVipManager(uid,name,current){if(role!=="owner")return toast("إدارة VIP للمالك الأعلى فقط");const tier=current?.tier||"";openModal(`<h3>✨ إدارة عضوية VIP</h3><p class="tiny muted">العضو: ${esc(name)}</p><label class="tiny muted">نوع العضوية</label><select id="vipTierModal" style="width:100%;padding:11px;border-radius:10px"><option value="">بدون عضوية / سحب</option><option value="gold">👑 ذهبي GOLD</option><option value="ice">❄️ ثلجي ICE</option><option value="diamond">💎 ماسي DIAMOND</option><option value="legendary">🌟 أسطوري LEGENDARY</option></select><label class="tiny muted">المدة بالأيام (اتركها 0 للدائمة)</label><input id="vipDaysModal" type="number" min="0" max="36500" value="30" placeholder="30"><div class="row" style="margin-top:12px"><button id="vipSaveModal">حفظ العضوية</button><button class="outline" id="vipCancelModal">إلغاء</button></div>`);$("vipTierModal").value=tier;$("vipCancelModal").onclick=closeModal;$("vipSaveModal").onclick=async()=>{const t=$("vipTierModal").value,d=Number($("vipDaysModal").value);if(!Number.isInteger(d)||d<0||d>36500)return toast("المدة لازم تكون رقم من 0 إلى 36500");const b=$("vipSaveModal");b.disabled=true;b.textContent="جارٍ الحفظ…";const r=await db.rpc("lammetna_set_member_vip",{p_user_id:uid,p_tier:t||null,p_days:d});if(r.error){b.disabled=false;b.textContent="حفظ العضوية";return toast("تعذر الحفظ: "+r.error.message)}closeModal();toast(t?"تم تحديث عضوية VIP ✨":"تم سحب عضوية VIP");await renderProfile();window.dispatchEvent(new CustomEvent("lammetna:vip-updated",{detail:{userId:uid}}))}}
+  async function openVipManager(uid,name,current){if(role!=="owner")return toast("إدارة VIP للمالك الأعلى فقط");const tier=current?.tier||"";openModal(`<h3>✨ إدارة عضوية VIP</h3><p class="tiny muted">العضو: ${esc(name)}</p><label class="tiny muted">نوع العضوية</label><select id="vipTierModal" style="width:100%;padding:11px;border-radius:10px"><option value="">بدون عضوية / سحب</option><option value="gold">👑 ذهبي GOLD</option><option value="ice">❄️ ثلجي ICE</option><option value="diamond">💎 ماسي DIAMOND</option><option value="legendary">🌟 أسطوري LEGENDARY</option></select><label class="tiny muted">المدة بالأيام (اتركها 0 للدائمة)</label><input id="vipDaysModal" type="number" min="0" max="36500" value="30" placeholder="30"><div class="row" style="margin-top:12px"><button id="vipSaveModal">حفظ العضوية</button><button class="outline" id="vipCancelModal">إلغاء</button></div>`);$("vipTierModal").value=tier;$("vipCancelModal").onclick=closeModal;$("vipSaveModal").onclick=async()=>{const t=$("vipTierModal").value,d=Number($("vipDaysModal").value);if(!Number.isInteger(d)||d<0||d>36500)return toast("المدة لازم تكون رقم من 0 إلى 36500");const b=$("vipSaveModal");b.disabled=true;b.textContent="جارٍ الحفظ…";const r=await db.rpc("lammetna_set_member_vip",{p_user_id:uid,p_tier:t||null,p_days:d});if(r.error){b.disabled=false;b.textContent="حفظ العضوية";return toast("تعذر الحفظ: "+r.error.message)}vipCache.delete(uid);closeModal();toast(t?"تم تحديث عضوية VIP ✨":"تم سحب عضوية VIP");await renderProfile();window.dispatchEvent(new CustomEvent("lammetna:vip-updated",{detail:{userId:uid}}))}}
 
   async function openProfileArtManager(uid,name){
     if(role!=="owner")return toast("تخصيص صور الأعضاء للمالك الأعلى فقط");
@@ -896,6 +910,19 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
   }
   async function loadCentralBranding(){
     try{const r=await db.from("app_settings").select("app_name,tagline,icon_url").eq("id","main").maybeSingle();if(r.error)throw r.error;if(r.data)applyBranding(r.data)}catch(e){console.warn("تعذر تحميل هوية التطبيق المركزية:",e)}
+  }
+  async function announceCurrentBuildToMembers(){
+    if(role!=="owner")return;
+    const notes="تحديث لمتنا 28.0.0: تنظيف صور الرومات، نقل أدوات الإدارة خارج الصور، وتحسين ظهور التحديثات. افتح المنصة واضغط تحديث التطبيق عند ظهور الشريط.";
+    try{
+      const current=await db.from("app_releases").select("version").eq("id","main").maybeSingle();
+      if(current.error)return;
+      if(current.data?.version&&!versionIsNewer(APP_BUILD_VERSION,current.data.version))return;
+      const saved=await db.from("app_releases").upsert({id:"main",version:APP_BUILD_VERSION,notes,published_at:new Date().toISOString(),published_by:me.id},{onConflict:"id"});
+      if(saved.error){console.warn("تعذر إعلان الإصدار تلقائيًا:",saved.error.message);return}
+      const members=await db.from("profiles").select("id");
+      for(const member of (members.data||[])){try{await notify(member.id,"broadcast",{text:"يتوفر تحديث جديد من لمتنا ("+APP_BUILD_VERSION+"). "+notes,release_version:APP_BUILD_VERSION})}catch(err){console.warn("release notification:",err)}}
+    }catch(err){console.warn("announce build:",err)}
   }
   async function checkRelease(){
     try{
@@ -1056,17 +1083,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
   $("logoutBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
   db.auth.onAuthStateChange(async(ev,s)=>{if(ev==="SIGNED_IN"&&s?.user&&!me){me=s.user;await enter()}if(ev==="SIGNED_OUT")location.reload()});
 
-  // ✅ الرومات الرسمية — 6 بس (تتعمل مرة واحدة)
-  async function ensureOfficialRooms(){
-    try{
-      const existing=await db.from("rooms").select("name").not("country_code","is",null);
-      const names=new Set((existing.data||[]).map(r=>r.name));
-      for(const [icon,name,country,color] of OFFICIAL_ROOMS){
-        if(names.has(name))continue;
-        await db.from("rooms").insert({name,description:`روم رسمي — ${country}`,created_by:me.id,owner_id:me.id,icon,country_code:country,is_pinned:true});
-      }
-    }catch(e){console.warn("official rooms:",e)}
-  }
+  // V29: لا تُنشأ الرومات المحذوفة تلقائيًا؛ إدارة إنشاء الرومات يدويًا من المالك.
 
   async function enter(){
     try{
@@ -1091,8 +1108,8 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       $("sCountry").innerHTML='<option value="">اختر</option>'+COUNTRIES.map(c=>`<option value="${c[0]}">${c[1]} ${c[2]}</option>`).join("");
       setTheme(localStorage.getItem("theme")||"light");
       show("auth",false);show("app",true);
-      await loadCentralBranding();startReleasePolling();
-      if(role==="owner"||role==="admin") await ensureOfficialRooms();
+      await loadCentralBranding();
+      if(role==="owner") await announceCurrentBuildToMembers();
       restoreFromHash();
       if(!location.hash||location.hash==="#/") nav("home",null,false);
       updateLevelCard();
@@ -1137,6 +1154,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     currentRoute={page,id};
     if(page==="profile"&&id) pTarget=id;
     else if(page!=="profile") pTarget=null;
+    profileRenderSeq++;
     if(page==="profile"&&!id) pTarget=null;
     const sw=()=>{
       document.querySelectorAll(".page").forEach(x=>{x.classList.add("hidden");x.classList.remove("page-leaving","page-entering")});
@@ -1396,16 +1414,45 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
   };
   $("peopleSearch").onkeydown=e=>{if(e.key==="Enter")$("searchPeopleBtn").click()};
 
+  // V29: owner-controlled media strip below every profile. GIF is silent; video may contain sound.
+  async function loadProfileShowcase(uid,vip){
+    const box=$("profileShowcase");if(!box)return;
+    const tier=(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()))?vip.tier:"none";
+    const rows=await db.from("member_profile_showcase").select("id,media_url,media_type,mime_type,title,created_at").eq("user_id",uid).eq("active",true).order("created_at",{ascending:false}).limit(12);
+    if(rows.error){console.warn("Profile showcase:",rows.error.message);box.classList.add("hidden");return}
+    const ownerCan=role==="owner";
+    const controls=ownerCan?`<button class="soft" id="manageShowcaseBtn">＋ إضافة محتوى متحرك</button>`:"";
+    const cards=(rows.data||[]).map(x=>{let media="";if(x.media_type==="video")media=`<video src="${esc(x.media_url)}" controls playsinline preload="metadata"></video>`;else if(x.media_type==="audio")media=`<audio src="${esc(x.media_url)}" controls preload="metadata"></audio>`;else media=`<img src="${esc(x.media_url)}" alt="" loading="lazy">`;return `<article class="profile-showcase-item">${media}${x.title?`<div class="profile-showcase-caption">${esc(x.title)}</div>`:""}${ownerCan?`<div style="padding:0 8px 8px;text-align:end"><button class="ghost tiny" data-showcase-del="${x.id}">إزالة</button></div>`:""}</article>`}).join("");
+    box.dataset.vipTier=tier;box.innerHTML=`<div class="profile-showcase-head"><div><div class="profile-showcase-title">${tier!=="none"?"✦ مساحة العضوية المميزة":"✦ مساحة العرض"}</div><div class="tiny muted">صور متحركة ومقاطع خاصة بالملف الشخصي</div></div>${controls}</div>${cards?`<div class="profile-showcase-grid">${cards}</div>`:`<div class="profile-showcase-empty">${ownerCan?"أضف GIF أو مقطع فيديو أو صوت ليظهر هنا أسفل الملف الشخصي.":"لا يوجد محتوى معروض حاليًا."}</div>`}`;
+    box.classList.remove("hidden");
+    if($("manageShowcaseBtn"))$("manageShowcaseBtn").onclick=()=>openShowcaseManager(uid);
+    box.querySelectorAll("[data-showcase-del]").forEach(b=>b.onclick=async()=>{if(role!=="owner")return; if(!confirm("إزالة هذا المحتوى من الملف الشخصي؟"))return;const d=await db.from("member_profile_showcase").delete().eq("id",b.dataset.showcaseDel);if(d.error)return toast("تعذر الحذف: "+d.error.message);toast("تمت إزالة المحتوى");loadProfileShowcase(uid,vip)});
+  }
+  async function openShowcaseManager(uid){
+    if(role!=="owner")return toast("الإضافة متاحة لمالك المنصة فقط");
+    openModal(`<h3>🎞️ إدارة مساحة العرض</h3><p class="tiny muted">GIF بدون صوت، أو فيديو MP4/WebM بالصوت والصورة، أو ملف صوتي.</p><label class="label">اختيار ملف</label><input id="showcaseFile" type="file" accept="image/gif,image/*,video/mp4,video/webm,audio/mpeg,audio/mp3,audio/ogg,audio/webm,audio/mp4"><label class="label">عنوان اختياري</label><input id="showcaseTitle" maxlength="100" placeholder="اكتب وصفًا قصيرًا"><div class="row" style="margin-top:12px"><button id="showcaseUploadBtn">رفع وإضافة</button><button class="outline" id="showcaseCancelBtn">إلغاء</button></div><p class="tiny muted">حد الصورة 12MB، الفيديو 30MB، الصوت 15MB.</p>`);
+    $("showcaseCancelBtn").onclick=closeModal;
+    $("showcaseUploadBtn").onclick=async()=>{const b=$("showcaseUploadBtn"),f=$("showcaseFile").files?.[0];if(!f)return toast("اختار ملف الأول");const type=f.type.startsWith("video/")?"video":f.type.startsWith("audio/")?"audio":f.type.startsWith("image/")?"image":"";if(!type)return toast("نوع الملف غير مدعوم");const max=type==="video"?30:type==="audio"?15:12;if(f.size>max*1024*1024)return toast(`حجم الملف أكبر من ${max} ميجابايت`);b.disabled=true;b.textContent="جارٍ الرفع…";let path="";try{const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"")||"bin";path=`${me.id}/profile-showcase/${uid}/${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;const up=await db.storage.from("media").upload(path,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;const url=db.storage.from("media").getPublicUrl(path).data.publicUrl;const saved=await db.from("member_profile_showcase").insert({user_id:uid,media_url:url,media_type:type,mime_type:f.type,title:$("showcaseTitle").value.trim()||null,created_by:me.id,active:true});if(saved.error)throw saved.error;closeModal();toast("تمت إضافة المحتوى للملف الشخصي");const vv=await readVip(uid);await loadProfileShowcase(uid,vv)}catch(e){console.error(e);b.disabled=false;b.textContent="رفع وإضافة";toast("تعذر الرفع أو الحفظ: "+(e.message||"خطأ"))}};
+  }
+
   // ============ PROFILE ============
   async function renderProfile(){
     const uid=pTarget||me.id;
+    const renderSeq=++profileRenderSeq;
+    const isCurrentProfile=()=>renderSeq===profileRenderSeq&&(pTarget||me.id)===uid;
+
     const p=uid===me.id?prof:(await db.from("profiles").select("*").eq("id",uid).maybeSingle()).data;
+    if(!isCurrentProfile())return;
     if(!p){$("profileContent").innerHTML='<div class="empty"><h3>لا يوجد مستخدم</h3></div>';return}
     const name=p.display_name||"عضو";
     const rl=uid===me.id?role:((await db.from("user_roles").select("role").eq("user_id",uid).maybeSingle()).data?.role||"member");
+    if(!isCurrentProfile())return;
     const vip=await readVip(uid);
+    if(!isCurrentProfile())return;
+    await loadProfileShowcase(uid,vip);
+    if(!isCurrentProfile())return;
     const profileHead=$("p-profile")?.querySelector(".phead");if(profileHead)profileHead.dataset.vipTier=(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()))?vip.tier:"none";
-    let profileArt=null;try{const ar=await db.from("member_profile_art").select("avatar_url,cover_url").eq("user_id",uid).maybeSingle();if(!ar.error)profileArt=ar.data}catch(e){console.warn("Profile art unavailable",e)}
+    let profileArt=null;try{const ar=await db.from("member_profile_art").select("avatar_url,cover_url").eq("user_id",uid).maybeSingle();if(!ar.error)profileArt=ar.data}catch(e){console.warn("Profile art unavailable",e)}if(!isCurrentProfile())return;
     const shownAvatar=profileArt?.avatar_url||p.avatar_url||null;
     setAv($("profileAv"),name,shownAvatar);applyVipAvatar($("profileAv"),vip);
     const cover=$("p-profile")?.querySelector(".pcover");if(cover){const coverUrl=profileArt?.cover_url||p.cover_url||null;cover.style.setProperty("background-image",coverUrl?`linear-gradient(0deg,#0002,#0000),url(${JSON.stringify(coverUrl)})`:"linear-gradient(125deg,#5e4acb,#a06bd7,#e8a8d3)","important");cover.style.backgroundSize="cover";cover.style.backgroundPosition="center";}
@@ -1425,7 +1472,8 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const act=$("profileActions");
     if(uid===me.id){
       const vipActive=!!(vip?.tier&&(!vip.expires_at||new Date(vip.expires_at)>new Date()));
-      const stealthRes=await db.rpc("lammetna_get_visit_stealth");
+      const stealthRes=await db.rpc("lammetna_get_visit_stealth");if(!isCurrentProfile())return;
+      if(!isCurrentProfile())return;
       const stealthOn=!stealthRes.error&&stealthRes.data===true;
       let selfTools='<div class="profile-art-admin">';
       if(role==="owner")selfTools+='<button class="soft" id="ownerProfileArtSelf">🎨 تخصيص مظهر حسابي</button>';
@@ -1437,10 +1485,13 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       if($("viewProfileVisitorsBtn"))$("viewProfileVisitorsBtn").onclick=async()=>{const b=$("viewProfileVisitorsBtn");b.disabled=true;const r=await db.rpc("lammetna_get_profile_visitors",{p_profile_id:me.id});b.disabled=false;if(r.error)return toast("تعذر تحميل الزوار: "+r.error.message);const data=r.data||{};const visits=Array.isArray(data.visits)?data.visits:[];openModal(`<h3>👁️ سجل زوار ملفك</h3><p class="tiny muted">إجمالي الزيارات: ${Number(data.total_visits||0)} — الزيارات المتخفية محسوبة دون كشف أصحابها.</p><div style="max-height:55vh;overflow:auto;margin-top:12px">${visits.map(v=>`<div class="chip"><div class="avatar sm">${esc((v.display_name||'ع').slice(0,1))}</div><div class="grow"><b>${esc(v.display_name||'عضو')}</b><div class="tiny muted">#${esc(v.serial||'')} · ${fmt(v.visited_at)}</div></div></div>`).join('')||'<div class="empty">لا توجد زيارات ظاهرة حتى الآن.</div>'}</div><button class="outline" id="closeVisitorsModal" style="margin-top:12px">إغلاق</button>`);$("closeVisitorsModal").onclick=closeModal};
     }
     if(uid!==me.id){
-      const fr=await db.from("friendships").select("*").or(`and(requester.eq.${me.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${me.id})`).maybeSingle();
+      const fr=await db.from("friendships").select("*").or(`and(requester.eq.${me.id},addressee.eq.${uid}),and(requester.eq.${uid},addressee.eq.${me.id})`).maybeSingle();if(!isCurrentProfile())return;
+      if(!isCurrentProfile())return;
       const f=fr.data;
-      const fo=await db.from("follows").select("*").eq("follower",me.id).eq("following",uid).maybeSingle();
-      const bl=await db.from("user_blocks").select("*").eq("blocker",me.id).eq("blocked",uid).maybeSingle();
+      const fo=await db.from("follows").select("*").eq("follower",me.id).eq("following",uid).maybeSingle();if(!isCurrentProfile())return;
+      if(!isCurrentProfile())return;
+      const bl=await db.from("user_blocks").select("*").eq("blocker",me.id).eq("blocked",uid).maybeSingle();if(!isCurrentProfile())return;
+      if(!isCurrentProfile())return;
       let html="";
       const protectedTarget=(rl==="owner"||rl==="admin");
       if(protectedTarget){
@@ -1483,28 +1534,32 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const cc=$("profileContent");
     if(pTab==="wallet"){await renderWallet(uid);return}
     if(pTab==="posts"){
-      const r=await db.from("posts").select("content,image_url,created_at").eq("user_id",uid).eq("is_deleted",false).order("created_at",{ascending:false}).limit(30);
+      const r=await db.from("posts").select("content,image_url,created_at").eq("user_id",uid).eq("is_deleted",false).order("created_at",{ascending:false}).limit(30);if(!isCurrentProfile())return;
+      if(!isCurrentProfile())return;
       cc.innerHTML=(r.data||[]).map(x=>`<div class="post"><div class="postbody">${renderText(x.content)}</div>${x.image_url?`<img class="postimg" data-image="${esc(x.image_url)}" src="${esc(x.image_url)}" loading="lazy" alt="صورة المنشور" style="max-height:260px">`:""}<div class="postmeta">${fmt(x.created_at)}</div></div>`).join("")||'<div class="panel empty"><div class="ic">📝</div><h3>لا توجد منشورات</h3></div>';
       bindPostImages(cc);
       cc.querySelectorAll(".hashtag").forEach(h=>h.onclick=()=>{ $("peopleSearch").value="#"+h.dataset.tag; nav("discover"); setTimeout(()=>$("searchPeopleBtn").click(),200); });
     }else if(pTab==="gifts"){
-      const received=await db.rpc("lammetna_public_gift_wall",{p_user_id:uid});
+      const received=await db.rpc("lammetna_public_gift_wall",{p_user_id:uid});if(!isCurrentProfile())return;
+      if(!isCurrentProfile())return;
       if(received.error){cc.innerHTML=`<div class="panel"><h3>🎁 جدار الهدايا</h3><p class="tiny muted">عرض الهدايا يحتاج تفعيل ملف SQL الإضافي الخاص بجدار الهدايا.</p></div>`;return}
       const rows=received.data||[];
       const senders=[...new Set(rows.map(x=>x.from_user_id).filter(Boolean))];
       let senderMap={};
-      if(senders.length){const sr=await db.from("profiles").select("id,display_name,avatar_url").in("id",senders);(sr.data||[]).forEach(x=>senderMap[x.id]=x)}
+      if(senders.length){const sr=await db.from("profiles").select("id,display_name,avatar_url").in("id",senders);if(!isCurrentProfile())return;(sr.data||[]).forEach(x=>senderMap[x.id]=x)}
       cc.innerHTML=`<div class="panel gift-wall-head"><div class="gift-wall-icon">🎁</div><div><h3>جدار الهدايا</h3><p class="tiny muted">الهدايا اللي وصلت ${uid===me.id?"لك":"لـ "+esc(name)} في لمتنا</p></div><span class="gift-count">${rows.length} هدية</span></div>${rows.length?`<div class="gift-wall">${rows.map((g,i)=>{const sender=senderMap[g.from_user_id]||{display_name:"عضو من لمتنا"};const detail=String(g.note||"");const emoji=(detail.match(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/u)||["🎁"])[0];return `<article class="received-gift" style="--gift-delay:${Math.min(i,12)*45}ms"><div class="received-gift-art gift-art-premium"><span>${esc(emoji)}</span><i>✦</i><b>✧</b></div><div class="received-gift-info"><b>${esc(detail.replace(/[🎁🎀🌹💎👑❤️⭐🏆🦋🎂🌟💐]/gu,"").trim()||"هدية جميلة")}</b><span>من ${esc(sender.display_name||"عضو")}</span><small>${fmt(g.created_at)}</small></div><strong>+${Number(g.amount||0)} 🪙</strong></article>`}).join("")}</div>`:'<div class="panel empty"><div class="ic">🎁</div><h3>لسه مفيش هدايا</h3><p>الهدايا اللي توصلك هتظهر هنا بشكل مرتب ومتحرك.</p></div>'}`;
     }else if(pTab==="stats"){
       const pc=await db.from("posts").select("id",{count:"exact",head:true}).eq("user_id",uid).eq("is_deleted",false);
+      if(!isCurrentProfile())return;
       const fc=await db.from("friendships").select("id",{count:"exact",head:true}).eq("status","accepted").or(`requester.eq.${uid},addressee.eq.${uid}`);
+      if(!isCurrentProfile())return;
       const foc=await db.from("follows").select("follower",{count:"exact",head:true}).eq("following",uid);
+      if(!isCurrentProfile())return;
       cc.innerHTML=`<div class="stats"><div class="stat"><div class="ic">📝</div><b>${pc.count||0}</b><span>منشور</span></div><div class="stat"><div class="ic">👥</div><b>${fc.count||0}</b><span>صديق</span></div><div class="stat"><div class="ic">👁️</div><b>${foc.count||0}</b><span>متابع</span></div></div>`;
     }else{
       cc.innerHTML=`<div class="panel"><h3>حول ${esc(name)}</h3><p style="line-height:1.7">${esc(p.bio||"لا توجد نبذة.")}</p></div>`;
     }
   }
-
   async function openOwnerGrantDialog(uid){
     if(role!=="owner")return toast("الميزة متاحة لمالك المنصة فقط");
     const p=await db.from("profiles").select("display_name,serial").eq("id",uid).maybeSingle();
@@ -1596,12 +1651,14 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       const r=await db.from("friendships").select("*").eq("status","accepted").or(`requester.eq.${me.id},addressee.eq.${me.id}`);
       if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">👥</div><h3>لا يوجد أصدقاء</h3></div>';return}
       const ids=r.data.map(f=>f.requester===me.id?f.addressee:f.requester);
-      const p=await db.from("profiles").select("id,display_name,serial,level,last_seen").in("id",ids);
+      const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);
       const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);
+      ids.forEach(id=>vipCache.delete(id));
+      const vipMap=await readVipMap(ids);
       box.innerHTML=r.data.map(f=>{
         const o=f.requester===me.id?f.addressee:f.requester;
-        const pp=pm[o]||{display_name:"عضو",serial:0,level:1};
-        return `<div class="chip"><div class="avatar sm clickable" data-view="${o}" style="cursor:pointer">${esc(pp.display_name[0])}</div><div class="grow clickable" data-view="${o}" style="cursor:pointer"><b>${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</div></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
+        const pp=pm[o]||{display_name:"عضو",serial:0,level:1};const vv=vipMap[o];
+        return `<div class="chip"><div class="avatar sm clickable ${vipClass(vv)}" data-view="${o}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc((pp.display_name||"ع")[0])}</div><div class="grow clickable" data-view="${o}" style="cursor:pointer"><b>${vipName(pp.display_name,vv)} ${vipPill(vv)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></b><div class="tiny ${isOnline(pp.last_seen)?'online-label':'muted'}">${isOnline(pp.last_seen)?'● نشط الآن':'غير متصل'}</div></div><button class="soft" data-msg="${o}">💬</button><button class="ghost" data-uf="${f.id}">حذف</button></div>`;
       }).join("");
       box.querySelectorAll("[data-msg]").forEach(b=>b.onclick=()=>openConvWith(b.dataset.msg));
       box.querySelectorAll("[data-uf]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف الصديق؟"))return;await db.from("friendships").delete().eq("id",b.dataset.uf);loadFriends()});
@@ -1729,8 +1786,8 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const r=await db.from("private_conversations").select("*").or(`user1.eq.${me.id},user2.eq.${me.id}`).order("created_at",{ascending:false});
     if(!r.data.length){box.innerHTML='<div class="empty"><div class="ic">✉️</div><h3>لا توجد محادثات</h3></div>';return}
     const ids=r.data.map(c=>c.user1===me.id?c.user2:c.user1);
-    const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);
-    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);
+    const p=await db.from("profiles").select("id,display_name,serial,level,last_seen,avatar_url").in("id",ids);if(sideSeq!==roomSideSeq||curRoom!==rid)return;
+    const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);if(sideSeq!==roomSideSeq||curRoom!==rid)return;
     box.innerHTML=r.data.map(c=>{const o=c.user1===me.id?c.user2:c.user1;const pp=pm[o]||{display_name:"عضو",level:1},vv=vipMap[o];return `<div class="convitem" data-cv="${c.id}" data-oth="${o}"><div class="avatar sm ${vipClass(vv)} clickable" data-prof="${o}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc((pp.display_name||"ع")[0])}</div><div class="grow"><b><span class="clickable" data-prof="${o}" style="cursor:pointer">${vipName(pp.display_name,vv)}</span> ${vipPill(vv)}</b> <span class="muted tiny">${lBadge(pp.level)}</span></div></div>`}).join("");
     box.querySelectorAll("[data-cv]").forEach(el=>el.onclick=()=>openConv(el.dataset.cv,el.dataset.oth));
     box.querySelectorAll("[data-prof]").forEach(el=>el.onclick=e=>{e.stopPropagation();pTarget=el.dataset.prof;nav("profile",el.dataset.prof)});
@@ -1769,7 +1826,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const vn=await db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("conversation_id",cid).order("created_at").limit(100);
     const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];
     const vp=vids.length?await db.from("profiles").select("id,display_name").in("id",vids):{data:[]};const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x.display_name);
-    for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(vnames[v.sender_id]||"عضو")} · ${fmt(v.created_at)}</div><div class="bub">${voiceNoteMarkup(signed.data.signedUrl,v.duration_seconds)}</div></div>`;box.appendChild(el)}else{console.warn("Voice note URL error",signed.error);const el=document.createElement("div");el.className="msg";el.innerHTML=`<div class="bub muted tiny">تعذر تحميل التسجيل الصوتي. راجع صلاحيات تخزين voice-notes.</div>`;box.appendChild(el)}}
+    for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;if(signed.data?.signedUrl){const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(vnames[v.sender_id]||"عضو")} · ${fmt(v.created_at)}</div><div class="bub">${voiceNoteMarkup(signed.data.signedUrl,v.duration_seconds)}</div></div>`;box.appendChild(el)}else{console.warn("Voice note URL error",signed.error);const el=document.createElement("div");el.className="msg";el.innerHTML=`<div class="bub muted tiny">تعذر تحميل التسجيل الصوتي. راجع صلاحيات تخزين voice-notes.</div>`;box.appendChild(el)}}
     if(!r.data.length&&!(vn.data||[]).length)box.innerHTML='<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.querySelectorAll("[data-prof]").forEach(el=>el.onclick=()=>{pTarget=el.dataset.prof;nav("profile",el.dataset.prof)});
     box.scrollTop=box.scrollHeight;
@@ -1793,41 +1850,52 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     ensureVipRealtime();
     const isAdmin=role==="owner"||role==="admin";
     show("newRoomBtn",isAdmin);
-    const grid=$("roomsGrid");const empty=$("roomsEmpty");
+    const grid=$("roomsGrid"),empty=$("roomsEmpty");
     grid.innerHTML='<div class="empty"><div class="spinner"></div></div>';empty.classList.add("hidden");
     const r=await db.from("rooms").select("*").order("is_pinned",{ascending:false}).order("created_at",{ascending:false});
-    if(r.error){grid.innerHTML='<div class="empty"><h3>خطأ</h3><p>'+esc(r.error.message)+'</p></div>';return}
-    if(!r.data.length){grid.innerHTML="";empty.classList.remove("hidden");return}
-    const ids=r.data.map(x=>x.id);
+    if(r.error){grid.innerHTML='<div class="empty"><h3>تعذر تحميل الرومات</h3><p>'+esc(r.error.message)+'</p></div>';return}
+    const rooms=r.data||[];const count=$("roomsCount");if(count)count.textContent=rooms.length+" روم متاح";
+    if(!rooms.length){grid.innerHTML="";empty.classList.remove("hidden");return}
+    const ids=rooms.map(x=>x.id);
     const mc=await db.from("room_members").select("room_id").in("room_id",ids);
     const memCount={};(mc.data||[]).forEach(x=>memCount[x.room_id]=(memCount[x.room_id]||0)+1);
     const vs=await db.from("room_visual_settings").select("room_id,cover_url,wall_url").in("room_id",ids);
     const visualMap={};(vs.data||[]).forEach(x=>visualMap[x.room_id]=x);
-    grid.innerHTML=r.data.map(rm=>{
-      const canDel=isAdmin||rm.owner_id===me.id||rm.created_by===me.id;
-      return `<div class="room-card" data-room="${rm.id}">
-        <div class="room-cover ${rm.is_pinned?'pinned':''} ${rm.is_locked?'locked':''}" style="background:linear-gradient(135deg, ${getRoomColor(rm)}, ${getRoomColor2(rm)})">
-          ${visualMap[rm.id]?.cover_url?`<img src="${esc(visualMap[rm.id].cover_url)}" alt="صورة ${esc(rm.name)}">`:''}
-          <div class="flag">${esc(rm.icon||"#")}</div>
-        </div>
+    grid.innerHTML=rooms.map(rm=>{
+      const canDel=role==="owner"||rm.owner_id===me.id||rm.created_by===me.id;
+      const visual=visualMap[rm.id]||{};
+      const cover=visual.cover_url?`<img src="${esc(visual.cover_url)}" alt="صورة ${esc(rm.name)}" loading="lazy">`:'';
+      const status=rm.is_locked?'<span>🔒 مغلق</span>':'<span class="room-card-state">● متاح للدخول</span>';
+      return `<article class="room-card" data-room="${rm.id}">
+        <div class="room-cover" style="background:linear-gradient(135deg,${getRoomColor(rm)},${getRoomColor2(rm)})">${cover}</div>
         <div class="room-body">
           <div class="rname">${esc(rm.name)}</div>
-          <div class="rdesc">${esc(rm.description||"روم دردشة")}</div>
-          <div class="rstats-mini">
-            <span>👥 <b>${memCount[rm.id]||0}</b> عضو</span>
-            ${rm.is_readonly?'<span>👁️ قراءة فقط</span>':''}
-          </div>
-          <div class="row">
-            <button class="soft grow" data-open="${rm.id}">💬 دخول</button>
-            ${canDel?`<button class="ghost" data-del="${rm.id}">🗑️</button>`:""}
-          </div>
-        </div>
-      </div>`;
+          <div class="rdesc">${esc(rm.description||"مساحة مفتوحة للكلام والتعارف")}</div>
+          <div class="room-card-meta"><span>👥 ${memCount[rm.id]||0} عضو</span>${status}${rm.is_pinned?'<span>📌 مميز</span>':''}${rm.is_readonly?'<span>👁️ قراءة فقط</span>':''}</div>
+          <div class="row"><button class="soft grow" data-open="${rm.id}">دخول الروم ←</button>${canDel?`<button class="ghost room-delete-btn" data-room-delete="${rm.id}" title="حذف الروم">🗑️</button>`:""}</div>
+        </div></article>`;
     }).join("");
-    grid.querySelectorAll("[data-open]").forEach(b=>b.onclick=(e)=>{e.stopPropagation();enterRoom(b.dataset.open)});
-    grid.querySelectorAll("[data-room]").forEach(el=>el.onclick=()=>enterRoom(el.dataset.room));
-    grid.querySelectorAll("[data-del]").forEach(b=>b.onclick=async e=>{e.stopPropagation();if(!confirm("حذف الروم؟"))return;await db.from("rooms").delete().eq("id",b.dataset.del);loadRooms()});
+    const applyFilter=()=>{const q=($("roomsSearch")?.value||"").trim().toLocaleLowerCase("ar");let shown=0;grid.querySelectorAll("[data-room]").forEach(card=>{const room=rooms.find(x=>x.id===card.dataset.room);const hay=(room?.name+" "+room?.description).toLocaleLowerCase("ar");const ok=!q||hay.includes(q);card.classList.toggle("hidden",!ok);if(ok)shown++});if(count)count.textContent=shown+" من "+rooms.length+" روم"};
+    if($("roomsSearch"))$("roomsSearch").oninput=applyFilter;
+    applyFilter();
+    grid.querySelectorAll("[data-open]").forEach(b=>b.onclick=e=>{e.stopPropagation();enterRoom(b.dataset.open)});
+    grid.querySelectorAll("[data-room]").forEach(el=>el.onclick=e=>{if(e.target.closest("button"))return;enterRoom(el.dataset.room)});
+    grid.querySelectorAll("[data-room-delete]").forEach(b=>b.onclick=async e=>{e.stopPropagation();await deleteRoomSafely(b.dataset.roomDelete)});
   }
+  async function deleteRoomSafely(rid){
+    if(role!=="owner"){
+      const own=await db.from("rooms").select("id,owner_id,created_by").eq("id",rid).maybeSingle();
+      if(own.error||!own.data||(own.data.owner_id!==me.id&&own.data.created_by!==me.id))return toast("حذف الروم متاح للمالك الأعلى أو مالك الروم فقط");
+    }
+    if(!confirm("تأكيد حذف الروم نهائيًا؟ لن يظهر مرة أخرى تلقائيًا."))return;
+    const del=await db.from("rooms").delete().eq("id",rid).select("id");
+    if(del.error){console.error("Room delete failed",del.error);return toast("لم يتم حذف الروم: "+del.error.message)}
+    const verify=await db.from("rooms").select("id").eq("id",rid).maybeSingle();
+    if(verify.error)return toast("تعذر التأكد من الحذف: "+verify.error.message);
+    if(verify.data)return toast("قاعدة البيانات لم تحذف الروم. راجع صلاحيات الحذف أو الارتباطات؛ لم أخفِ الروم من القائمة.");
+    toast("تم حذف الروم نهائيًا");if(curRoom===rid){curRoom=null;if(roomSub){db.removeChannel(roomSub);roomSub=null}nav("rooms")}await loadRooms();
+  }
+
   function getRoomColor(r){
     const colors={"مصر":"#c8102e","السعودية":"#006c35","الإمارات":"#00732f","المغرب":"#c1272d","تونس":"#e70013","الكويت":"#007a3d"};
     return colors[r.country_code]||"#6c5ce7";
@@ -1837,6 +1905,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     return colors[r.country_code]||"#fd79a8";
   }
 
+  if($("roomsRefreshBtn"))$("roomsRefreshBtn").onclick=()=>loadRooms();
   $("newRoomBtn").onclick=()=>$("roomCreateBox").classList.toggle("hidden");
   $("cancelRoomBtn").onclick=()=>$("roomCreateBox").classList.add("hidden");
   $("createRoomBtn").onclick=async()=>{
@@ -1853,44 +1922,55 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     toast("🎉 تم إنشاء الروم — أنت بداخله");
   };
 
+  let roomEntrySeq=0,roomMessagesSeq=0;
   async function enterRoom(rid){
+    const entrySeq=++roomEntrySeq;
     ensureVipRealtime();
     if(!rid){toast("معرف الروم غير موجود");return}
     curRoom=rid;
     try{history.pushState(null,"","#/room/"+rid)}catch(e){}
     const rm=await db.from("rooms").select("*").eq("id",rid).maybeSingle();
+    if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     if(rm.error){console.error("room error:",rm.error);return toast("خطأ: "+rm.error.message)}
     if(!rm.data)return toast("الروم غير موجود");
     const room=rm.data;
     const visualRes=await db.from("room_visual_settings").select("cover_url,wall_url").eq("room_id",rid).maybeSingle();
+    if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     const roomVisual=visualRes.data||{};
     $("roomPageName").textContent=room.name;
     $("roomPageDesc").textContent=room.description||"";
-    $("roomPageFlag").textContent=room.icon||"#";
-    $("roomPageCover").style.background=roomVisual.cover_url?`linear-gradient(180deg,#0002,#0008),url(${JSON.stringify(roomVisual.cover_url)}) center/cover`:`linear-gradient(135deg, ${getRoomColor(room)}, ${getRoomColor2(room)})`;
+    $("roomPageCover").style.background=roomVisual.cover_url?`url(${JSON.stringify(roomVisual.cover_url)}) center/cover no-repeat`:`linear-gradient(135deg, ${getRoomColor(room)}, ${getRoomColor2(room)})`;
     const chatArea=$("roomChatArea");if(chatArea)chatArea.style.backgroundImage=roomVisual.wall_url?`url(${JSON.stringify(roomVisual.wall_url)})`:"";
     // owner
     const ownerP=room.owner_id||room.created_by;
     if(ownerP){
       const op=await db.from("profiles").select("display_name").eq("id",ownerP).maybeSingle();
+      if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
       $("rOwner").textContent=op.data?.display_name||"مالك الروم";
       $("rOwner").onclick=()=>{pTarget=ownerP;nav("profile",ownerP)};
     } else {$("rOwner").textContent=""}
     // show/hide manage button
     const isAdmin=role==="owner"||role==="admin";
     const isOwner=room.owner_id===me.id||room.created_by===me.id;
-    const isMod=(await db.from("room_moderators").select("user_id").eq("room_id",rid).eq("user_id",me.id).maybeSingle()).data;
-    show("roomManageBtn",isAdmin||isOwner||!!isMod);
+    const modCheck=await db.from("room_moderators").select("user_id,permissions").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
+    if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
+    const isMod=!!modCheck.data;
+    if(room.is_locked&&!isAdmin&&!isOwner&&!isMod){toast("الروم مقفول حاليًا من الإدارة");curRoom=null;try{history.replaceState(null,"","#/rooms")}catch(e){}nav("rooms",null,false);return}
+    show("roomManageBtn",isAdmin||isOwner||isMod);
     nav("room",rid,false);
     try{await db.from("room_members").upsert({room_id:rid,user_id:me.id})}catch(e){console.warn("join room:",e)}
     const ban=await db.from("room_bans").select("*").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
+    if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     const banned=ban.data&&(!ban.data.until||new Date(ban.data.until)>new Date());
     show("roomBanNotice",banned);
     if(banned)$("roomBanNotice").textContent="أنت محظور من هذا الروم"+(ban.data.until?" حتى "+new Date(ban.data.until).toLocaleString("ar-EG"):" (دائم)");
     const mute=await db.from("room_mutes").select("*").eq("room_id",rid).eq("user_id",me.id).maybeSingle();
+    if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     const muted=mute.data&&(!mute.data.until||new Date(mute.data.until)>new Date());
     show("roomMuteNotice",muted&&!banned);
-    $("roomInputRow").style.display=banned?"none":"flex";
+    const readOnly=!!room.is_readonly&&!isAdmin&&!isOwner&&!isMod;
+    $("roomInputRow").style.display=(banned||readOnly)?"none":"flex";
+    if($("roomStatusLine"))$("roomStatusLine").innerHTML=banned?'<span>🚫 لا يمكنك المشاركة في هذا الروم</span>':(readOnly?'<span>👁️ الروم للقراءة فقط حاليًا</span>':(room.is_locked?'<span>🔒 دخول إداري</span>':'<span>● مساحة مفتوحة للنقاش</span>'));
     if(!banned)playRoomEntrance(room.name);
     loadRoomStats(rid);
     loadRoomMsgs(rid);
@@ -1906,10 +1986,12 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     $("rMem").textContent=a.count||0;$("rMod").textContent=b.count||0;$("rBan").textContent=c.count||0;
   }
 
+  let roomSideSeq=0;
   async function loadRoomSide(rid){
-    const mods=await db.from("room_moderators").select("user_id").eq("room_id",rid);
-    const mem=await db.from("room_members").select("user_id").eq("room_id",rid);
-    const distinguished=await db.from("room_member_roles").select("user_id").eq("room_id",rid).eq("role","distinguished");
+    const sideSeq=++roomSideSeq;
+    const mods=await db.from("room_moderators").select("user_id").eq("room_id",rid);if(sideSeq!==roomSideSeq||curRoom!==rid)return;
+    const mem=await db.from("room_members").select("user_id").eq("room_id",rid);if(sideSeq!==roomSideSeq||curRoom!==rid)return;
+    const distinguished=await db.from("room_member_roles").select("user_id").eq("room_id",rid).eq("role","distinguished");if(sideSeq!==roomSideSeq||curRoom!==rid)return;
     const distinguishedSet=new Set((distinguished.data||[]).map(x=>x.user_id));
     const ids=[...new Set([...(mods.data||[]).map(x=>x.user_id),...(mem.data||[]).map(x=>x.user_id)])];
     if(!ids.length){$("roomSideMods").innerHTML='<div class="tiny muted">لا يوجد</div>';$("roomSideMembers").innerHTML='<div class="tiny muted">لا يوجد</div>';return}
@@ -1927,18 +2009,24 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
   }
 
   async function loadRoomMsgs(rid){
+    const requestSeq=++roomMessagesSeq;
     const box=$("roomChat");
     const r=await db.from("room_messages").select("id,user_id,content,created_at").eq("room_id",rid).eq("is_deleted",false).order("created_at").limit(200);
+    if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
     const ids=[...new Set(r.data.map(x=>x.user_id))];
     const p=ids.length?await db.from("profiles").select("id,display_name,level,avatar_url").in("id",ids):{data:[]};
+    if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
     const pm={};(p.data||[]).forEach(x=>pm[x.id]=x);const vipMap=await readVipMap(ids);
     const rmods=await db.from("room_moderators").select("user_id").eq("room_id",rid);
+    if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
     const modSet=new Set((rmods.data||[]).map(x=>x.user_id));
     const distRes=await db.from("room_member_roles").select("user_id").eq("room_id",rid).eq("role","distinguished");
+    if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
     const distSet=new Set((distRes.data||[]).map(x=>x.user_id));
     box.innerHTML=r.data.map(m=>{const my=m.user_id===me.id;const pp=pm[m.user_id]||{display_name:"عضو",level:1};const canDel=my||role==="owner"||role==="admin"||modSet.has(me.id);const vv=vipMap[m.user_id];return `<div class="msg ${my?"me":""}">${!my?`<div class="avatar sm clickable ${vipClass(vv)}" data-prof="${m.user_id}" style="cursor:pointer">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc(pp.display_name[0])}</div>`:""}<div><div class="meta"><span class="clickable ${vv?`vip-name ${vipClass(vv)}`:""}" data-prof="${m.user_id}" style="cursor:pointer">${vipName(pp.display_name,vv)}</span> ${lBadge(pp.level)} ${vipPill(vv)} ${modSet.has(m.user_id)?'<span class="tag mod">مشرف</span>':(distSet.has(m.user_id)?'<span class="room-role-badge">⭐ عضو مميز</span>':"")} · ${fmt(m.created_at)}</div><div class="bub">${esc(m.content)}</div>${canDel?`<div class="tiny"><button class="ghost" data-dm="${m.id}">حذف</button></div>`:""}</div></div>`}).join("");
     const vn=await db.from("voice_notes").select("id,sender_id,storage_path,duration_seconds,created_at").eq("room_id",rid).order("created_at").limit(100);
-    const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];const vp=vids.length?await db.from("profiles").select("id,display_name,level").in("id",vids):{data:[]};const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x);
+    if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
+    const vids=[...new Set((vn.data||[]).map(x=>x.sender_id))];const vp=vids.length?await db.from("profiles").select("id,display_name,level").in("id",vids):{data:[]};if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;const vnames={};(vp.data||[]).forEach(x=>vnames[x.id]=x);
     for(const v of (vn.data||[])){const signed=await db.storage.from("voice-notes").createSignedUrl(v.storage_path,3600);if(signed.data?.signedUrl){const nm=vnames[v.sender_id]||{display_name:"عضو",level:1};const el=document.createElement("div");el.className="msg "+(v.sender_id===me.id?"me":"");el.innerHTML=`<div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(v.created_at)}</div><div class="bub">${voiceNoteMarkup(signed.data.signedUrl,v.duration_seconds)}</div></div>`;box.appendChild(el)}else{console.warn("Room voice URL error",signed.error);const el=document.createElement("div");el.className="msg";el.innerHTML=`<div class="bub muted tiny">تعذر تحميل التسجيل الصوتي. راجع صلاحيات تخزين voice-notes.</div>`;box.appendChild(el)}}
     if(!r.data.length&&!(vn.data||[]).length)box.innerHTML='<div class="empty"><div class="ic">💬</div><h3>ابدأ الدردشة</h3></div>';
     box.scrollTop=box.scrollHeight;
@@ -1946,7 +2034,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
   }
   $("roomSend").onclick=async()=>{
-    const c=$("roomInput").value.trim();if(!c||!curRoom)return;
+    const c=$("roomInput").value.trim();if(!c||!curRoom)return;if($("roomInputRow")?.style.display==="none")return toast("الكتابة غير متاحة في هذا الروم حاليًا");
     const r=await db.from("room_messages").insert({room_id:curRoom,user_id:me.id,content:c});
     if(r.error)return toast("خطأ: "+r.error.message);
     $("roomInput").value="";
@@ -1964,7 +2052,11 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const room=rm.data;
     const isAdmin=role==="owner"||role==="admin";
     const isOwner=room.owner_id===me.id||room.created_by===me.id;
-    const isMod=(await db.from("room_moderators").select("user_id").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle()).data;
+    const modCheck=await db.from("room_moderators").select("user_id,permissions").eq("room_id",curRoom).eq("user_id",me.id).maybeSingle();
+    const isMod=!!modCheck.data;
+    const modPerms=modCheck.data?.permissions||{};
+    const canManageVisuals=isAdmin||isOwner||modPerms.manage_visuals===true;
+    const canManageMemberRoles=isAdmin||isOwner||modPerms.manage_members===true;
     if(!isAdmin&&!isOwner&&!isMod)return toast("ليس لديك صلاحية إدارة هذا الروم");
     nav("room-manage");
     $("rmTitle").textContent="إدارة: "+room.name;
@@ -1983,19 +2075,22 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     </div>`;
     const vset=await db.from("room_visual_settings").select("cover_url,wall_url").eq("room_id",curRoom).maybeSingle();
     const roomVisual=vset.data||{};
-    html+=`<div class="panel"><h3>🎨 شكل وهوية الروم</h3>
+    if(canManageVisuals)html+=`<div class="panel"><h3>🎨 شكل وهوية الروم</h3>
       <label class="tiny muted">اسم الروم</label><input id="rmNewName" maxlength="60" value="${esc(room.name)}" style="width:100%;margin:6px 0 10px">
       <label class="tiny muted">صورة الروم الخارجية</label><input id="rmCoverFile" type="file" accept="image/*" style="width:100%;margin:6px 0">
       <div class="room-manage-preview" style="background-image:${roomVisual.cover_url?`url(${JSON.stringify(roomVisual.cover_url)})`:`linear-gradient(135deg,${getRoomColor(room)},${getRoomColor2(room)})`}"></div>
       <label class="tiny muted">صورة جدار الغرفة من الداخل</label><input id="rmWallFile" type="file" accept="image/*" style="width:100%;margin:6px 0">
       <div class="room-manage-preview" style="background-image:${roomVisual.wall_url?`url(${JSON.stringify(roomVisual.wall_url)})`:'linear-gradient(135deg,#252044,#7253a8)' }"></div>
       <button class="soft" id="rmSaveVisuals">💾 حفظ الاسم والصور</button>
-      <p class="tiny muted" style="margin-top:8px">يمكن لمالك المنصة ومالك الروم ومشرف الروم تغيير الشكل.</p>
+      <p class="tiny muted" style="margin-top:8px">يمكن لمالك المنصة ومالك الروم، أو المشرف الذي مُنح صلاحية تغيير المظهر، تعديل الصور والاسم.</p>
     </div>`;
     if(isAdmin||isOwner){
       html+=`<div class="panel"><h3>المشرفون (${(mods.data||[]).length})</h3>
         <div id="rmModsList">${(mods.data||[]).map(x=>`<div class="chip"><div class="avatar sm">${esc((pm[x.user_id]?.display_name||"ع")[0])}</div><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b> <span class="tag mod">مشرف</span></div><button class="ghost" data-unmod="${x.user_id}">إزالة</button></div>`).join("")||"<div class='muted tiny'>لا يوجد مشرفون</div>"}</div>
         <div class="row" style="margin-top:10px"><input id="rmModSearch" placeholder="ابحث عن عضو لتعيينه مشرف..." style="flex:1;margin:0"><button class="soft" id="rmModAdd">بحث</button></div>
+        <div class="tiny muted" style="margin:8px 0">الصلاحيات الإضافية للمشرف الذي ستعيّنه:</div>
+        <label class="tiny"><input id="rmModVisualPerm" type="checkbox"> السماح بتغيير اسم وصور الروم</label>
+        <label class="tiny"><input id="rmModMembersPerm" type="checkbox"> السماح بتعيين الأعضاء المميزين</label>
         <div id="rmModResults"></div>
       </div>`;
     }
@@ -2007,7 +2102,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       </div>`;
     }
     const distinguished=await db.from("room_member_roles").select("user_id").eq("room_id",curRoom).eq("role","distinguished");
-    html+=`<div class="panel"><h3>⭐ الأعضاء المميزون (${(distinguished.data||[]).length})</h3>
+    if(canManageMemberRoles)html+=`<div class="panel"><h3>⭐ الأعضاء المميزون (${(distinguished.data||[]).length})</h3>
       <div id="rmDistList">${(distinguished.data||[]).map(x=>`<div class="chip"><div class="grow"><b>${esc(pm[x.user_id]?.display_name||"عضو")}</b> <span class="room-role-badge">⭐ عضو مميز</span></div><button class="ghost" data-undist="${x.user_id}">إزالة</button></div>`).join("")||"<div class='tiny muted'>لا يوجد أعضاء مميزون</div>"}</div>
       <div class="row" style="margin-top:10px"><input id="rmDistSearch" placeholder="ابحث عن عضو لإضافته..." style="flex:1;margin:0"><button class="soft" id="rmDistAdd">بحث</button></div><div id="rmDistResults"></div>
     </div>`;
@@ -2043,7 +2138,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     $("rmToggleLock").onclick=async()=>{await db.from("rooms").update({is_locked:!room.is_locked}).eq("id",curRoom);openRoomManage();loadRooms()};
     $("rmToggleRO").onclick=async()=>{await db.from("rooms").update({is_readonly:!room.is_readonly}).eq("id",curRoom);openRoomManage();loadRooms()};
     $("rmTogglePin").onclick=async()=>{await db.from("rooms").update({is_pinned:!room.is_pinned}).eq("id",curRoom);openRoomManage();loadRooms()};
-    if($("rmDelete"))$("rmDelete").onclick=async()=>{if(!confirm("حذف الروم وكل رسائله؟"))return;await db.from("rooms").delete().eq("id",curRoom);curRoom=null;nav("rooms");loadRooms()};
+    if($("rmDelete"))$("rmDelete").onclick=async()=>{const rid=curRoom;await deleteRoomSafely(rid)};
     document.querySelectorAll("[data-unmod]").forEach(b=>b.onclick=async()=>{await db.from("room_moderators").delete().eq("room_id",curRoom).eq("user_id",b.dataset.unmod);openRoomManage()});
     document.querySelectorAll("[data-unban]").forEach(b=>b.onclick=async()=>{await db.from("room_bans").delete().eq("room_id",curRoom).eq("user_id",b.dataset.unban);openRoomManage()});
     document.querySelectorAll("[data-kick]").forEach(b=>b.onclick=async()=>{if(!confirm("طرد العضو من الروم؟"))return;await db.from("room_members").delete().eq("room_id",curRoom).eq("user_id",b.dataset.kick);openRoomManage()});
@@ -2061,8 +2156,10 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
       const r=await db.from("profiles").select("id,display_name").ilike("display_name","%"+q+"%").limit(10);
       $("rmModResults").innerHTML=(r.data||[]).map(u=>`<div class="chip clickable" data-pick="${u.id}"><div class="avatar sm">${esc(u.display_name[0])}</div><div class="grow"><b>${esc(u.display_name)}</b></div><button class="soft">تعيين</button></div>`).join("")||"<div class='muted tiny'>لا نتائج</div>";
       $("rmModResults").querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
-        await db.from("room_moderators").upsert({room_id:curRoom,user_id:b.dataset.pick});
-        toast("تم التعيين");openRoomManage();
+        const permissions={manage_visuals:!!$("rmModVisualPerm")?.checked,manage_members:!!$("rmModMembersPerm")?.checked};
+        const saved=await db.from("room_moderators").upsert({room_id:curRoom,user_id:b.dataset.pick,permissions},{onConflict:"room_id,user_id"});
+        if(saved.error)return toast("تعذر تعيين المشرف: "+saved.error.message);
+        toast("تم تعيين المشرف بالصلاحيات المحددة");openRoomManage();
       });
     };
     if($("rmBanAdd"))$("rmBanAdd").onclick=async()=>{
@@ -2248,7 +2345,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     const rm2=await db.from("rooms").select("*").order("is_pinned",{ascending:false}).order("created_at",{ascending:false}).limit(50);
     $("adminRooms").innerHTML=(rm2.data||[]).map(r=>`<div class="chip"><div class="avatar sm" style="background:var(--soft);color:var(--brand);font-size:18px">${esc(r.icon||"#")}</div><div class="grow"><b>${esc(r.name)} ${r.is_locked?"🔒":""} ${r.is_readonly?"👁️":""} ${r.is_pinned?"📌":""}</b></div><button class="soft" data-rt="${r.id}" data-l="${r.is_locked?'1':'0'}">${r.is_locked?"فتح":"قفل"}</button><button class="ghost" data-rd="${r.id}">🗑️</button></div>`).join("")||'<div class="empty">لا توجد رومات</div>';
     document.querySelectorAll("[data-rt]").forEach(b=>b.onclick=async()=>{await db.from("rooms").update({is_locked:b.dataset.l!=="1"}).eq("id",b.dataset.rt);loadAdmin()});
-    document.querySelectorAll("[data-rd]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف؟"))return;await db.from("rooms").delete().eq("id",b.dataset.rd);loadAdmin()});
+    document.querySelectorAll("[data-rd]").forEach(b=>b.onclick=async()=>{await deleteRoomSafely(b.dataset.rd);loadAdmin()});
     const reps=await db.from("reports").select("*").order("created_at",{ascending:false}).limit(50);
     $("reportsList").innerHTML=(reps.data||[]).map(rp=>`<div class="notice"><b>${esc(rp.target_type)}</b> · ${esc(rp.reason||"")} · <span class="tiny muted">${fmt(rp.created_at)}</span></div>`).join("")||'<div class="empty">لا توجد بلاغات</div>';
   }
@@ -2268,7 +2365,11 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     if(role!=="owner")return toast("نشر الإصدارات متاح للمالك فقط");const version=$("releaseVersion").value.trim(),notes=$("releaseNotes").value.trim();
     if(!/^\d+\.\d+\.\d+$/.test(version))return toast("اكتب رقم إصدار مثل 20.0.1");if(!versionIsNewer(version,APP_BUILD_VERSION))return toast("رقم الإصدار يجب أن يكون أحدث من إصدار الكود الحالي "+APP_BUILD_VERSION);
     const r=await db.from("app_releases").upsert({id:"main",version,notes,published_at:new Date().toISOString(),published_by:me.id},{onConflict:"id"});if(r.error)return toast("تعذر نشر الإصدار: "+r.error.message);
-    $("releaseStatus").textContent="تم إعلان الإصدار "+version;latestRelease={version,notes};await checkRelease();toast("تم إعلان التحديث. تذكير: الإعلان لا يرفع ملفات GitHub بدلًا منك.");
+    $("releaseStatus").textContent="تم إعلان الإصدار "+version;latestRelease={version,notes};await checkRelease();
+    const members=await db.from("profiles").select("id");
+    const noticeText="يتوفر تحديث جديد من لمتنا ("+version+"). "+(notes||"افتح المنصة واضغط تحديث التطبيق.");
+    for(const member of (members.data||[])){try{await notify(member.id,"broadcast",{text:noticeText,release_version:version})}catch(err){console.warn("release notification:",member.id,err)}}
+    toast("تم إعلان التحديث وإرسال إشعار داخل لمتنا للأعضاء.");
   };
 
   $("adminSearch").oninput=()=>{clearTimeout(window._as);window._as=setTimeout(loadAdmin,400)};
@@ -2286,6 +2387,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
 
   // ============ BOOT ============
   (async()=>{
+    startReleasePolling();
     try{$("rememberMe").checked=localStorage.getItem(rememberFlag)!=="0"}catch(e){}
     const {data:{session}}=await db.auth.getSession();
     if(session?.user){me=session.user;await enter()}
@@ -2300,5 +2402,6 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     });
   }
 </script>
+<!-- LAMMETNA V30 ROOMS REDESIGN + SAFE DELETE + ROUTE RACE GUARDS -->
 </body>
 </html>
