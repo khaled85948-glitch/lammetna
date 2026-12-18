@@ -1197,6 +1197,38 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
  .room-chat-area .cinput input{min-height:40px!important;}
 }
 
+
+/* LAMMETNA V66 — saved library, voice controls, emoji picker and room flow polish */
+.saved-page-v66{max-width:1040px;margin:0 auto;padding-bottom:24px}
+.saved-hero-v66{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--brand) 13%,var(--card)),var(--card) 62%,color-mix(in srgb,var(--brand2,var(--brand)) 12%,var(--card)));box-shadow:0 12px 34px #0000000a}
+.saved-eyebrow-v66{display:inline-block;color:var(--brand);font-size:11px;font-weight:950;letter-spacing:.3px;margin-bottom:6px}
+.saved-hero-v66 h2{font-size:clamp(21px,4vw,29px);font-weight:1000;margin:0;color:var(--ink)}
+.saved-hero-v66 p{font-size:13px;color:var(--muted);margin:7px 0 0}
+.saved-hero-icon-v66{width:62px;height:62px;flex:0 0 62px;border-radius:19px;display:grid;place-items:center;font-size:29px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px #0000000c}
+.saved-toolbar-v66{display:flex;align-items:center;justify-content:space-between;margin:18px 3px 12px;font-size:13px;font-weight:900;color:var(--ink)}
+.saved-count-v66{font-size:11px;color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--card));border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));border-radius:99px;padding:5px 10px}
+.saved-grid-v66{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.saved-card-v66{min-width:0;padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 7px 22px #00000008;transition:transform .18s ease,box-shadow .18s ease}
+.saved-card-v66:hover{transform:translateY(-2px);box-shadow:0 12px 28px #00000010}
+.saved-card-head-v66{display:flex;align-items:center;justify-content:space-between;gap:9px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.saved-author-v66{display:flex;align-items:center;gap:9px;min-width:0}.saved-author-v66 .avatar img{width:100%;height:100%;object-fit:cover}
+.saved-author-info-v66{display:flex;flex-direction:column;min-width:0;gap:3px}.saved-author-info-v66 b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.saved-author-info-v66 small{font-size:10px;color:var(--muted)}
+.saved-remove-v66{border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--muted);font-size:10px;font-weight:850;padding:7px 9px;white-space:nowrap}
+.saved-post-content-v66{font-size:13px;line-height:1.9;overflow-wrap:anywhere;padding:12px 1px;color:var(--ink)}
+.saved-post-image-v66{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:13px;margin:4px 0 10px;cursor:zoom-in}
+.saved-card-foot-v66{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:10px}.saved-card-foot-v66 button{background:transparent;color:var(--brand);font-weight:900;font-size:10px}
+.saved-empty-v66{grid-column:1/-1;text-align:center;padding:38px 18px;border:1px dashed var(--line);border-radius:20px;background:var(--card);color:var(--muted)}.saved-empty-v66 b{display:block;color:var(--ink);font-size:15px;margin:9px 0}.saved-empty-v66 p{font-size:12px;line-height:1.8;margin:0 auto 12px;max-width:390px}.saved-empty-icon-v66{font-size:32px}
+.emoji-picker{position:fixed!important;z-index:99999!important;overflow:auto!important;overscroll-behavior:contain;box-sizing:border-box;grid-template-columns:repeat(8,minmax(0,1fr));padding:10px!important;box-shadow:0 18px 48px #0005!important;touch-action:pan-y}
+.emoji-picker button{min-height:34px;border-radius:9px;line-height:1.2;touch-action:manipulation}
+.voice-note-card{width:min(100%,360px)!important;border-radius:18px!important;padding:11px 13px!important;background:linear-gradient(135deg,var(--card2),var(--card))!important;border:1px solid color-mix(in srgb,var(--brand) 24%,var(--line))!important}
+.voice-note-card summary{gap:11px!important;min-height:42px}.voice-note-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--brand);color:#fff;flex:0 0 34px}.voice-note-card audio{display:block;width:100%;height:38px;margin-top:10px;accent-color:var(--brand)}
+#roomInputRow .ghost,#roomInputRow .soft,#roomInputRow #roomSend,.pchat .cinput button{min-height:42px;border-radius:13px;font-weight:900;touch-action:manipulation}
+#roomInput,#pInput{min-height:42px;border-radius:13px!important;padding-inline:13px!important}
+#roomVoiceBtn.danger,#pVoiceBtn.danger{background:#b42335!important;color:#fff!important;min-width:112px}
+.room-chat-area .cinput{border-top:1px solid var(--line);background:var(--card);padding:10px!important}
+.room-system-event{margin:8px auto!important;max-width:90%;padding:7px 12px!important;border-radius:99px!important;background:color-mix(in srgb,var(--brand) 8%,var(--card))!important;border:1px solid color-mix(in srgb,var(--brand) 18%,var(--line))!important;font-size:11px!important}
+@media(max-width:680px){.saved-grid-v66{grid-template-columns:1fr}.saved-hero-v66{padding:17px;border-radius:18px}.saved-hero-icon-v66{width:50px;height:50px;flex-basis:50px;border-radius:15px;font-size:24px}.saved-card-v66{padding:12px}.saved-post-image-v66{max-height:290px}.voice-note-card{max-width:100%!important}}
+
 </style>
 </head>
 <body>
@@ -1415,9 +1447,10 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         <div class="panel" id="peopleResults"><div class="empty"><div class="ic">🔍</div><h3>ابحث</h3><p>اسم، #ID، أو #هاشتاج</p></div></div>
       </section>
 
-      <section id="p-saved" class="page hidden">
-        <h2 style="font-size:20px;font-weight:800;margin-bottom:12px">🔖 المنشورات المحفوظة</h2>
-        <div class="panel" id="savedList"><div class="empty"><div class="spinner"></div></div></div>
+      <section id="p-saved" class="page hidden saved-page-v66">
+        <header class="saved-hero-v66"><div><span class="saved-eyebrow-v66">مكتبتك الشخصية</span><h2>المنشورات المحفوظة</h2><p>كل المنشورات اللي احتفظت بيها، في مكان واحد.</p></div><div class="saved-hero-icon-v66">🔖</div></header>
+        <div class="saved-toolbar-v66"><span>محتواك المحفوظ</span><span class="saved-count-v66" id="savedCount">—</span></div>
+        <div id="savedList" class="saved-grid-v66"><div class="empty"><div class="spinner"></div></div></div>
       </section>
 
       <section id="p-leaderboard" class="page hidden">
@@ -1627,7 +1660,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="64.0.0";
+  const APP_BUILD_VERSION="66.0.0";
   const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
@@ -1831,14 +1864,18 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
   function emojiPicker(btn,cb){
     document.querySelectorAll(".emoji-picker").forEach(p=>p.remove());
-    const p=document.createElement("div");p.className="emoji-picker";
-    const r=btn.getBoundingClientRect();
-    p.style.bottom=(window.innerHeight-r.top+6)+"px";
-    p.style.left=Math.max(8,Math.min(r.left,window.innerWidth-300))+"px";
-    p.innerHTML=EMOJIS.map(e=>`<button type="button">${e}</button>`).join("");
+    const p=document.createElement("div");p.className="emoji-picker";p.setAttribute("role","dialog");p.setAttribute("aria-label","اختيار إيموجي");
+    const r=btn.getBoundingClientRect(),w=Math.min(300,window.innerWidth-16),h=Math.min(250,window.innerHeight-24);
+    p.style.width=w+"px";p.style.maxHeight=h+"px";
+    p.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+"px";
+    const below=window.innerHeight-r.bottom;
+    if(below>Math.min(250,h)+12){p.style.top=(r.bottom+8)+"px"}else{p.style.bottom=(window.innerHeight-r.top+8)+"px"}
+    p.innerHTML=EMOJIS.map(e=>`<button type="button" aria-label="${e}">${e}</button>`).join("");
     document.body.appendChild(p);
-    p.querySelectorAll("button").forEach(b=>b.onclick=()=>{cb(b.textContent);p.remove()});
-    setTimeout(()=>document.addEventListener("click",function h(ev){if(!p.contains(ev.target)&&ev.target!==btn){p.remove();document.removeEventListener("click",h)}}),10);
+    p.addEventListener("click",ev=>ev.stopPropagation());
+    p.querySelectorAll("button").forEach(b=>b.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();cb(b.textContent);p.remove()}));
+    const close=e=>{if(!p.contains(e.target)&&e.target!==btn&&!btn.contains(e.target)){p.remove();document.removeEventListener("pointerdown",close,true)}};
+    setTimeout(()=>document.addEventListener("pointerdown",close,true),0);
   }
 
   function openModal(html){$("modalBox").innerHTML=html;$("modalBg").classList.add("open")}
@@ -1989,6 +2026,10 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
   let navTransitionTimer=null;
   function nav(page,id=null,anim=true){
+    if(page!=="profile"){
+      const featuredBox=$("profileFeaturedFriends");
+      if(featuredBox?._featuredRealtimeChannel){try{db.removeChannel(featuredBox._featuredRealtimeChannel)}catch(_){}featuredBox._featuredRealtimeChannel=null}
+    }
     if(curRoom && page!=="room" && page!=="room-manage"){const leavingRoom=curRoom;if(roomSessionKey&&!roomLeaveRecorded){roomLeaveRecorded=true;recordRoomEvent("leave",leavingRoom,roomSessionKey+":leave").catch(e=>console.warn("room leave event:",e))}if(roomSyncTimer){clearInterval(roomSyncTimer);roomSyncTimer=null}if(roomSub){db.removeChannel(roomSub);roomSub=null}roomPresenceIds=[];curRoom=null;roomSessionKey=null;roomLeaveRecorded=false;}
     const cur=document.querySelector(".page:not(.hidden)");
     const tgt=$("p-"+page);if(!tgt)return;
@@ -2036,8 +2077,9 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       return;
     }
     if(page==="profile"&&id) pTarget=id;
+    if(page==="room-manage"&&id){curRoom=id;nav(page,id,false);setTimeout(()=>{if(currentRoute?.page==="room-manage"&&curRoom===id)openRoomManage()},180);return}
     nav(page,id,false);
-    if(page==="room"&&id) setTimeout(()=>{if(currentRoute?.page==="room"&&String(currentRoute.id)===String(id))enterRoom(id)},200);
+    if(page==="room"&&id) setTimeout(()=>{if(currentRoute?.page==="room"&&String(currentRoute.id)===String(id))enterRoom(id,{history:false})},200);
   }
   window.addEventListener("hashchange",restoreFromHash);
   window.addEventListener("popstate",restoreFromHash);
@@ -2298,15 +2340,26 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     {key:"angel",label:"الملائكي المقرب",descriptor:"مكانة ملائكية خاصة",hint:"الملائكي المقرب"},
     {key:"close",label:"الصديق المقرب",descriptor:"له مكانة خاصة",hint:"الصديق المقرب"}
   ];
-  async function loadProfileFeaturedFriends(uid){
+  async function loadProfileFeaturedFriends(uid,subscribe=true){
     const box=$("profileFeaturedFriends");if(!box)return;
     let rows=[];try{const q=await db.from("profile_featured_friends").select("id,slot_key,friend_id").eq("profile_id",uid);if(q.error)throw q.error;rows=q.data||[]}catch(e){console.warn("Featured friends unavailable:",e.message);box.classList.add("hidden");return}
-    const ids=rows.map(x=>x.friend_id);let profiles={};if(ids.length){const pr=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids);(pr.data||[]).forEach(x=>profiles[x.id]=x)}
+    const ids=rows.map(x=>x.friend_id);let profiles={},artProfiles={};if(ids.length){const [pr,ar]=await Promise.all([db.from("profiles").select("id,display_name,avatar_url").in("id",ids),db.from("member_profile_art").select("user_id,avatar_url").in("user_id",ids)]);if(pr.error)console.warn("Featured profile refresh:",pr.error.message);(pr.data||[]).forEach(x=>profiles[x.id]=x);(ar.data||[]).forEach(x=>artProfiles[x.user_id]=x)}
     const isMine=uid===me.id;
     box.setAttribute("dir","rtl");
-    box.innerHTML=FEATURED_FRIEND_SLOTS.map(slot=>{const row=rows.find(x=>x.slot_key===slot.key),friend=row&&profiles[row.friend_id];const avatar=friend?.avatar_url?`<img src="${esc(friend.avatar_url)}" alt="">`:esc((friend?.display_name||"＋").slice(0,1));return `<div class="featured-friend featured-${slot.key}" data-feature-slot="${slot.key}" role="button" tabindex="0" aria-label="${isMine?(friend?"تغيير":"اختيار")+" "+slot.hint:slot.hint}" title="${isMine?(friend?"تغيير الاختيار":"اختيار صديق"):slot.hint}"><div class="featured-friend-label">${slot.label}</div><div class="avatar">${avatar}</div><div class="featured-friend-name">${friend?esc(friend.display_name):isMine?"اختيار صديق":"غير محدد"}</div></div>`}).join("");
+    box.innerHTML=FEATURED_FRIEND_SLOTS.map(slot=>{const row=rows.find(x=>x.slot_key===slot.key),friend=row&&profiles[row.friend_id],currentAvatar=friend?(artProfiles[row.friend_id]?.avatar_url||friend.avatar_url):null;const avatar=currentAvatar?`<img src="${esc(currentAvatar)}" alt="" loading="eager" decoding="async">`:esc((friend?.display_name||"＋").slice(0,1));return `<div class="featured-friend featured-${slot.key}" data-feature-slot="${slot.key}" role="button" tabindex="0" aria-label="${isMine?(friend?"تغيير":"اختيار")+" "+slot.hint:slot.hint}" title="${isMine?(friend?"تغيير الاختيار":"اختيار صديق"):slot.hint}"><div class="featured-friend-label">${slot.label}</div><div class="avatar">${avatar}</div><div class="featured-friend-name">${friend?esc(friend.display_name):isMine?"اختيار صديق":"غير محدد"}</div></div>`}).join("");
     box.classList.remove("hidden");
     box.querySelectorAll("[data-feature-slot]").forEach(el=>{const activate=()=>{const slot=FEATURED_FRIEND_SLOTS.find(x=>x.key===el.dataset.featureSlot);const row=rows.find(x=>x.slot_key===slot.key);if(isMine)openFeaturedFriendPicker(uid,slot,row);else if(row?.friend_id){pTarget=row.friend_id;nav("profile",row.friend_id)}};el.onclick=activate;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}}});
+    if(subscribe){
+      if(box._featuredRealtimeChannel){try{db.removeChannel(box._featuredRealtimeChannel)}catch(_){}}
+      if(ids.length){
+        let channel=db.channel("featured-profiles-"+uid+"-"+Date.now());
+        ids.forEach(friendId=>{
+          channel=channel.on("postgres_changes",{event:"UPDATE",schema:"public",table:"profiles",filter:`id=eq.${friendId}`},()=>{loadProfileFeaturedFriends(uid,false)});
+          channel=channel.on("postgres_changes",{event:"*",schema:"public",table:"member_profile_art",filter:`user_id=eq.${friendId}`},()=>{loadProfileFeaturedFriends(uid,false)});
+        });
+        box._featuredRealtimeChannel=channel.subscribe();
+      }
+    }
   }
   async function openFeaturedFriendPicker(uid,slot,current){
     if(uid!==me.id)return;
@@ -2543,24 +2596,27 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
   // ============ SAVED ============
   async function loadSaved(){
-    const box=$("savedList");box.innerHTML='<div class="empty"><div class="spinner"></div></div>';
+    const box=$("savedList"),count=$("savedCount");if(!box)return;
+    box.innerHTML='<div class="empty"><div class="spinner"></div><p>بنجهز مكتبتك...</p></div>';
     const sv=await db.from("saved_posts").select("post_id,created_at").eq("user_id",me.id).order("created_at",{ascending:false});
-    if(!sv.data.length){box.innerHTML='<div class="empty"><div class="ic">🔖</div><h3>لا توجد منشورات محفوظة</h3><p>احفظ منشورات لتظهر هنا</p></div>';return}
-    const ids=sv.data.map(x=>x.post_id);
+    if(sv.error){box.innerHTML=`<div class="saved-empty-v66"><b>تعذر تحميل المحفوظات</b><p>${esc(sv.error.message)}</p><button class="soft" id="savedRetryV66">إعادة المحاولة</button></div>`;$("savedRetryV66")?.addEventListener("click",loadSaved);return}
+    const savedRows=sv.data||[];if(count)count.textContent=savedRows.length+" محفوظ";
+    if(!savedRows.length){box.innerHTML='<div class="saved-empty-v66"><div class="saved-empty-icon-v66">🔖</div><b>لسه مفيش منشورات محفوظة</b><p>لما تحفظ منشور من أي مكان في لمتنا، هتلاقيه هنا بسهولة.</p></div>';return}
+    const ids=savedRows.map(x=>x.post_id);
     const r=await db.from("posts").select("id,user_id,content,image_url,created_at").in("id",ids).eq("is_deleted",false);
-    if(!r.data.length){box.innerHTML='<div class="empty"><h3>المنشورات المحفوظة محذوفة</h3></div>';return}
-    const uids=[...new Set(r.data.map(x=>x.user_id))];
-    const pr=await db.from("profiles").select("id,display_name,serial,level").in("id",uids);
+    if(r.error){box.innerHTML=`<div class="saved-empty-v66"><b>تعذر تحميل المنشورات</b><p>${esc(r.error.message)}</p></div>`;return}
+    const byId={};(r.data||[]).forEach(x=>byId[x.id]=x);
+    const posts=savedRows.map(x=>byId[x.post_id]).filter(Boolean);
+    if(!posts.length){box.innerHTML='<div class="saved-empty-v66"><div class="saved-empty-icon-v66">📭</div><b>المنشورات دي مبقتش متاحة</b><p>تقدر تلغي حفظها من هنا.</p><button class="soft" id="cleanSavedV66">تنظيف القائمة</button></div>';$("cleanSavedV66")?.addEventListener("click",async()=>{await db.from("saved_posts").delete().eq("user_id",me.id);loadSaved()});return}
+    const uids=[...new Set(posts.map(x=>x.user_id))];
+    const pr=await db.from("profiles").select("id,display_name,serial,level,avatar_url").in("id",uids);
     const pm={};(pr.data||[]).forEach(x=>pm[x.id]=x);
-    box.innerHTML=r.data.map(p=>{
-      const pp=pm[p.user_id]||{display_name:"عضو",serial:0,level:1};
-      return `<div class="post"><div class="posthead"><div class="avatar sm">${esc(pp.display_name[0])}</div><div class="grow"><div class="postname">${esc(pp.display_name)} ${lBadge(pp.level)} <span class="muted tiny">#${pp.serial}</span></div><div class="postmeta">${fmt(p.created_at)}</div></div><button class="ghost" data-unsave="${p.id}">✕</button></div><div class="postbody">${renderText(p.content)}</div>${p.image_url?`<img class="postimg" data-image="${esc(p.image_url)}" src="${esc(p.image_url)}" loading="lazy" alt="صورة المنشور">`:""}</div>`;
+    box.innerHTML=posts.map(p=>{
+      const pp=pm[p.user_id]||{display_name:"عضو",serial:0,level:1,avatar_url:null};
+      return `<article class="saved-card-v66"><div class="saved-card-head-v66"><div class="saved-author-v66"><div class="avatar sm">${pp.avatar_url?`<img src="${esc(pp.avatar_url)}" alt="">`:esc((pp.display_name||"ع").slice(0,1))}</div><div class="saved-author-info-v66"><b>${esc(pp.display_name)} ${lBadge(pp.level)}</b><small>#${esc(pp.serial??"")} · ${fmt(p.created_at)}</small></div></div><button class="saved-remove-v66" type="button" data-unsave="${p.id}" aria-label="إلغاء حفظ المنشور">إزالة الحفظ</button></div><div class="saved-post-content-v66">${renderText(p.content||"")}</div>${p.image_url?`<img class="saved-post-image-v66" data-image="${esc(p.image_url)}" src="${esc(p.image_url)}" loading="lazy" alt="صورة المنشور">`:""}<div class="saved-card-foot-v66"><span>🔖 محفوظ في مكتبتك</span><button type="button" data-unsave="${p.id}">إلغاء الحفظ</button></div></article>`;
     }).join("");
     bindPostImages(box);
-    box.querySelectorAll("[data-unsave]").forEach(b=>b.onclick=async()=>{
-      await db.from("saved_posts").delete().eq("user_id",me.id).eq("post_id",b.dataset.unsave);
-      loadSaved();toast("تم إلغاء الحفظ");
-    });
+    box.querySelectorAll("[data-unsave]").forEach(b=>b.onclick=async()=>{b.disabled=true;const d=await db.from("saved_posts").delete().eq("user_id",me.id).eq("post_id",b.dataset.unsave);if(d.error){b.disabled=false;return toast("تعذر إلغاء الحفظ: "+d.error.message)}toast("تم إلغاء الحفظ");loadSaved()});
   }
 
   // ============ FRIENDS ============
@@ -2621,6 +2677,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
 
   // ============ VOICE NOTES (room + private) ============
   const voiceClock=n=>{n=Math.max(0,Math.floor(n||0));return `${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`};
+  let voiceSending=false,voiceStarting=false,voiceStopHandled=false;
   function stopVoiceTimer(){if(voiceTimer){clearInterval(voiceTimer);voiceTimer=null}}
   function cleanupVoice(context,message=""){
     stopVoiceTimer();
@@ -2629,24 +2686,29 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     const btn=$(context==="room"?"roomVoiceBtn":"pVoiceBtn");
     if(status){status.classList.remove("recording");status.textContent=message}
     if(btn){btn.disabled=false;btn.textContent="🎙️";btn.classList.remove("danger")}
-    voiceRecorder=null;voiceChunks=[];voiceAutoStopped=false;
+    voiceRecorder=null;voiceChunks=[];voiceAutoStopped=false;voiceSending=false;voiceStarting=false;voiceStopHandled=false;
   }
   async function startVoiceNote(context){
     if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast("تسجيل الصوت محتاج Chrome واتصال آمن HTTPS");
+    if(voiceSending||voiceStarting)return toast("جارٍ تجهيز التسجيل الحالي، انتظر لحظة");
     if(voiceRecorder&&voiceRecorder.state!=="inactive")return toast("في تسجيل شغال بالفعل");
     const status=$(context==="room"?"roomVoiceStatus":"pVoiceStatus");
     const btn=$(context==="room"?"roomVoiceBtn":"pVoiceBtn");
     if(!status||!btn)return toast("زر التسجيل غير متاح في الشاشة الحالية");
+    voiceStarting=true;
     try{
       voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
       const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t))||"";
-      voiceChunks=[];voiceContext=context;voiceStartedAt=Date.now();voiceAutoStopped=false;
+      voiceChunks=[];voiceContext=context;voiceStartedAt=Date.now();voiceAutoStopped=false;voiceStopHandled=false;
+      const targetRoomId=curRoom,targetConversationId=curConv;
       voiceRecorder=new MediaRecorder(voiceStream,mime?{mimeType:mime}:undefined);
       status.classList.add("recording");status.innerHTML='<span class="voice-dot"></span> جاري التسجيل <b id="voiceElapsed">0:00</b> — الحد الأقصى 3 دقائق';
       btn.textContent="⏹ إيقاف وإرسال";btn.classList.add("danger");
       voiceRecorder.ondataavailable=e=>{if(e.data&&e.data.size)voiceChunks.push(e.data)};
-      voiceRecorder.onerror=()=>{voiceAutoStopped=true;try{if(voiceRecorder&&voiceRecorder.state!=="inactive")voiceRecorder.stop()}catch(_){};};
+      voiceRecorder.onerror=()=>{voiceAutoStopped=true;voiceSending=true;try{if(voiceRecorder&&voiceRecorder.state!=="inactive")voiceRecorder.stop()}catch(_){};};
       voiceRecorder.onstop=async()=>{
+        if(voiceStopHandled)return;voiceStopHandled=true;voiceSending=true;
+        const capturedChunks=voiceChunks.slice();
         stopVoiceTimer();
         const duration=Math.max(1,Math.min(180,Math.round((Date.now()-voiceStartedAt)/1000)));
         const recorder=voiceRecorder;
@@ -2656,8 +2718,8 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         let uploadedPath=null;
         try{
           if(voiceAutoStopped){status.textContent="حصل خطأ أثناء التسجيل؛ جرّب مرة أخرى";return}
-          if((Date.now()-voiceStartedAt)<900||!voiceChunks.length){status.textContent="التسجيل قصير أو فارغ؛ حاول مرة أخرى";return}
-          const blob=new Blob(voiceChunks,{type:recorder?.mimeType||"audio/webm"});
+          if((Date.now()-voiceStartedAt)<900||!capturedChunks.length){status.textContent="التسجيل قصير أو فارغ؛ حاول مرة أخرى";return}
+          const blob=new Blob(capturedChunks,{type:recorder?.mimeType||"audio/webm"});
           if(!blob.size){status.textContent="لم يتم التقاط صوت؛ حاول مرة أخرى";return}
           if(blob.size>10*1024*1024){status.textContent="حجم التسجيل أكبر من 10 ميجابايت";return}
           const ext=blob.type.includes("mp4")?"m4a":blob.type.includes("ogg")?"ogg":"webm";
@@ -2665,29 +2727,30 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
           const up=await db.storage.from("voice-notes").upload(path,blob,{contentType:(blob.type||"audio/webm").split(";")[0],upsert:false});
           if(up.error){status.textContent="تعذر رفع التسجيل: "+up.error.message;return}
           const row={sender_id:me.id,storage_path:path,duration_seconds:duration};
-          if(context==="room")row.room_id=curRoom;else row.conversation_id=curConv;
+          if(context==="room"){if(!targetRoomId)throw new Error("الروم لم يعد متاحًا");row.room_id=targetRoomId}else{if(!targetConversationId)throw new Error("المحادثة لم تعد متاحة");row.conversation_id=targetConversationId}
           const ins=await db.from("voice_notes").insert(row);
           if(ins.error){await db.storage.from("voice-notes").remove([path]);uploadedPath=null;status.textContent="تعذر حفظ التسجيل: "+ins.error.message;return}
           status.textContent="تم إرسال التسجيل الصوتي ✅";
-          if(context==="room")await loadRoomMsgs(curRoom);else await loadPM(curConv);
+          if(context==="room"){if(curRoom===targetRoomId)await loadRoomMsgs(targetRoomId)}else if(curConv===targetConversationId)await loadPM(targetConversationId);
         }catch(err){console.error(err);if(uploadedPath)await db.storage.from("voice-notes").remove([uploadedPath]);status.textContent="فشل إرسال التسجيل؛ حاول مرة أخرى"}
         finally{cleanupVoice(context,status.textContent||"");}
       };
-      voiceRecorder.start(250);
+      voiceRecorder.start(250);voiceStarting=false;
       stopVoiceTimer();voiceTimer=setInterval(()=>{
         const elapsed=Math.floor((Date.now()-voiceStartedAt)/1000);
         const counter=$("voiceElapsed");if(counter)counter.textContent=voiceClock(Math.min(elapsed,180));
         if(elapsed>=180&&voiceRecorder&&voiceRecorder.state==="recording"){
-          status.textContent="وصلت للحد الأقصى؛ جارٍ إرسال التسجيل…";
+          status.textContent="وصلت للحد الأقصى؛ جارٍ إرسال التسجيل…";voiceSending=true;
           voiceRecorder.stop();
         }
       },250);
     }catch(e){console.error(e);cleanupVoice(context,"تعذر فتح الميكروفون. اسمح للمتصفح باستخدامه ثم حاول مرة أخرى")}
   }
   function toggleVoiceNote(context){
+    if(voiceSending||voiceStarting)return toast("جارٍ تجهيز التسجيل أو إرساله، انتظر لحظة");
     if(voiceRecorder&&voiceRecorder.state==="recording"){
       if(voiceContext!==context)return toast("أوقف التسجيل الحالي أولًا");
-      voiceRecorder.stop();return;
+      voiceSending=true;const active=voiceRecorder;try{active.stop()}catch(e){voiceSending=false;toast("تعذر إيقاف التسجيل")};return;
     }
     startVoiceNote(context);
   }
@@ -2941,7 +3004,17 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
   let roomPresenceIds=[];
   function getRoomPresenceIds(){return [...new Set((roomPresenceIds||[]).filter(Boolean))]}
   function updateRoomPresence(rid){if(curRoom!==rid||!roomSub)return;const state=roomSub.presenceState?.()||{};const ids=[];Object.values(state).forEach(arr=>(arr||[]).forEach(meta=>{if(meta?.user_id)ids.push(meta.user_id)}));roomPresenceIds=[...new Set(ids)];loadRoomSide(rid);loadRoomStats(rid);}
-  async function enterRoom(rid){
+  async function refreshRoomVisuals(rid){
+    if(!rid||curRoom!==rid)return;
+    const res=await db.from("room_visual_settings").select("interior_cover_url,wall_url").eq("room_id",rid).maybeSingle();
+    if(res.error){console.warn("Room visuals refresh:",res.error.message);return}
+    if(curRoom!==rid)return;
+    const visual=res.data||{};
+    const cover=$("roomInteriorCover");
+    if(cover){const url=visual.interior_cover_url||"";cover.style.backgroundImage=url?`linear-gradient(180deg,#00000008,#00000030),url(${JSON.stringify(url)})`:`linear-gradient(135deg,var(--brand),var(--brand2,var(--brand)))`;cover.classList.toggle("has-image",!!url)}
+    const chat=$("roomChatArea");if(chat)chat.style.backgroundImage=visual.wall_url?`url(${JSON.stringify(visual.wall_url)})`:"";
+  }
+  async function enterRoom(rid,options={}){
     if(!rid){toast("معرف الروم غير موجود");return}
     const entrySeq=++roomEntrySeq;
     ensureVipRealtime();
@@ -2953,7 +3026,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       roomSessionKey=me.id+":"+rid+":"+Date.now()+":"+Math.random().toString(36).slice(2,9);
       roomLeaveRecorded=false;
     }
-    try{history.pushState(null,"","#/room/"+rid)}catch(e){}
+    if(options.history!==false){try{history.pushState(null,"","#/room/"+rid)}catch(e){}}
     const rm=await db.from("rooms").select("*").eq("id",rid).maybeSingle();
     if(entrySeq!==roomEntrySeq||curRoom!==rid)return;
     if(rm.error){console.error("room error:",rm.error);return toast("خطأ: "+rm.error.message)}
@@ -3030,7 +3103,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       .on("postgres_changes",{event:"*",schema:"public",table:"room_messages",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid))
       .on("postgres_changes",{event:"*",schema:"public",table:"voice_notes",filter:`room_id=eq.${rid}`},()=>loadRoomMsgs(rid))
       .on("postgres_changes",{event:"*",schema:"public",table:"room_events",filter:`room_id=eq.${rid}`},()=>{loadRoomMsgs(rid);loadRoomEvents(rid)})
-      .on("postgres_changes",{event:"*",schema:"public",table:"room_visual_settings",filter:`room_id=eq.${rid}`},()=>enterRoom(rid))
+      .on("postgres_changes",{event:"*",schema:"public",table:"room_visual_settings",filter:`room_id=eq.${rid}`},()=>refreshRoomVisuals(rid))
       .on("postgres_changes",{event:"*",schema:"public",table:"room_member_roles",filter:`room_id=eq.${rid}`},()=>{loadRoomSide(rid);loadRoomMsgs(rid)})
       .on("postgres_changes",{event:"*",schema:"public",table:"room_staff_assignments",filter:`room_id=eq.${rid}`},()=>loadRoomSide(rid))
       .on("postgres_changes",{event:"*",schema:"public",table:"room_bans",filter:`room_id=eq.${rid}`},payload=>{if(payload.new?.user_id===me.id&&payload.new?.banned_by!==me.id){toast("تم إخراجك من الروم بواسطة الإدارة");if(roomSub)db.removeChannel(roomSub);roomSub=null;roomPresenceIds=[];curRoom=null;if(roomSyncTimer){clearInterval(roomSyncTimer);roomSyncTimer=null}try{history.replaceState(null,"","#/rooms")}catch(e){}nav("rooms",null,false)}})
@@ -3046,7 +3119,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
       });
     loadRoomEvents(rid);
     if(roomSyncTimer)clearInterval(roomSyncTimer);
-    roomSyncTimer=setInterval(()=>{if(curRoom!==rid||document.visibilityState!=="visible")return;loadRoomMsgs(rid);loadRoomEvents(rid);if(roomSub?.state!=="joined"&&!roomResumeBusy){roomResumeBusy=true;enterRoom(rid).finally(()=>{roomResumeBusy=false})}},12000);
+    roomSyncTimer=setInterval(()=>{if(curRoom!==rid||document.visibilityState!=="visible")return;loadRoomMsgs(rid);loadRoomEvents(rid);if(roomSub?.state!=="joined"&&!roomResumeBusy){roomResumeBusy=true;enterRoom(rid,{history:false}).finally(()=>{roomResumeBusy=false})}},12000);
 
   }
 
@@ -3190,7 +3263,8 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         const signed=await db.storage.from("voice-notes").createSignedUrl(item.storage_path,3600);
         if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
         const nm=pm[item.sender_id]||{display_name:"عضو",level:1};
-        html.push(`<div class="msg ${item.sender_id===me.id?"me":""}"><div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(item.created_at)}</div><div class="bub">${signed.data?.signedUrl?voiceNoteMarkup(signed.data.signedUrl,item.duration_seconds):'<span class="muted tiny">تعذر تحميل التسجيل الصوتي.</span>'}</div></div></div>`);
+        const canDeleteVoice=item.sender_id===me.id||role==="owner"||role==="admin"||!$("roomManageBtn").classList.contains("hidden")||modSet.has(me.id);
+        html.push(`<div class="msg ${item.sender_id===me.id?"me":""}"><div><div class="meta">🎙️ ${esc(nm.display_name)} ${lBadge(nm.level)} · ${fmt(item.created_at)}</div><div class="bub">${signed.data?.signedUrl?voiceNoteMarkup(signed.data.signedUrl,item.duration_seconds):'<span class="muted tiny">تعذر تحميل التسجيل الصوتي.</span>'}</div>${canDeleteVoice?`<div class="tiny"><button class="ghost" data-vdel="${item.id}" data-vpath="${esc(item.storage_path)}">حذف الفويس</button></div>`:""}</div></div>`);
       }
     }
     if(requestSeq!==roomMessagesSeq||curRoom!==rid)return;
@@ -3199,6 +3273,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     if(nearBottom||box.dataset.firstLoad!=="1")box.scrollTop=box.scrollHeight;
     box.dataset.firstLoad="1";
     box.querySelectorAll("[data-dm]").forEach(b=>b.onclick=async()=>{const d=await db.from("room_messages").update({is_deleted:true}).eq("id",b.dataset.dm);if(d.error)return toast("تعذر حذف الرسالة: "+d.error.message);loadRoomMsgs(rid)});
+    box.querySelectorAll("[data-vdel]").forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const path=b.dataset.vpath;const storage=await db.storage.from("voice-notes").remove([path]);const del=await db.from("voice_notes").delete().eq("id",b.dataset.vdel).eq("room_id",rid);if(del.error){b.disabled=false;return toast("تعذر حذف سجل الفويس: "+del.error.message)}toast(storage.error?"تم حذف الفويس من الروم، لكن ملف التخزين لم يُحذف: "+storage.error.message:"تم حذف الفويس");await loadRoomMsgs(rid)});
     box.querySelectorAll("[data-prof]").forEach(b=>b.onclick=()=>{pTarget=b.dataset.prof;nav("profile",b.dataset.prof)});
   }
   let roomSending=false;
@@ -3217,19 +3292,27 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
   document.addEventListener("visibilitychange",()=>{
     if(document.visibilityState!=="visible"||!curRoom||currentRoute?.page!=="room")return;
     const rid=curRoom;loadRoomMsgs(rid);loadRoomEvents(rid);
-    if(roomSub?.state!=="joined"&&!roomResumeBusy){roomResumeBusy=true;enterRoom(rid).finally(()=>{roomResumeBusy=false})}
+    if(roomSub?.state!=="joined"&&!roomResumeBusy){roomResumeBusy=true;enterRoom(rid,{history:false}).finally(()=>{roomResumeBusy=false})}
     else if(roomSub?.state==="joined")roomSub.track({user_id:me.id,display_name:prof?.display_name||"عضو",avatar_url:prof?.avatar_url||null,joined_at:new Date().toISOString()}).then(()=>updateRoomPresence(rid)).catch(e=>console.warn("Room resume track:",e));
   });
   $("roomInput").onkeydown=e=>{if(e.key==="Enter")$("roomSend").click()};
   $("roomEmoji").onclick=e=>emojiPicker(e.target,em=>{$("roomInput").value+=em});
   $("roomClearChatBtn").onclick=async()=>{
     if(!curRoom)return;
-    if(!confirm("تأكيد مسح سجل محادثة الروم بالكامل؟ سيتم إخفاء الرسائل القديمة من المحادثة، ولا يمكن التراجع عن العملية من الواجهة."))return;
-    const btn=$("roomClearChatBtn");btn.disabled=true;
-    const result=await db.rpc("lammetna_clear_room_chat",{p_room_id:curRoom});
-    btn.disabled=false;
-    if(result.error){console.error("Clear room chat:",result.error);return toast("تعذر مسح الشات: "+result.error.message)}
-    await loadRoomMsgs(curRoom);toast("تم مسح سجل محادثة الروم");
+    if(!confirm("تأكيد مسح محادثة الروم بالكامل؟ سيتم مسح الرسائل النصية والفويسات من الروم، ولا يمكن التراجع عن العملية من الواجهة."))return;
+    const btn=$("roomClearChatBtn"),rid=curRoom;btn.disabled=true;btn.textContent="جارٍ المسح…";
+    try{
+      const voiceRows=await db.from("voice_notes").select("storage_path").eq("room_id",rid);
+      if(voiceRows.error)throw voiceRows.error;
+      const paths=(voiceRows.data||[]).map(x=>x.storage_path).filter(Boolean);
+      let storageError=null;
+      if(paths.length){const removed=await db.storage.from("voice-notes").remove(paths);if(removed.error)storageError=removed.error}
+      const result=await db.rpc("lammetna_clear_room_chat",{p_room_id:rid});
+      if(result.error)throw result.error;
+      await loadRoomMsgs(rid);
+      toast(storageError?"تم مسح الرسائل وسجلات الفويس، لكن بعض ملفات الصوت لم تُحذف من التخزين":"تم مسح الرسائل والفويسات من الروم");
+    }catch(err){console.error("Clear room chat:",err);toast("تعذر مسح الشات: "+(err.message||"خطأ غير معروف"))}
+    finally{btn.disabled=false;btn.textContent="مسح الشات"}
   };
   $("roomBackBtn").onclick=()=>{history.pushState(null,"","#/rooms");nav("rooms")};
 
@@ -3254,7 +3337,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     const canManageVisuals=isAdmin||isOwner||modPerms.manage_visuals===true;
     const canManageMemberRoles=isAdmin||isOwner||modPerms.manage_members===true;
     if(!isPlatformAdmin&&!isOwner&&!isAdmin&&!isMod)return toast("ليس لديك صلاحية إدارة هذا الروم");
-    nav("room-manage");
+    nav("room-manage",curRoom);
     $("rmTitle").textContent="إدارة: "+room.name;
     const mods=await db.from("room_moderators").select("user_id").eq("room_id",curRoom);
     const bans=await db.from("room_bans").select("*").eq("room_id",curRoom);
@@ -3350,7 +3433,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
         const roomUpdate=await db.from("rooms").update({name:newName}).eq("id",curRoom);if(roomUpdate.error)throw roomUpdate.error;
         const payload={room_id:curRoom,cover_url:cover||roomVisual.cover_url||null,interior_cover_url:interiorCover||roomVisual.interior_cover_url||null,wall_url:wall||roomVisual.wall_url||null,updated_at:new Date().toISOString()};
         const saved=await db.from("room_visual_settings").upsert(payload,{onConflict:"room_id"});if(saved.error)throw saved.error;
-        toast("تم تحديث اسم وصور الروم للجميع ✅");await enterRoom(curRoom);await openRoomManage();
+        toast("تم تحديث اسم وصور الروم للجميع ✅");$("roomPageName").textContent=newName;await refreshRoomVisuals(curRoom);await openRoomManage();
       }catch(e){console.error(e);toast("تعذر الحفظ: "+(e.message||"خطأ"))}finally{btn.disabled=false;btn.textContent="💾 حفظ الاسم والصور"}
     };
     if($("rmDistAdd"))$("rmDistAdd").onclick=async()=>{
@@ -3406,7 +3489,7 @@ body.lam-room-focus #p-room{height:100dvh!important;min-height:0!important;overf
     };
   }
   $("roomManageBtn").onclick=openRoomManage;
-  $("rmBack").onclick=()=>{if(curRoom)enterRoom(curRoom);else nav("rooms")};
+  $("rmBack").onclick=()=>{if(curRoom){const rid=curRoom;nav("room",rid,false);enterRoom(rid,{history:false})}else nav("rooms")};
 
   // ============ LEADERBOARD ============
   async function loadLeaderboard(){
