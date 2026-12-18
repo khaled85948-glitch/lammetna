@@ -590,6 +590,98 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
  .profile-featured-friends .featured-friend{transition:none}
 }
 
+
+
+/* ===== LAMMETNA V43 — unified accessible contrast across ALL accounts and tiers ===== */
+:root{
+  --bg:#f4f5fb;--card:#ffffff;--card2:#f7f8fc;
+  --ink:#171b2d;--ink2:#343c53;--muted:#626b82;--line:#d9deea;
+  --brand:#5144bd;--brand2:#5144bd;--brand3:#b52f79;
+  --soft:#eeecfb;--grad:linear-gradient(135deg,#5144bd 0%,#8c347f 100%);
+}
+[data-theme="dark"]{
+  --bg:#0c1020;--card:#151c2e;--card2:#1c263b;
+  --ink:#f4f6ff;--ink2:#d7def0;--muted:#aab4cb;--line:#35415b;
+  --brand:#b9afff;--brand2:#a99bff;--brand3:#ff9bcf;
+  --soft:#292747;--grad:linear-gradient(135deg,#6759d7 0%,#a04491 100%);
+}
+[data-theme="deep"]{
+  --bg:#050812;--card:#101729;--card2:#172238;
+  --ink:#f5f7ff;--ink2:#d8e0f3;--muted:#aebbd4;--line:#34435f;
+  --brand:#c1b7ff;--brand2:#aa9aff;--brand3:#ffadd7;
+  --soft:#242440;--grad:linear-gradient(135deg,#5e51c9 0%,#963c83 100%);
+}
+html,body{color:var(--ink)}
+body,.card,.panel,.modal,.sheet,.more-sheet,.room-card,.room-page,.stat,
+.profile-showcase-item,.profile-featured-friends,.featured-friend,
+.sidebar,.topbar,.mobnav,.post,.comment,.chat-panel,.settings-panel{
+  color:var(--ink);
+}
+p,label,.label,.desc,.description,.post-text,.bio,.profile-bio,.room-desc,
+small,.small,.muted,.tiny,.hint,.help-text{color:var(--ink2)}
+.muted,.tiny,.hint,.help-text{color:var(--muted)}
+button,.btn{font-weight:800;text-shadow:none}
+button:not(.ghost):not(.outline):not(.soft):not(.danger),.btn-primary{
+  background:var(--grad);color:#fff;border:1px solid transparent;
+}
+button.soft,.soft,.rbtn-small,.more-link,.sidebar .item.active{
+  background:var(--soft);color:var(--ink);border-color:var(--line);
+}
+button.ghost,.ghost,button.outline,.outline{color:var(--ink2);border-color:var(--line)}
+button.ghost:hover,button.outline:hover,.more-link:hover{background:var(--soft);color:var(--ink)}
+input,textarea,select{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+input::placeholder,textarea::placeholder{color:var(--muted)!important;opacity:1}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--brand)!important;outline-offset:2px;
+}
+.card,.panel,.modal,.sheet,.room-card,.room-page,.stat,.profile-showcase-item,
+.featured-friend,.more-sheet{background-color:var(--card);border-color:var(--line)}
+.notice{background:var(--soft);color:var(--ink);border-color:var(--brand)}
+.tag,.badge.level{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.badge.vip,.tag.vip{background:#7b245d;color:#fff}
+[data-theme="dark"] .badge.vip,[data-theme="dark"] .tag.vip,
+[data-theme="deep"] .badge.vip,[data-theme="deep"] .tag.vip{background:#a83c83;color:#fff}
+/* Each VIP identity keeps its signature accent; readable text never relies on a pale gradient. */
+.vip-name.gold{background:none!important;-webkit-text-fill-color:#815300!important;color:#815300!important;text-shadow:none!important}
+.vip-name.ice{background:none!important;-webkit-text-fill-color:#12627b!important;color:#12627b!important;text-shadow:none!important}
+.vip-name.diamond{background:none!important;-webkit-text-fill-color:#59439e!important;color:#59439e!important;text-shadow:none!important}
+.vip-name.legendary{background:none!important;-webkit-text-fill-color:#96316f!important;color:#96316f!important;text-shadow:none!important}
+[data-theme="dark"] .vip-name.gold,[data-theme="deep"] .vip-name.gold{color:#ffd978!important;-webkit-text-fill-color:#ffd978!important}
+[data-theme="dark"] .vip-name.ice,[data-theme="deep"] .vip-name.ice{color:#8de8ff!important;-webkit-text-fill-color:#8de8ff!important}
+[data-theme="dark"] .vip-name.diamond,[data-theme="deep"] .vip-name.diamond{color:#c9baff!important;-webkit-text-fill-color:#c9baff!important}
+[data-theme="dark"] .vip-name.legendary,[data-theme="deep"] .vip-name.legendary{color:#ffaddd!important;-webkit-text-fill-color:#ffaddd!important}
+.vip-pill.gold{color:#815300;background:#fff2c9;border-color:#c99a27}
+.vip-pill.ice{color:#125e78;background:#def8ff;border-color:#62c3dd}
+.vip-pill.diamond{color:#59439e;background:#eee9ff;border-color:#9c87df}
+.vip-pill.legendary{color:#96316f;background:#ffe5f4;border-color:#d66aa9}
+[data-theme="dark"] .vip-pill.gold,[data-theme="deep"] .vip-pill.gold{color:#ffe39a;background:#493817;border-color:#a9822b}
+[data-theme="dark"] .vip-pill.ice,[data-theme="deep"] .vip-pill.ice{color:#a6efff;background:#12394a;border-color:#328aa7}
+[data-theme="dark"] .vip-pill.diamond,[data-theme="deep"] .vip-pill.diamond{color:#d3c6ff;background:#302750;border-color:#7966ba}
+[data-theme="dark"] .vip-pill.legendary,[data-theme="deep"] .vip-pill.legendary{color:#ffc0e4;background:#4b2140;border-color:#a94e88}
+/* Tier profile panels use the same readable surface in every theme, with rank color limited to accents. */
+.phead[data-vip-tier="gold"],.phead[data-vip-tier="ice"],
+.phead[data-vip-tier="diamond"],.phead[data-vip-tier="legendary"]{
+  background:var(--card)!important;color:var(--ink)!important;
+}
+.phead[data-vip-tier="gold"]{--vip-a:#b78316;--vip-b:#f2cf69;border-color:#b78316}
+.phead[data-vip-tier="ice"]{--vip-a:#2388a7;--vip-b:#8ce6f8;border-color:#2388a7}
+.phead[data-vip-tier="diamond"]{--vip-a:#755bb9;--vip-b:#c2b1ff;border-color:#755bb9}
+.phead[data-vip-tier="legendary"]{--vip-a:#ae4387;--vip-b:#ffadd9;border-color:#ae4387}
+.phead[data-vip-tier] #profileTitle,.phead[data-vip-tier] #profileBio,
+.phead[data-vip-tier] .pbar,.phead[data-vip-tier] .profile-meta{color:var(--ink)!important}
+.profile-showcase[data-vip-tier]{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.profile-showcase[data-vip-tier="gold"]{border-inline-start:3px solid #b78316!important}
+.profile-showcase[data-vip-tier="ice"]{border-inline-start:3px solid #2388a7!important}
+.profile-showcase[data-vip-tier="diamond"]{border-inline-start:3px solid #755bb9!important}
+.profile-showcase[data-vip-tier="legendary"]{border-inline-start:3px solid #ae4387!important}
+.profile-showcase-caption,.profile-showcase-empty{color:var(--ink2)!important}
+.featured-friend-name{color:var(--ink)!important}
+.featured-friend-label{color:var(--brand)!important}
+.room-chat-area .cbox{background:var(--card2)!important;color:var(--ink)!important}
+.room-chat-area .msg:not(.me) .bub{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.room-chat-area .msg.me .bub{background:var(--grad)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.vip-name,.vip-avatar,.phead[data-vip-tier]::before,.phead[data-vip-tier] .pcover::before{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1029,7 +1121,7 @@ button:hover:not(:disabled){filter:brightness(1.035);box-shadow:0 5px 14px rgba(
     setItem(key,value){try{const target=localStorage.getItem(rememberFlag)==="1"?localStorage:sessionStorage;const other=target===localStorage?sessionStorage:localStorage;target.setItem(key,value);other.removeItem(key)}catch(e){}},
     removeItem(key){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch(e){}}
   };
-  const APP_BUILD_VERSION="42.0.0";
+  const APP_BUILD_VERSION="43.0.0";
   const db=window.supabase.createClient(URL,KEY,{auth:{storage:authStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let me=null,prof=null,role="member",priv=null;
   let primaryOwnerId=null,platformDeputyId=null,deputyDisplayTitle="أميرة الشات",isPrimaryOwner=false;
